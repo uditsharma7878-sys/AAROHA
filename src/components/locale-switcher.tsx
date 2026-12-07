@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 
 const LOCALE_LABELS: Record<AppLocale, string> = {
@@ -13,7 +13,6 @@ const LOCALE_LABELS: Record<AppLocale, string> = {
 export function LocaleSwitcher() {
   const locale = useLocale() as AppLocale;
   const pathname = usePathname();
-  const router = useRouter();
 
   return (
     <div
@@ -24,11 +23,11 @@ export function LocaleSwitcher() {
       {(Object.keys(LOCALE_LABELS) as AppLocale[]).map((targetLocale) => {
         const active = locale === targetLocale;
         return (
-          <button
+          <Link
             key={targetLocale}
-            type="button"
-            onClick={() => router.replace(pathname, { locale: targetLocale })}
-            aria-pressed={active}
+            href={pathname}
+            locale={targetLocale}
+            aria-current={active ? "page" : undefined}
             className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:outline-none ${
               active
                 ? "bg-teal-800 text-white"
@@ -36,7 +35,7 @@ export function LocaleSwitcher() {
             }`}
           >
             {LOCALE_LABELS[targetLocale]}
-          </button>
+          </Link>
         );
       })}
     </div>

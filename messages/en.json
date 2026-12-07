@@ -2,11 +2,11 @@
   "brand": {
     "name": "AAROH",
     "tagline": "Every mind deserves room to grow.",
-    "phaseBadge": "Phase 1 Scaffold · Honest Preview"
+    "phaseBadge": "Phase 2 Public Website · Honest Preview"
   },
   "nav": {
     "home": "Home",
-    "wellness": "Wellness (/app)",
+    "wellness": "Wellness Space",
     "internship": "Internship (/internship)",
     "professional": "Professional (/professional)",
     "admin": "Admin (/admin)",
@@ -14,7 +14,7 @@
   },
   "hero": {
     "title": "A calm, India-first mental wellness and psychology platform.",
-    "subtitle": "Built for emotional safety, privacy, and honest access across English, Hindi, and Marathi. Currently in Phase 1 architecture and scaffold.",
+    "subtitle": "Built for emotional safety, privacy, and honest access across English, Hindi, and Marathi.",
     "ctaPrimary": "Explore Wellness Portal",
     "ctaSecondary": "View Architecture Notice"
   },
@@ -29,7 +29,7 @@
   "portals": {
     "heading": "Five Role-Scoped Areas",
     "publicTitle": "Public Website (/)",
-    "publicDesc": "Multilingual editorial experience planned for Phase 2 after design reference analysis.",
+    "publicDesc": "Calm, accessible multilingual editorial experience.",
     "wellnessTitle": "Wellness Portal (/app)",
     "wellnessDesc": "AI companion, mood tracking, private journal, non-diagnostic self-assessments, exercises, and privacy controls.",
     "internshipTitle": "Student & Internship (/internship)",
@@ -41,11 +41,239 @@
   },
   "portalStub": {
     "backHome": "Back to Home",
-    "scaffoldNotice": "Phase 1 route placeholder. Authentication, RBAC enforcement, and Supabase persistence are scaffolded and awaiting Phase 2+ UI and workflows.",
+    "scaffoldNotice": "Phase 1 route placeholder. Authentication, RBAC enforcement, and Supabase persistence are scaffolded and awaiting Phase 3+ workflows.",
     "flagDisabled": "Currently disabled by feature flag"
   },
   "footer": {
     "copyright": "AAROH · Zero-budget, open-source modular monolith.",
-    "disclaimer": "Non-clinical wellness & psychology learning scaffold. Not medical advice."
+    "disclaimer": "Non-clinical wellness & psychology learning platform. Not medical advice or emergency care."
+  },
+  "public": {
+    "intro": {
+      "label": "AAROH loading screen",
+      "tagline": "Every mind deserves room to grow.",
+      "skip": "Skip intro"
+    },
+    "hero": {
+      "navPillars": "Approach",
+      "navEcosystem": "Portals",
+      "navCrisis": "Crisis Support",
+      "eyebrow": "18+ Adult Launch · Privacy-First · Always Free Core",
+      "headlineLine1": "A calmer way",
+      "headlineLine2": "to begin growing",
+      "subtitle": "Whether you are navigating quiet stress, reflecting privately, or learning applied psychology—AAROH offers respectful space in English, Hindi, and Marathi at a pace that feels safe.",
+      "ctaPrimary": "Open Wellness Space",
+      "ctaSecondary": "Crisis Support (Free)",
+      "badge18Plus": "18+ Only at Launch",
+      "badgeFree": "Zero-Budget Free Core",
+      "badgeFlags": "Appointments & Payments: Off by Flag",
+      "sliderLabel": "AAROH editorial highlights",
+      "prevSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "pauseSlider": "Pause autoplay",
+      "playSlider": "Play autoplay",
+      "slides": {
+        "slide1": {
+          "alt": "Calm illustrated portrait in soft morning light",
+          "kicker": "Emotional Safety",
+          "caption": "Every mind deserves room to pause, reflect, and grow without pressure."
+        },
+        "slide2": {
+          "alt": "Open linen journal and warm teacup in morning sunlight",
+          "kicker": "Private by Design",
+          "caption": "Journals, mood reflections, and opt-in AI memory stay strictly yours—isolated even from admins."
+        },
+        "slide3": {
+          "alt": "Sunlit Indian courtyard veranda with greenery and cane chair",
+          "kicker": "India-First",
+          "caption": "Designed across English, हिन्दी, and मराठी with transparent non-clinical boundaries."
+        }
+      }
+    },
+    "pillars": {
+      "eyebrow": "Built on Trust & Honesty",
+      "heading": "Four quiet pillars designed around human dignity",
+      "subheading": "No exaggerated metrics, no simulated doctors, and no dark patterns—just thoughtful tools guided by safety and privacy.",
+      "items": {
+        "companion": {
+          "tag": "AI Safety Layer",
+          "title": "Empathetic AI Companion with clear boundaries",
+          "body": "Always identifies as an AI, runs pre- and post-response crisis checks across English, Hindi, Marathi, and Hinglish, and keeps opt-in memory separate and deletable.",
+          "alt": "Calm portrait reflecting emotional safety"
+        },
+        "journal": {
+          "tag": "Wellness Space",
+          "title": "Private mood tracking and reflective journaling",
+          "body": "Protected by Postgres Row Level Security so your personal entries remain unreadable to administrators, students, and interns.",
+          "alt": "Open journal and teacup in morning light"
+        },
+        "internship": {
+          "tag": "Psychology Learning",
+          "title": "Structured student and internship simulations",
+          "body": "Guided learning modules, quizzes, and strictly fictional case simulations—certificates and mentorship unlock only when real verified supply exists.",
+          "alt": "Stacked psychology notebooks on wooden desk"
+        },
+        "sanctuary": {
+          "tag": "Honest Care",
+          "title": "Verified professional workflows, never fake profiles",
+          "body": "Appointments stay honestly disabled by feature flag until credentialed professionals complete verification and legal review.",
+          "alt": "Sunlit Indian courtyard sanctuary"
+        }
+      }
+    },
+    "parallax": {
+      "eyebrow": "A Grounded Rhythm",
+      "heading": "Calm technology that respects attention, language, and consent",
+      "facts": {
+        "languagesLabel": "Languages",
+        "ageLabel": "Launch Policy",
+        "coreLabel": "Core Access"
+      },
+      "tiles": {
+        "tile1": {
+          "alt": "Linen journal and warm chai",
+          "caption": "Quiet morning check-ins"
+        },
+        "tile2": {
+          "alt": "Sunlit Indian courtyard veranda",
+          "caption": "Rooted in familiar spaces"
+        },
+        "tile3": {
+          "alt": "Calm sunlit portrait",
+          "caption": "Gentle, non-judgmental pace"
+        },
+        "tile4": {
+          "alt": "Psychology notebooks and pen",
+          "caption": "Evidence-informed learning"
+        },
+        "tile5": {
+          "alt": "Courtyard greenery and light",
+          "caption": "Always-free crisis pathways"
+        },
+        "tile6": {
+          "alt": "Open journal in daylight",
+          "caption": "Consent-first data control"
+        }
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "One Modular Platform",
+      "heading": "Explore the five role-scoped areas",
+      "subheading": "Each portal uses tailored permissions and fast, focused interfaces without heavy visual clutter.",
+      "prev": "Previous portal",
+      "next": "Next portal",
+      "pause": "Pause carousel",
+      "play": "Play carousel",
+      "slide": "Go to slide",
+      "openRoute": "Open area",
+      "cards": {
+        "wellness": {
+          "title": "Adult Wellness Portal",
+          "body": "Mood trends, private journals, non-diagnostic self-assessments, breathing guides, AI companion, and privacy controls."
+        },
+        "internship": {
+          "title": "Student & Internship Portal",
+          "body": "Structured psychology modules, quizzes, fictional case simulations, moderated discussion, and portfolio building."
+        },
+        "professional": {
+          "title": "Professional Portal",
+          "body": "Credential verification queue and availability management. Appointments remain off until real supply is verified."
+        },
+        "admin": {
+          "title": "Governance & Admin Portal",
+          "body": "Feature flags, CMS, moderation, and sanitized audit logs—architecturally blocked from reading user journals or chats."
+        },
+        "crisis": {
+          "title": "Crisis & Helpline Directory",
+          "body": "Always public and always free, backed by config/crisis-resources.json with explicit verification safeguards."
+        }
+      }
+    },
+    "community": {
+      "eyebrow": "Shared Resilience",
+      "heading": "Every mind moves at its own pace",
+      "body": "Whether you arrive for quiet reflection, structured psychology study, or safe guidance, you never have to hurry.",
+      "canvasLabel": "Calm animated illustration of people walking peacefully across a horizon"
+    },
+    "footer": {
+      "mission": "A free, India-first mental wellness and psychology platform built with strict privacy, 18+ launch safeguards, and zero fake metrics.",
+      "portalsHeading": "Portals",
+      "safetyHeading": "Safety & Legal",
+      "crisisLink": "Crisis Resources (Always Free)",
+      "privacyLink": "Privacy Notice (Pre-Launch)",
+      "termsLink": "Terms & 18+ Policy (Pre-Launch)",
+      "credits": "Scroll & canvas patterns adapted with attribution to Skiper UI."
+    },
+    "crisisPage": {
+      "badge": "Always Free · Public Access",
+      "title": "Crisis & Immediate Support Resources",
+      "subtitle": "If you or someone near you is in immediate danger or severe distress, please contact local emergency services or a verified crisis helpline right away.",
+      "disclaimer": "AAROH is not an emergency responder and never automatically contacts emergency services on your behalf.",
+      "verifyWarning": "Pre-Launch Notice: Entries below come from config/crisis-resources.json and are still marked VERIFY_BEFORE_LAUNCH. Confirm all phone numbers and hours before public release.",
+      "phoneLabel": "Phone",
+      "hoursLabel": "Hours",
+      "languagesLabel": "Languages"
+    },
+    "legalPage": {
+      "badge": "Draft Pending Legal Counsel",
+      "privacyTitle": "Privacy Notice (Pre-Launch Placeholder)",
+      "privacyBody": "AAROH is designed around India's DPDP Act principles: explicit consent tracking, strict 18+ launch gating, isolated personal wellness tables via Postgres RLS, and sanitized audit logs. Full statutory wording awaits review by legal counsel (see docs/LEGAL-TODO.md).",
+      "termsTitle": "Terms of Use & 18+ Policy (Pre-Launch Placeholder)",
+      "termsBody": "At launch, AAROH is strictly for adults aged 18 and above. Content, self-assessments, and AI companion interactions are non-clinical and do not constitute medical diagnosis, therapy, or emergency care. Final terms await legal review (see docs/LEGAL-TODO.md)."
+    },
+    "sanctuary": {
+      "eyebrow": "Interactive Calm & Safeguards",
+      "heading": "Motion designed to settle the nervous system, never rush it",
+      "subheading": "Every safeguard is paired with gentle tactile feedback—respecting fine pointers, keyboards, and reduced-motion preferences equally.",
+      "grid": {
+        "ageGate": {
+          "title": "18+ Adult Gate",
+          "body": "Under-18 sign-ups are gently blocked at launch while preserving age_group in schema for future legal review."
+        },
+        "rls": {
+          "title": "Isolated Privacy",
+          "body": "Journals, moods, and assessments are owner-only via Postgres Row Level Security—even admins cannot read them."
+        },
+        "crisis": {
+          "title": "Bilingual Safety Layer",
+          "body": "Pre- and post-model crisis checks in EN, HI, MR, and Hinglish surface verified-to-be helplines instantly."
+        },
+        "memory": {
+          "title": "Opt-In Memory",
+          "body": "AI memory stays separate from chat history, excludes sensitive details by default, and can be deleted anytime."
+        }
+      },
+      "svg": {
+        "kicker": "SVG Breathing Guide",
+        "title": "4-4-6 Guided Lotus Breath",
+        "body": "Follow the slow stroke expansion to inhale, pause softly, and exhale.",
+        "pause": "Pause breathing animation",
+        "play": "Play breathing animation",
+        "aria": "Animated lotus breathing guide"
+      },
+      "physics": {
+        "kicker": "Spring Grounding",
+        "title": "Interactive Thought Bubbles",
+        "body": "Move your cursor gently or select any anchor to center your focus.",
+        "nodes": {
+          "breathe": {
+            "label": "Breathe",
+            "prompt": "Notice one slow breath in through your nose, and a longer breath out."
+          },
+          "pause": {
+            "label": "Pause",
+            "prompt": "You do not have to solve everything in the next five minutes."
+          },
+          "notice": {
+            "label": "Notice",
+            "prompt": "Feel both feet resting steadily against the floor beneath you."
+          },
+          "reflect": {
+            "label": "Reflect",
+            "prompt": "Private reflection lives inside /app whenever you feel ready."
+          }
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,81 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+
+export async function PublicFooter() {
+  const t = await getTranslations("footer");
+  const tPub = await getTranslations("public.footer");
+
+  return (
+    <footer className="border-t border-stone-200 bg-[#16232b] text-stone-200">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <p className="text-lg font-medium tracking-wide text-white">
+              AAROH
+            </p>
+            <p className="mt-2 max-w-md text-sm text-stone-300">
+              {tPub("mission")}
+            </p>
+            <p className="mt-3 text-xs text-stone-400">{t("disclaimer")}</p>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium tracking-wider text-stone-400 uppercase">
+              {tPub("portalsHeading")}
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/app" className="hover:text-white">
+                  /app
+                </Link>
+              </li>
+              <li>
+                <Link href="/internship" className="hover:text-white">
+                  /internship
+                </Link>
+              </li>
+              <li>
+                <Link href="/professional" className="hover:text-white">
+                  /professional
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-white">
+                  /admin
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-medium tracking-wider text-stone-400 uppercase">
+              {tPub("safetyHeading")}
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/crisis" className="hover:text-white">
+                  {tPub("crisisLink")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/legal/privacy" className="hover:text-white">
+                  {tPub("privacyLink")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/legal/terms" className="hover:text-white">
+                  {tPub("termsLink")}
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>{t("copyright")}</p>
+          <p>{tPub("credits")}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
