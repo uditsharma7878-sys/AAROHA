@@ -18,22 +18,22 @@ import { useReducedMotionPref } from "@/lib/motion-prefs";
 const STORY_PILLARS = [
   {
     key: "companion",
-    image: "/images/hero-portrait.jpg",
+    image: "/images/hero-portrait.webp",
     badge: "01",
   },
   {
     key: "journal",
-    image: "/images/story-journal.jpg",
+    image: "/images/story-journal.webp",
     badge: "02",
   },
   {
     key: "internship",
-    image: "/images/story-learning.jpg",
+    image: "/images/story-learning.webp",
     badge: "03",
   },
   {
     key: "sanctuary",
-    image: "/images/story-sanctuary.jpg",
+    image: "/images/story-sanctuary.webp",
     badge: "04",
   },
 ] as const;
@@ -120,7 +120,6 @@ export function StickyStoryStack() {
 
   return (
     <section
-      id="pillars"
       ref={containerRef}
       className="relative bg-[#faf8f5] py-16 sm:py-24"
     >

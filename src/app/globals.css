@@ -45,6 +45,25 @@ body {
   line-height: 1.24;
 }
 
+@keyframes aarohWordRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.aaroh-word-rise {
+  animation: aarohWordRise 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-aaroh-motion="reduced"] .aaroh-word-rise {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

@@ -56,7 +56,6 @@ export function EcosystemCarousel() {
 
   return (
     <section
-      id="ecosystem"
       className="bg-[#faf8f5] py-20 sm:py-24"
       aria-roledescription="carousel"
       aria-label={t("heading")}
@@ -149,7 +148,7 @@ export function EcosystemCarousel() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-6 flex items-center justify-center gap-1">
           {ECOSYSTEM_CARDS.map((card, idx) => (
             <button
               key={card.key}
@@ -157,12 +156,17 @@ export function EcosystemCarousel() {
               onClick={() => emblaApi?.scrollTo(idx)}
               aria-label={`${t("slide")} ${idx + 1}`}
               aria-current={idx === selectedIndex ? "true" : undefined}
-              className={`h-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#1c3847] focus-visible:outline-none ${
-                idx === selectedIndex
-                  ? "w-6 bg-[#1c3847]"
-                  : "w-2 bg-stone-300 hover:bg-stone-400"
-              }`}
-            />
+              className="inline-flex h-7 min-w-7 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-[#1c3847] focus-visible:outline-none"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 rounded-full transition-all ${
+                  idx === selectedIndex
+                    ? "w-6 bg-[#1c3847]"
+                    : "w-2 bg-stone-300 hover:bg-stone-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

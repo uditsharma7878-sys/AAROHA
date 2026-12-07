@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useReducedMotionPref } from "@/lib/motion-prefs";
 
 interface StaggeredTextRevealProps {
@@ -10,9 +9,8 @@ interface StaggeredTextRevealProps {
 }
 
 /**
- * Word-level masked text reveal safe for Latin and Devanagari scripts
- * (never splits inside Indic characters/matras). Falls back immediately
- * to static text under prefers-reduced-motion.
+ * Lightweight word-level reveal safe for Latin and Devanagari scripts.
+ * Uses compositor-only CSS keyframes to keep critical hero JS minimal.
  */
 export function StaggeredTextReveal({
   text,
@@ -33,20 +31,15 @@ export function StaggeredTextReveal({
           key={`${word}-${index}`}
           className="inline-block overflow-hidden pb-[0.08em] align-bottom"
         >
-          <motion.span
-            className="inline-block"
-            initial={{ y: "105%", opacity: 0 }}
-            whileInView={{ y: "0%", opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: 0.55,
-              delay: delay + index * 0.045,
-              ease: [0.22, 1, 0.36, 1],
+          <span
+            className="aaroh-word-rise inline-block"
+            style={{
+              animationDelay: `${Math.round((delay + index * 0.045) * 1000)}ms`,
             }}
           >
             {word}
             {index < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
+          </span>
         </span>
       ))}
     </span>

@@ -47,8 +47,14 @@ const FRAGMENT_SHADER = `
   }
 `;
 
-function CalmFlowScene() {
+function CalmFlowScene({
+  onSampleMetrics,
+}: {
+  onSampleMetrics: (fps: number, heapMb: number | null) => void;
+}) {
   const scrollRatioRef = useRef(0);
+  const frameCountRef = useRef(0);
+  const lastSampleRef = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -162,6 +168,27 @@ function CalmFlowScene() {
         0.05
       );
     }
+
+    frameCountRef.current += 1;
+    const now = performance.now();
+    if (lastSampleRef.current === 0) {
+      lastSampleRef.current = now;
+    } else if (now - lastSampleRef.current >= 1000) {
+      const fps = Math.round(
+        (frameCountRef.current * 1000) / (now - lastSampleRef.current)
+      );
+      const perfMem = (
+        performance as Performance & {
+          memory?: { usedJSHeapSize: number };
+        }
+      ).memory;
+      const heapMb = perfMem
+        ? Math.round((perfMem.usedJSHeapSize / (1024 * 1024)) * 10) / 10
+        : null;
+      onSampleMetrics(fps, heapMb);
+      frameCountRef.current = 0;
+      lastSampleRef.current = now;
+    }
   });
 
   return (
@@ -216,14 +243,26 @@ export default function HeroWebGLCanvas() {
   }, []);
 
   return (
-    <div ref={hostRef} className="pointer-events-none absolute inset-0">
+    <div
+      ref={hostRef}
+      data-webgl-canvas="active"
+      className="pointer-events-none absolute inset-0"
+    >
       <Canvas
         dpr={[1, 1.5]}
         frameloop={active ? "always" : "never"}
         camera={{ position: [0, 0, 4.5], fov: 45 }}
         gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
       >
-        <CalmFlowScene />
+        <CalmFlowScene
+          onSampleMetrics={(fps, heapMb) => {
+            if (!hostRef.current) return;
+            hostRef.current.dataset.webglFps = String(fps);
+            if (heapMb !== null) {
+              hostRef.current.dataset.webglHeapMb = String(heapMb);
+            }
+          }}
+        />
       </Canvas>
     </div>
   );

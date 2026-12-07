@@ -20,16 +20,16 @@ import { useReducedMotionPref } from "@/lib/motion-prefs";
 
 const GALLERY_COLUMNS = [
   [
-    { src: "/images/story-journal.jpg", key: "tile1" },
-    { src: "/images/story-sanctuary.jpg", key: "tile2" },
+    { src: "/images/story-journal.webp", key: "tile1" },
+    { src: "/images/story-sanctuary.webp", key: "tile2" },
   ],
   [
-    { src: "/images/hero-portrait.jpg", key: "tile3" },
-    { src: "/images/story-learning.jpg", key: "tile4" },
+    { src: "/images/hero-portrait.webp", key: "tile3" },
+    { src: "/images/story-learning.webp", key: "tile4" },
   ],
   [
-    { src: "/images/story-sanctuary.jpg", key: "tile5" },
-    { src: "/images/story-journal.jpg", key: "tile6" },
+    { src: "/images/story-sanctuary.webp", key: "tile5" },
+    { src: "/images/story-journal.webp", key: "tile6" },
   ],
 ] as const;
 

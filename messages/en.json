@@ -1,4 +1,9 @@
 {
+  "crisisBar": {
+    "aria": "Immediate crisis support",
+    "prompt": "In crisis?",
+    "cta": "Get help now (Always Free)"
+  },
   "brand": {
     "name": "AAROH",
     "tagline": "Every mind deserves room to grow.",
@@ -58,6 +63,9 @@
       "navPillars": "Approach",
       "navEcosystem": "Portals",
       "navCrisis": "Crisis Support",
+      "navTrust": "Trust & Privacy",
+      "navLogin": "Sign In",
+      "navRegister": "Register (18+)",
       "eyebrow": "18+ Adult Launch · Privacy-First · Always Free Core",
       "headlineLine1": "A calmer way",
       "headlineLine2": "to begin growing",
@@ -200,9 +208,145 @@
       "portalsHeading": "Portals",
       "safetyHeading": "Safety & Legal",
       "crisisLink": "Crisis Resources (Always Free)",
+      "trustLink": "Trust, Privacy & Safety",
+      "loginLink": "Sign In",
+      "registerLink": "Create 18+ Account",
       "privacyLink": "Privacy Notice (Pre-Launch)",
       "termsLink": "Terms & 18+ Policy (Pre-Launch)",
+      "motionOn": "Motion: Calm On (Turn Off)",
+      "motionOff": "Motion: Off (Turn On)",
+      "motionOsReduced": "Motion: Reduced by OS",
       "credits": "Scroll & canvas patterns adapted with attribution to Skiper UI."
+    },
+    "auth": {
+      "loginTitle": "Sign in to AAROH",
+      "loginSubtitle": "Access your 18+ wellness, student, or professional workspace.",
+      "noSmsNotice": "Launch auth supports Google Sign-In and verified Email/Password only. No SMS OTP at launch.",
+      "googleButton": "Continue with Google",
+      "orDivider": "or",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "passwordHint": "Minimum 8 characters.",
+      "loginSubmit": "Sign in",
+      "loginSuccess": "Signed in successfully.",
+      "invalidCredentialsFormat": "Please enter a valid email and an 8+ character password.",
+      "supabaseNotConfigured": "Supabase environment keys are not configured yet in this local preview (awaiting configuration).",
+      "noAccountPrompt": "New to AAROH?",
+      "registerLink": "Register (18+)",
+      "registerTitle": "Create an adult (18+) account",
+      "registerSubtitle": "AAROH is strictly 18+ at launch with explicit consent controls.",
+      "nameLabel": "Display name",
+      "birthYearLabel": "Year of birth",
+      "birthYearHint": "Used only for 18+ launch eligibility verification.",
+      "confirm18Label": "I confirm that I am 18 years of age or older.",
+      "acceptConsentLabel": "I understand AAROH is non-clinical and agree to the pre-launch privacy & terms drafts.",
+      "registerSubmit": "Create 18+ account",
+      "invalidRegisterFormat": "Please complete all fields, accept consents, and confirm you are 18+.",
+      "under18Title": "AAROH is currently 18+ only",
+      "under18Body": "Thank you for visiting AAROH. At launch, accounts are limited to adults aged 18 and above while youth protections undergo legal review. Immediate support resources remain free for everyone:",
+      "under18CrisisLink": "Open free crisis resources",
+      "verifyEmailSent": "Verification email requested—check your inbox to confirm your account.",
+      "hasAccountPrompt": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "programs": {
+      "missionEyebrow": "Mission & Roadmap Honesty",
+      "missionHeading": "Why we are building AAROH slowly and transparently",
+      "tabs": {
+        "mission": "Mission",
+        "vision": "Vision",
+        "trust": "Safety Architecture"
+      },
+      "missionBody": "India deserves a calm, multilingual mental wellness and psychology learning platform that treats privacy, consent, and cultural context as foundational—not an afterthought or monetization funnel.",
+      "visionBody": "A zero-barrier ecosystem where adults can reflect safely, psychology students learn responsibly with fictionalized cases, and verified professionals join only after genuine credential checks.",
+      "trustBody": "Every sensitive record is isolated via Postgres Row Level Security so admins, students, and interns cannot read personal journals, chats, moods, or assessments.",
+      "trustLink": "Read the full Trust, Privacy & Safety overview",
+      "internship": {
+        "badge": "Phase 4 · Fictional Cases Only",
+        "title": "Psychology Student & Internship Track",
+        "body": "Built for Indian psychology students seeking structured modules, quizzes, and supervised-style reflection on strictly fictional cases.",
+        "point1": "Zero real user data is ever used in student simulations.",
+        "point2": "Mentorship and certificates remain OFF until real mentors and completed programs exist.",
+        "point3": "Moderated peer community with strict ethics guidelines.",
+        "cta": "Preview /internship portal"
+      },
+      "comingSoon": {
+        "badge": "Appointments Flag: OFF",
+        "title": "Verified Psychologists — Coming Soon",
+        "body": "We never invent doctor profiles, fake availability, or simulated reviews. Professional onboarding opens after credential verification and legal review.",
+        "honestTitle": "Honest Launch Status",
+        "honestBody": "Zero clinicians are listed today because none have completed verification yet. Crisis pathways remain always free.",
+        "cta": "Preview /professional portal"
+      }
+    },
+    "faq": {
+      "eyebrow": "Questions & Clarity",
+      "heading": "Frequently asked questions",
+      "items": {
+        "q1": {
+          "q": "Why is AAROH 18+ only at launch?",
+          "a": "Under India's DPDP Act, serving minors requires verifiable parental consent and specialized safeguarding. Our schema keeps age_group ready, while teen/child tiers stay blocked until legal review."
+        },
+        "q2": {
+          "q": "Can admins or psychology interns read my journals or AI chats?",
+          "a": "No. Journals, moods, assessments, and AI memory are protected by owner-only Postgres Row Level Security. Admins and interns have zero read access."
+        },
+        "q3": {
+          "q": "Is the AI companion a replacement for therapy or emergency care?",
+          "a": "Never. It always identifies as an AI, does not diagnose or prescribe, and surfaces crisis resources on distress signals."
+        },
+        "q4": {
+          "q": "Why are appointments, mentorship, and certificates disabled?",
+          "a": "Per our honesty rules, those feature flags stay OFF until real verified psychologists, mentors, and completed programs exist."
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Get in Touch",
+      "heading": "Write to the AAROH team",
+      "subheading": "Questions about partnerships, psychology internships, privacy, or feedback—validated and saved cleanly.",
+      "nameLabel": "Your name",
+      "emailLabel": "Email address",
+      "topicLabel": "Topic",
+      "messageLabel": "Message",
+      "topics": {
+        "general": "General inquiry",
+        "internship": "Psychology internship program",
+        "professional": "Psychologist verification",
+        "privacy": "Privacy & data governance",
+        "feedback": "Website feedback"
+      },
+      "submit": "Send message",
+      "sending": "Sending...",
+      "validationError": "Please enter your name, a valid email, and a message of at least 10 characters.",
+      "successMessage": "Message saved. Thank you for reaching out to AAROH.",
+      "awaitingConfigMessage": "Contact form validated cleanly, but database storage is awaiting Supabase configuration in this local preview.",
+      "genericError": "Unable to send message right now. Please try again later."
+    },
+    "trustPage": {
+      "badge": "Security, Privacy & Honesty",
+      "title": "Trust, Privacy & Safety Architecture",
+      "subtitle": "How AAROH protects emotional safety, isolates personal records, and enforces honest pre-launch boundaries.",
+      "legalNoticeTitle": "Pre-Launch Legal Review Notice",
+      "legalNoticeBody": "AAROH makes no statutory compliance claim yet. Items in docs/LEGAL-TODO.md await qualified Indian legal counsel review prior to public launch.",
+      "cards": {
+        "isolation": {
+          "title": "Owner-Only Data Isolation (RLS)",
+          "body": "Authorization is enforced both in server RBAC helpers and Postgres Row Level Security. Admins, students, and interns cannot read personal wellness records."
+        },
+        "ai": {
+          "title": "Pre & Post AI Crisis Safeguards",
+          "body": "Crisis checks run before and after inference across English, Hindi, Marathi, and Hinglish. Opt-in AI memory is separate, viewable, and deletable."
+        },
+        "age": {
+          "title": "Strict 18+ Launch Gating",
+          "body": "Under-18 registrations are kindly blocked at both UI validation and database CHECK constraints until parental consent frameworks are reviewed."
+        },
+        "honesty": {
+          "title": "Zero Fake Supply or Metrics",
+          "body": "Appointments, mentorship, certificates, and payments stay disabled behind server feature flags until verified supply exists."
+        }
+      }
     },
     "crisisPage": {
       "badge": "Always Free · Public Access",

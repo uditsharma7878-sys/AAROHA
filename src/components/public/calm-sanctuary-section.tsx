@@ -32,6 +32,7 @@ function PhysicsBubble({
   baseY,
   tone,
   pointerRef,
+  activeInView,
   reducedMotion,
   onSelect,
   selected,
@@ -41,6 +42,7 @@ function PhysicsBubble({
   baseY: number;
   tone: string;
   pointerRef: React.MutableRefObject<{ x: number; y: number; active: boolean }>;
+  activeInView: boolean;
   reducedMotion: boolean;
   onSelect: () => void;
   selected: boolean;
@@ -59,7 +61,7 @@ function PhysicsBubble({
   });
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || !activeInView) {
       targetX.set(baseX);
       targetY.set(baseY);
       return;
@@ -90,7 +92,7 @@ function PhysicsBubble({
 
     frame = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(frame);
-  }, [baseX, baseY, pointerRef, reducedMotion, targetX, targetY]);
+  }, [activeInView, baseX, baseY, pointerRef, reducedMotion, targetX, targetY]);
 
   return (
     <motion.button
@@ -127,8 +129,22 @@ export function CalmSanctuarySection() {
 
   const [breathPlaying, setBreathPlaying] = useState(true);
   const [selectedPrompt, setSelectedPrompt] = useState<string>("breathe");
+  const [clusterInView, setClusterInView] = useState(false);
   const clusterRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false });
+
+  useEffect(() => {
+    if (!clusterRef.current) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        if (first) setClusterInView(first.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(clusterRef.current);
+    return () => io.disconnect();
+  }, []);
 
   const handleClusterMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isFine || reducedMotion || !clusterRef.current) return;
@@ -335,6 +351,7 @@ export function CalmSanctuarySection() {
                   baseY={node.y}
                   tone={node.tone}
                   pointerRef={pointerRef}
+                  activeInView={clusterInView}
                   reducedMotion={reducedMotion}
                   selected={selectedPrompt === node.key}
                   onSelect={() => setSelectedPrompt(node.key)}
