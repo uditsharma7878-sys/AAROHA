@@ -1,14 +1,24 @@
-# Phase 1 Plan: Discovery, Architecture & Scaffold
+# Phase 2 Plan: Design Analysis & Public Website (`/`)
 
 ## Scope
 
-- **Project Root**: `C:\Users\udit8\.gemini\antigravity\scratch\aaroh`
-- **Design References**: Deferred — `/design-references/` does not exist yet in the newly created workspace. A placeholder folder (`design-references/`) will be created so templates/screenshots can be added and analyzed in `docs/DESIGN-ANALYSIS.md` before building the Phase 2 public UI.
-- **Deliverables**:
-  1. `AGENTS.md` capturing binding engineering, security, honesty, zero-budget, and workflow rules.
-  2. `docs/BLUEPRINT.md` with requirements, Mermaid architecture & ER diagrams, route map, RBAC matrix, 18+ age policy, API & AI safety design, privacy/security plan, deployment & free-tier infrastructure comparison, estimated costs, roadmap, testing strategy, assumptions, and dependencies.
-  3. Baseline docs (`README.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/SECURITY.md`, `docs/PRIVACY.md`, `docs/COSTS.md`, `docs/DEPLOYMENT.md`, `docs/AI-SAFETY-POLICY.md`, `docs/LEGAL-TODO.md`) and `config/crisis-resources.json` (`VERIFY_BEFORE_LAUNCH` placeholders).
-  4. Next.js (App Router) + strict TypeScript + Tailwind CSS + shadcn/ui primitives + ESLint/Prettier + Vitest + Playwright + `next-intl` (`en`, `hi`, `mr`).
-  5. Modular monolith skeleton (`src/modules/*`): `auth`, `rbac`, `feature-flags`, `audit`, `ai`, `payments`, `wellness`, `internship`, `professional`, `admin`, plus Zod env validation (`src/lib/env.ts`), `.env.example`, and `.gitignore`.
-  6. Initial Supabase migration (`supabase/migrations/202612070001_init_rbac_profiles_consents.sql`) for roles, permissions, role_permissions, profiles (with `age_group`), user_roles, consents, feature_flags, and audit_logs with strict RLS enabled.
-  7. Placeholder localized homepage and portal stubs verified via lint, typecheck, Vitest, Playwright, and browser inspection across mobile/tablet/desktop widths, then committed locally.
+Build the award-grade, calm, accessible, multilingual (`en`, `hi`, `mr`) public website for AAROH using the inspected references in `design-references/` (`skiper17.json`, `skiper30.json`, `skiper39.json`) and the inspected ChatGPT/Dribbble mockup (`https://chatgpt.com/s/i_6b1707859e5081918d1617fd9a7e76a2`), while adhering strictly to AAROH's honesty, 18+, zero-budget, and `prefers-reduced-motion` rules.
+
+## Deliverables
+
+1. **`docs/DESIGN-ANALYSIS.md`**: Complete inspection of all 4 design references, license audit (Skiper UI, GSAP/Webflow, Dribbble reference), conflict resolutions, WCAG AA palette, and Devanagari-ready typography pairing.
+2. **Frontend Stack Additions**: `gsap`, `@gsap/react`, `lenis`, `motion`, `three`, `@types/three`, `@react-three/fiber`, `embla-carousel-react`.
+3. **Public Motion & WebGL Infrastructure**:
+   - Skippable session-once intro loader (`< 1.8s`, skipped under `prefers-reduced-motion`).
+   - Lenis smooth scroll synced with GSAP ScrollTrigger (public site only; disabled under reduced motion).
+   - Desktop fine-pointer custom cursor + magnetic CTAs + scroll progress indicator.
+   - Smooth route transition wrapper with focus restoration & reduced-motion fallback.
+   - Lazy-loaded `react-three-fiber` calm WebGL hero shader/particle backdrop with low-power/slow-network/WebGL/reduced-motion CSS fallback, DPR cap, off-screen/hidden-tab pause, and resource disposal.
+4. **Rebuilt Design-Reference Sections**:
+   - **Editorial Hero + Slide Deck**: Slate-teal-to-cream misty hero inspired by the Vellura layout (no fake `1M+` metrics or fake booking CTAs) with accessible slide switching.
+   - **Pinned Storytelling Stack (`StickyStoryStack`, inspired by `skiper17`)**: GSAP ScrollTrigger pinned card stack for AAROH's core wellness & learning pillars.
+   - **Multi-Column Parallax Sanctuary (`ParallaxSanctuary`, inspired by `skiper30`)**: Motion scroll-linked vertical parallax gallery with calm editorial visuals.
+   - **Community Horizon Canvas (`CommunityWalkCanvas`, inspired by `skiper39`)**: GSAP + Canvas walking figures scene celebrating shared human resilience, with procedural sprite atlas, DPR cap, visibility pause, and reduced-motion static fallback.
+   - **Ecosystem Slider (`EcosystemCarousel`)**: Embla Carousel for the 5 portals & multilingual resources with drag, keyboard arrows, and pause/play.
+5. **Public Safety & Legal Pages**: `/crisis` (backed by `config/crisis-resources.json` with `VERIFY_BEFORE_LAUNCH` notices), `/legal/privacy`, and `/legal/terms` placeholders pending counsel review.
+6. **Verification**: Lint, format check, strict TypeScript, Vitest, Playwright (including reduced-motion & locale checks), production build, and Antigravity browser verification at mobile/tablet/desktop widths.

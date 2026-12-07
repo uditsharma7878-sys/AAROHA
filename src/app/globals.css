@@ -3,20 +3,26 @@
 :root {
   --aaroh-bg: #faf8f5;
   --aaroh-surface: #ffffff;
-  --aaroh-ink: #1c1917;
-  --aaroh-muted: #57534e;
-  --aaroh-accent: #115e59;
-  --aaroh-accent-soft: #f0fdfa;
+  --aaroh-surface-soft: #f1ece4;
+  --aaroh-ink: #16232b;
+  --aaroh-muted: #4d5e68;
+  --aaroh-slate-deep: #1c3847;
+  --aaroh-slate-hero: #3b667d;
+  --aaroh-slate-mid: #517a8e;
+  --aaroh-sage: #2e6f64;
+  --aaroh-terracotta: #b85d43;
 }
 
 html {
   background-color: var(--aaroh-bg);
   color: var(--aaroh-ink);
+  scroll-behavior: smooth;
 }
 
 body {
   font-family:
-    "Plus Jakarta Sans",
+    var(--font-sans-latin),
+    var(--font-sans-devanagari),
     "Noto Sans Devanagari",
     "Kohinoor Devanagari",
     "Nirmala UI",
@@ -27,7 +33,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+:lang(hi),
+:lang(mr) {
+  line-height: 1.72;
+}
+
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(mr) h1,
+:lang(mr) h2 {
+  line-height: 1.24;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
