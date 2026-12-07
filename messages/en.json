@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "name": "AAROH",
+    "tagline": "Every mind deserves room to grow.",
+    "phaseBadge": "Phase 1 Scaffold · Honest Preview"
+  },
+  "nav": {
+    "home": "Home",
+    "wellness": "Wellness (/app)",
+    "internship": "Internship (/internship)",
+    "professional": "Professional (/professional)",
+    "admin": "Admin (/admin)",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "A calm, India-first mental wellness and psychology platform.",
+    "subtitle": "Built for emotional safety, privacy, and honest access across English, Hindi, and Marathi. Currently in Phase 1 architecture and scaffold.",
+    "ctaPrimary": "Explore Wellness Portal",
+    "ctaSecondary": "View Architecture Notice"
+  },
+  "notices": {
+    "ageTitle": "18+ Only at Launch",
+    "ageBody": "AAROH is currently available exclusively for adults aged 18 and above. Under-18 tiers remain disabled pending legal review.",
+    "honestyTitle": "Honest Feature Status",
+    "honestyBody": "Appointments, mentorship, certificates, and payments are currently turned off by feature flags until verified professionals and completed programs exist.",
+    "crisisTitle": "Always-Free Crisis Support",
+    "crisisBody": "AAROH is not a clinical diagnosis or emergency service. Crisis helpline entries in config/crisis-resources.json are currently marked VERIFY_BEFORE_LAUNCH."
+  },
+  "portals": {
+    "heading": "Five Role-Scoped Areas",
+    "publicTitle": "Public Website (/)",
+    "publicDesc": "Multilingual editorial experience planned for Phase 2 after design reference analysis.",
+    "wellnessTitle": "Wellness Portal (/app)",
+    "wellnessDesc": "AI companion, mood tracking, private journal, non-diagnostic self-assessments, exercises, and privacy controls.",
+    "internshipTitle": "Student & Internship (/internship)",
+    "internshipDesc": "Applications, learning modules, quizzes, fictional case simulations, moderated community, and portfolio.",
+    "professionalTitle": "Professional Portal (/professional)",
+    "professionalDesc": "Psychologist onboarding, credential verification, profile, and availability.",
+    "adminTitle": "Admin Portal (/admin)",
+    "adminDesc": "Operational metrics, review queues, CMS, moderation, feature flags, and sanitized audit logs—without access to private user wellness records."
+  },
+  "portalStub": {
+    "backHome": "Back to Home",
+    "scaffoldNotice": "Phase 1 route placeholder. Authentication, RBAC enforcement, and Supabase persistence are scaffolded and awaiting Phase 2+ UI and workflows.",
+    "flagDisabled": "Currently disabled by feature flag"
+  },
+  "footer": {
+    "copyright": "AAROH · Zero-budget, open-source modular monolith.",
+    "disclaimer": "Non-clinical wellness & psychology learning scaffold. Not medical advice."
+  }
+}

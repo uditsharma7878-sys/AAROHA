@@ -1,0 +1,34 @@
+{
+  "_notice": "VERIFY_BEFORE_LAUNCH: All helpline numbers, hours, languages, and URLs below are placeholders and MUST be verified directly against official sources before any public or preview release.",
+  "region": "India",
+  "alwaysFree": true,
+  "resources": [
+    {
+      "id": "tele-manas-placeholder",
+      "name": "VERIFY_BEFORE_LAUNCH: Tele-MANAS (Government of India)",
+      "phone": "VERIFY_BEFORE_LAUNCH",
+      "hours": "VERIFY_BEFORE_LAUNCH",
+      "languages": ["en", "hi", "mr"],
+      "url": "VERIFY_BEFORE_LAUNCH",
+      "status": "VERIFY_BEFORE_LAUNCH"
+    },
+    {
+      "id": "kiran-placeholder",
+      "name": "VERIFY_BEFORE_LAUNCH: National Mental Health Helpline",
+      "phone": "VERIFY_BEFORE_LAUNCH",
+      "hours": "VERIFY_BEFORE_LAUNCH",
+      "languages": ["en", "hi"],
+      "url": "VERIFY_BEFORE_LAUNCH",
+      "status": "VERIFY_BEFORE_LAUNCH"
+    },
+    {
+      "id": "emergency-placeholder",
+      "name": "VERIFY_BEFORE_LAUNCH: Local Emergency Services (India 112)",
+      "phone": "VERIFY_BEFORE_LAUNCH",
+      "hours": "24/7 (VERIFY_BEFORE_LAUNCH)",
+      "languages": ["en", "hi", "mr"],
+      "url": "VERIFY_BEFORE_LAUNCH",
+      "status": "VERIFY_BEFORE_LAUNCH"
+    }
+  ]
+}

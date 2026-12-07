@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --aaroh-bg: #faf8f5;
+  --aaroh-surface: #ffffff;
+  --aaroh-ink: #1c1917;
+  --aaroh-muted: #57534e;
+  --aaroh-accent: #115e59;
+  --aaroh-accent-soft: #f0fdfa;
+}
+
+html {
+  background-color: var(--aaroh-bg);
+  color: var(--aaroh-ink);
+}
+
+body {
+  font-family:
+    "Plus Jakarta Sans",
+    "Noto Sans Devanagari",
+    "Kohinoor Devanagari",
+    "Nirmala UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
