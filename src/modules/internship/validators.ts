@@ -1,4 +1,3 @@
-import path from "node:path";
 import { z } from "zod";
 
 export const MAX_INTERNSHIP_DOC_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -124,7 +123,8 @@ export function buildSafeInternshipDocumentPath(params: {
   mime: AllowedInternshipDocMime;
   timestampMs?: number;
 }): string {
-  const baseName = path.basename(params.originalFilename, path.extname(params.originalFilename));
+  const fileSegment = params.originalFilename.split(/[/\\]/).pop() ?? "";
+  const baseName = fileSegment.replace(/\.[^/.]+$/, "");
   const sanitizedSlug =
     baseName
       .toLowerCase()

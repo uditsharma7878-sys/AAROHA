@@ -63,6 +63,8 @@ export interface AdminReviewApplication {
   batchCode?: string | null;
   mentorLabel?: string | null;
   documentPath?: string | null;
+  credentialDocumentPath?: string | null;
+  identityDocumentPath?: string | null;
   learningSummary?: {
     completedModules: number;
     totalModules: number;

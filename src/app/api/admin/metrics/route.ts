@@ -50,10 +50,10 @@ export async function GET(request: Request) {
       .select("*", { count: "exact", head: true })
       .eq("account_status", "suspended"),
     sb
-      .from("profiles")
+      .from("professional_profiles")
       .select("*", { count: "exact", head: true })
-      .eq("account_status", "active")
-      .eq("primary_role_key", "verified_psychologist"),
+      .eq("verification_status", "approved")
+      .eq("is_publicly_listed", true),
     sb
       .from("internship_applications")
       .select("*", { count: "exact", head: true }),
@@ -67,7 +67,7 @@ export async function GET(request: Request) {
     sb
       .from("professional_applications")
       .select("*", { count: "exact", head: true })
-      .in("status", ["pending", "in_review"]),
+      .in("status", ["submitted", "pending_verification", "under_review"]),
     sb
       .from("wellness_resources")
       .select("*", { count: "exact", head: true })

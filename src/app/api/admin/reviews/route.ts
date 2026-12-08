@@ -12,11 +12,23 @@ import {
   INTERNSHIP_MODULES,
   pushLocalInternshipNotification,
 } from "@/modules/internship";
+import {
+  getLocalProfessionalStore,
+  pushLocalProfessionalNotification,
+} from "@/modules/professional";
 
 const reviewDecisionSchema = z.object({
   id: z.string().uuid(),
   kind: z.enum(["internship", "professional"]),
-  status: z.enum(["in_review", "approved", "verified", "rejected"]),
+  status: z.enum([
+    "in_review",
+    "pending_verification",
+    "under_review",
+    "approved",
+    "verified",
+    "rejected",
+    "suspended",
+  ]),
   reviewNote: z.string().trim().min(3).max(800),
   batchCode: z.string().trim().max(40).optional().nullable(),
   mentorLabel: z.string().trim().max(120).optional().nullable(),
@@ -30,6 +42,7 @@ export async function GET(request: Request) {
   if (actor.mode === "local_preview" || !actor.supabase) {
     const store = getLocalAdminStore();
     const internStore = getLocalInternshipStore();
+    const proStore = getLocalProfessionalStore();
 
     const enrichedInternshipApps: AdminReviewApplication[] =
       store.internshipApps.map((app) => {
@@ -61,10 +74,24 @@ export async function GET(request: Request) {
         };
       });
 
+    const enrichedProApps: AdminReviewApplication[] =
+      store.professionalApps.map((app) => {
+        const proRecord = proStore.applications.find((a) => a.id === app.id);
+        return {
+          ...app,
+          credentialDocumentPath:
+            proRecord?.credentialDocumentPath ??
+            app.credentialDocumentPath ??
+            null,
+          identityDocumentPath:
+            proRecord?.identityDocumentPath ?? app.identityDocumentPath ?? null,
+        };
+      });
+
     return NextResponse.json({
       ok: true,
       mode: "local_preview",
-      applications: [...enrichedInternshipApps, ...store.professionalApps],
+      applications: [...enrichedInternshipApps, ...enrichedProApps],
     });
   }
 
@@ -78,7 +105,7 @@ export async function GET(request: Request) {
     actor.supabase
       .from("professional_applications")
       .select(
-        "id, user_id, full_name, registration_council, license_reference, specialization, status, review_note, reviewed_at, created_at"
+        "id, user_id, full_name, registration_council, license_reference, specialization, status, review_note, credential_document_path, identity_document_path, reviewed_at, created_at"
       )
       .order("created_at", { ascending: false }),
   ]);
@@ -154,6 +181,8 @@ export async function GET(request: Request) {
       summary: r.specialization,
       status: r.status,
       reviewNote: r.review_note,
+      credentialDocumentPath: r.credential_document_path ?? null,
+      identityDocumentPath: r.identity_document_path ?? null,
       reviewedAt: r.reviewed_at,
       createdAt: r.created_at,
     })),
@@ -192,27 +221,28 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const { id, kind, status, reviewNote, batchCode, mentorLabel } = parsed.data;
-  if (kind === "internship" && status === "verified") {
-    return NextResponse.json(
-      {
-        ok: false,
-        code: "VALIDATION_ERROR",
-        message: "Internship status cannot be set to verified.",
-      },
-      { status: 400 }
-    );
-  }
-  if (kind === "professional" && status === "approved") {
-    return NextResponse.json(
-      {
-        ok: false,
-        code: "VALIDATION_ERROR",
-        message:
-          "Professional applications must use 'verified', not 'approved'.",
-      },
-      { status: 400 }
-    );
+  const { id, kind, reviewNote, batchCode, mentorLabel } = parsed.data;
+  let status = parsed.data.status;
+
+  if (kind === "internship") {
+    if (
+      status === "verified" ||
+      status === "pending_verification" ||
+      status === "under_review" ||
+      status === "suspended"
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "VALIDATION_ERROR",
+          message: `Internship status cannot be set to ${status}.`,
+        },
+        { status: 400 }
+      );
+    }
+  } else {
+    if (status === "verified") status = "approved";
+    if (status === "in_review") status = "under_review";
   }
 
   const { actor } = guard;
@@ -262,6 +292,29 @@ export async function PATCH(request: Request) {
         ]
           .filter(Boolean)
           .join(" · "),
+      });
+    } else {
+      const proStore = getLocalProfessionalStore();
+      const proApp = proStore.applications.find((a) => a.id === id);
+      if (proApp) {
+        proApp.status = status as typeof proApp.status;
+        proApp.reviewNote = reviewNote;
+        proApp.reviewedAt = now;
+        proApp.updatedAt = now;
+      }
+
+      const proProfile = proStore.profiles.find((p) => p.userId === item.userId);
+      if (proProfile) {
+        proProfile.verificationStatus = status as typeof proProfile.verificationStatus;
+        proProfile.isPubliclyListed = status === "approved";
+        proProfile.updatedAt = now;
+      }
+
+      pushLocalProfessionalNotification({
+        userId: item.userId,
+        applicationId: item.id,
+        title: `Credential review: ${status}`,
+        body: reviewNote,
       });
     }
 
@@ -351,6 +404,56 @@ export async function PATCH(request: Request) {
           .update({ primary_role_key: "psychology_student" })
           .eq("id", data.user_id)
           .in("primary_role_key", ["adult_user", "internship_applicant"]);
+      }
+    }
+  } else {
+    await actor.supabase
+      .from("professional_profiles")
+      .update({
+        verification_status: status,
+        is_publicly_listed: status === "approved",
+      })
+      .eq("user_id", data.user_id);
+
+    await actor.supabase.from("professional_notifications").insert({
+      user_id: data.user_id,
+      application_id: data.id,
+      title: `Credential review: ${status}`,
+      body: reviewNote,
+    });
+
+    const { data: proRole } = await actor.supabase
+      .from("roles")
+      .select("id")
+      .eq("key", "verified_psychologist")
+      .maybeSingle();
+
+    if (proRole?.id) {
+      if (status === "approved") {
+        await actor.supabase.from("user_roles").upsert(
+          {
+            user_id: data.user_id,
+            role_id: proRole.id,
+            assigned_by: actor.userId,
+          },
+          { onConflict: "user_id,role_id" }
+        );
+        await actor.supabase
+          .from("profiles")
+          .update({ primary_role_key: "verified_psychologist" })
+          .eq("id", data.user_id)
+          .eq("primary_role_key", "adult_user");
+      } else if (status === "rejected" || status === "suspended") {
+        await actor.supabase
+          .from("user_roles")
+          .delete()
+          .eq("user_id", data.user_id)
+          .eq("role_id", proRole.id);
+        await actor.supabase
+          .from("profiles")
+          .update({ primary_role_key: "adult_user" })
+          .eq("id", data.user_id)
+          .eq("primary_role_key", "verified_psychologist");
       }
     }
   }

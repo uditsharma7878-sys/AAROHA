@@ -16,6 +16,14 @@ import { EmptyState } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
 import type { AdminReviewApplication } from "@/modules/admin";
 
+type ReviewDecisionStatus =
+  | "in_review"
+  | "pending_verification"
+  | "under_review"
+  | "approved"
+  | "rejected"
+  | "suspended";
+
 export function ReviewsView() {
   const { pushToast } = useToast();
   const [applications, setApplications] = React.useState<
@@ -45,7 +53,7 @@ export function ReviewsView() {
 
   const handleDecision = async (
     app: AdminReviewApplication,
-    status: "in_review" | "approved" | "verified" | "rejected"
+    status: ReviewDecisionStatus
   ) => {
     const reviewNote = (noteById[app.id] ?? "").trim() || `Marked ${status}`;
     const payload: Record<string, unknown> = {
@@ -77,10 +85,15 @@ export function ReviewsView() {
     }
   };
 
-  const handleOpenDocument = async (documentPath: string) => {
-    const res = await fetch(
-      `/api/internship/documents?path=${encodeURIComponent(documentPath)}`
-    );
+  const handleOpenDocument = async (
+    kind: "internship" | "professional",
+    documentPath: string
+  ) => {
+    const endpoint =
+      kind === "internship"
+        ? "/api/internship/documents"
+        : "/api/professional/documents";
+    const res = await fetch(`${endpoint}?path=${encodeURIComponent(documentPath)}`);
     const json = await res.json().catch(() => ({}));
     if (res.ok && json.signedUrl) {
       window.open(json.signedUrl, "_blank", "noopener,noreferrer");
@@ -145,10 +158,42 @@ export function ReviewsView() {
                         <Button
                           size="sm"
                           variant="outline"
-                          onClick={() => handleOpenDocument(app.documentPath!)}
+                          onClick={() =>
+                            handleOpenDocument("internship", app.documentPath!)
+                          }
                         >
                           <FileText className="mr-1 h-3.5 w-3.5" />
                           View Document
+                        </Button>
+                      )}
+                      {app.credentialDocumentPath && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            handleOpenDocument(
+                              "professional",
+                              app.credentialDocumentPath!
+                            )
+                          }
+                        >
+                          <FileText className="mr-1 h-3.5 w-3.5" />
+                          Credential Doc
+                        </Button>
+                      )}
+                      {app.identityDocumentPath && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            handleOpenDocument(
+                              "professional",
+                              app.identityDocumentPath!
+                            )
+                          }
+                        >
+                          <FileText className="mr-1 h-3.5 w-3.5" />
+                          Identity Doc
                         </Button>
                       )}
                       <Badge variant="neutral">{app.status}</Badge>
@@ -217,7 +262,7 @@ export function ReviewsView() {
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     <div className="grow">
                       <Label htmlFor={`note-${app.id}`} className="text-xs">
-                        Review Note
+                        Review Note (Reason)
                       </Label>
                       <Input
                         id={`note-${app.id}`}
@@ -231,31 +276,69 @@ export function ReviewsView() {
                         placeholder="Document verification check outcome"
                       />
                     </div>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleDecision(app, "in_review")}
-                    >
-                      In Review
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={() =>
-                        handleDecision(
-                          app,
-                          app.kind === "professional" ? "verified" : "approved"
-                        )
-                      }
-                    >
-                      {app.kind === "professional" ? "Verify" : "Approve"}
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleDecision(app, "rejected")}
-                    >
-                      Reject
-                    </Button>
+                    {app.kind === "professional" ? (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            handleDecision(app, "pending_verification")
+                          }
+                        >
+                          Pending Verification
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleDecision(app, "under_review")}
+                        >
+                          Under Review
+                        </Button>
+                        <Button
+                          size="sm"
+                          onClick={() => handleDecision(app, "approved")}
+                        >
+                          Approve
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleDecision(app, "rejected")}
+                        >
+                          Reject
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleDecision(app, "suspended")}
+                        >
+                          Suspend
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleDecision(app, "in_review")}
+                        >
+                          In Review
+                        </Button>
+                        <Button
+                          size="sm"
+                          onClick={() => handleDecision(app, "approved")}
+                        >
+                          Approve
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleDecision(app, "rejected")}
+                        >
+                          Reject
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
