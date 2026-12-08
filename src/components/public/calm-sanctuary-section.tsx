@@ -32,6 +32,7 @@ function PhysicsBubble({
   baseY,
   tone,
   pointerRef,
+  activeInView,
   reducedMotion,
   onSelect,
   selected,
@@ -41,6 +42,7 @@ function PhysicsBubble({
   baseY: number;
   tone: string;
   pointerRef: React.MutableRefObject<{ x: number; y: number; active: boolean }>;
+  activeInView: boolean;
   reducedMotion: boolean;
   onSelect: () => void;
   selected: boolean;
@@ -59,7 +61,7 @@ function PhysicsBubble({
   });
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (reducedMotion || !activeInView) {
       targetX.set(baseX);
       targetY.set(baseY);
       return;
@@ -90,7 +92,7 @@ function PhysicsBubble({
 
     frame = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(frame);
-  }, [baseX, baseY, pointerRef, reducedMotion, targetX, targetY]);
+  }, [activeInView, baseX, baseY, pointerRef, reducedMotion, targetX, targetY]);
 
   return (
     <motion.button
@@ -127,8 +129,22 @@ export function CalmSanctuarySection() {
 
   const [breathPlaying, setBreathPlaying] = useState(true);
   const [selectedPrompt, setSelectedPrompt] = useState<string>("breathe");
+  const [clusterInView, setClusterInView] = useState(false);
   const clusterRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false });
+
+  useEffect(() => {
+    if (!clusterRef.current) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        if (first) setClusterInView(first.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(clusterRef.current);
+    return () => io.disconnect();
+  }, []);
 
   const handleClusterMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isFine || reducedMotion || !clusterRef.current) return;
@@ -147,26 +163,26 @@ export function CalmSanctuarySection() {
   const activeBreath = breathPlaying && !reducedMotion;
 
   return (
-    <section className="relative overflow-hidden bg-[#faf8f5] py-20 sm:py-28">
-      {/* Ambient background soft drift */}
+    <section className="relative overflow-hidden bg-white py-20 sm:py-28">
+      {/* Subtle studio ambient aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-[-8%] h-80 w-80 rounded-full bg-[#3b667d]/10 blur-3xl"
+        className="pointer-events-none absolute -top-20 left-[-8%] h-80 w-80 rounded-full bg-[#f5cd47]/18 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-6%] bottom-0 h-80 w-80 rounded-full bg-[#2e6f64]/10 blur-3xl"
+        className="pointer-events-none absolute right-[-6%] bottom-0 h-80 w-80 rounded-full bg-[#135e50]/10 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-[#2e6f64] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#135e50] uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 text-3xl font-light tracking-tight text-[#16232b] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#090d12] sm:text-4xl">
             {t("heading")}
           </h2>
-          <p className="mt-3 text-base text-[#4d5e68]">{t("subheading")}</p>
+          <p className="mt-3 text-base text-[#253342]">{t("subheading")}</p>
         </div>
 
         {/* Staggered Bento Grid with 3D Hover Tilt */}
@@ -198,14 +214,14 @@ export function CalmSanctuarySection() {
                     }
               }
             >
-              <TiltCard className="h-full rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8eff3] text-[#1c3847]">
+              <TiltCard className="h-full rounded-3xl border border-[#090d12]/15 bg-[#f4f7fb] p-6 shadow-xs">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#090d12] text-[#f5cd47]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-base font-medium text-[#16232b]">
+                <h3 className="mt-4 text-base font-semibold text-[#090d12]">
                   {t(`grid.${key}.title`)}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4d5e68]">
+                <p className="mt-2 text-sm leading-relaxed text-[#253342]">
                   {t(`grid.${key}.body`)}
                 </p>
               </TiltCard>
@@ -308,15 +324,15 @@ export function CalmSanctuarySection() {
           </div>
 
           {/* Spring Physics Interactive Grounding Cluster */}
-          <div className="flex flex-col justify-between rounded-3xl border border-stone-200/90 bg-[#f1ece4]/75 p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#090d12]/15 bg-[#f4f7fb] p-6 shadow-xs sm:p-8">
             <div>
-              <p className="text-[11px] font-medium tracking-[0.14em] text-[#2e6f64] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-[#135e50] uppercase">
                 {t("physics.kicker")}
               </p>
-              <h3 className="mt-1.5 text-xl font-medium text-[#16232b]">
+              <h3 className="mt-1.5 text-xl font-semibold text-[#090d12]">
                 {t("physics.title")}
               </h3>
-              <p className="mt-1.5 text-sm text-[#4d5e68]">
+              <p className="mt-1.5 text-sm text-[#253342]">
                 {t("physics.body")}
               </p>
             </div>
@@ -325,7 +341,7 @@ export function CalmSanctuarySection() {
               ref={clusterRef}
               onPointerMove={handleClusterMove}
               onPointerLeave={handleClusterLeave}
-              className="relative mt-5 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-300/60 bg-white/70"
+              className="relative mt-5 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-[#090d12]/15 bg-white"
             >
               {GROUNDING_NODES.map((node) => (
                 <PhysicsBubble
@@ -335,6 +351,7 @@ export function CalmSanctuarySection() {
                   baseY={node.y}
                   tone={node.tone}
                   pointerRef={pointerRef}
+                  activeInView={clusterInView}
                   reducedMotion={reducedMotion}
                   selected={selectedPrompt === node.key}
                   onSelect={() => setSelectedPrompt(node.key)}

@@ -247,15 +247,15 @@ export function CommunityWalkCanvas() {
   }, [reducedMotion]);
 
   return (
-    <section className="relative overflow-hidden border-t border-stone-200/80 bg-gradient-to-b from-[#faf8f5] to-[#eae4da] pt-16">
+    <section className="relative overflow-hidden border-t border-[#090d12]/10 bg-gradient-to-b from-white to-[#f4f7fb] pt-16">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="text-[11px] font-medium tracking-[0.16em] text-[#4d5e68] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#135e50] uppercase">
           {t("eyebrow")}
         </p>
-        <h2 className="mt-3 text-3xl font-light tracking-tight text-[#16232b] sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#090d12] sm:text-4xl">
           {t("heading")}
         </h2>
-        <p className="mt-3 text-base text-[#4d5e68]">{t("body")}</p>
+        <p className="mt-3 text-base text-[#253342]">{t("body")}</p>
       </div>
 
       <div ref={wrapperRef} className="relative mt-6 h-64 w-full sm:h-80">

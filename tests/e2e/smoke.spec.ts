@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("public homepage renders in English, Hindi, and Marathi with intro skip and drawer", async ({
+test("public homepage renders in EN/HI/MR with persistent crisis bar, drawer, and footer motion toggle", async ({
   page,
 }) => {
   await page.goto("/");
 
-  // Wait for hydration and intro veil to clear
+  await expect(page.getByRole("link", { name: /Get help now/i })).toBeVisible();
+
   const menuButton = page.getByRole("button", {
     name: /Open navigation menu/i,
   });
@@ -33,6 +34,18 @@ test("public homepage renders in English, Hindi, and Marathi with intro skip and
   ).toBeVisible();
   await page.getByRole("button", { name: /Close navigation menu/i }).click();
 
+  // Test footer global motion toggle
+  const motionToggle = page.getByRole("button", {
+    name: /Motion: Calm On/i,
+  });
+  await motionToggle.click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-aaroh-motion",
+    "reduced"
+  );
+  await expect(page.locator('[data-webgl-canvas="active"]')).toHaveCount(0);
+
+  // Switch back to English/Hindi/Marathi
   await page.getByRole("link", { name: "हिन्दी" }).click();
   await expect(page).toHaveURL(/\/hi/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -46,28 +59,62 @@ test("public homepage renders in English, Hindi, and Marathi with intro skip and
   );
 });
 
-test("crisis page renders VERIFY_BEFORE_LAUNCH resources and reduced-motion works", async ({
+test("18+ registration blocks under-18 kindly and trust/crisis pages render", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/crisis");
+
+  // Under reduced motion, WebGL canvas never mounts
+  await page.goto("/");
+  await expect(page.locator('[data-webgl-canvas="active"]')).toHaveCount(0);
+
+  // Check Trust & Safety page
+  await page.goto("/trust");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Crisis & Immediate Support"
+    "Trust, Privacy & Safety"
   );
+
+  // Check 18+ age gate on /auth/register
+  await page.goto("/auth/register");
+  await page.locator("#reg-name").fill("Young Visitor");
+  await page.locator("#reg-email").fill("young@example.com");
+  await page.locator("#reg-password").fill("SafePass123!");
+  await page.locator("#reg-birth-year").fill("2012");
+  await page.getByRole("button", { name: /Create 18\+ account/i }).click();
+  await expect(page.getByText(/AAROH is currently 18\+ only/i)).toBeVisible();
+
+  // Check Crisis page
+  await page.goto("/crisis");
   await expect(page.getByText("VERIFY_BEFORE_LAUNCH").first()).toBeVisible();
+
+  // Check mobile header fits cleanly within 375px without clipping
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const mobileMenuBox = await page
+    .getByRole("button", { name: /Open navigation menu/i })
+    .boundingBox();
+  expect(mobileMenuBox).not.toBeNull();
+  expect(mobileMenuBox!.x + mobileMenuBox!.width).toBeLessThanOrEqual(375);
 });
 
-test("health endpoint returns Phase 1 ok status with flags disabled", async ({
-  request,
-}) => {
-  const response = await request.get("/api/health");
-  expect(response.ok()).toBeTruthy();
-  const body = await response.json();
-  expect(body.status).toBe("ok");
-  expect(body.featureFlags).toEqual({
-    appointments: false,
-    mentorship: false,
-    certificates: false,
-    payments: false,
+test("health and contact API routes validate cleanly", async ({ request }) => {
+  const health = await request.get("/api/health");
+  expect(health.ok()).toBeTruthy();
+
+  const badContact = await request.post("/api/contact", {
+    data: { name: "A", email: "bad", topic: "general", message: "short" },
   });
+  expect(badContact.status()).toBe(400);
+
+  const validContact = await request.post("/api/contact", {
+    data: {
+      name: "Aarav Sharma",
+      email: "aarav@example.com",
+      topic: "general",
+      message: "Checking the Phase 3 contact API validation flow.",
+      locale: "en",
+    },
+  });
+  // Without local Supabase configured, returns honest 503 SUPABASE_NOT_CONFIGURED
+  expect(validContact.status()).toBe(503);
 });

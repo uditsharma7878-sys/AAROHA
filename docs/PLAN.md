@@ -1,24 +1,17 @@
-# Phase 2 Plan: Design Analysis & Public Website (`/`)
+# Phase 3 Plan: Design System & Public Website
 
 ## Scope
 
-Build the award-grade, calm, accessible, multilingual (`en`, `hi`, `mr`) public website for AAROH using the inspected references in `design-references/` (`skiper17.json`, `skiper30.json`, `skiper39.json`) and the inspected ChatGPT/Dribbble mockup (`https://chatgpt.com/s/i_6b1707859e5081918d1617fd9a7e76a2`), while adhering strictly to AAROH's honesty, 18+, zero-budget, and `prefers-reduced-motion` rules.
+Deliver the complete, reusable AAROH design system, typed motion layer (with global user motion toggle and `useDeviceCapability`), all public website pages and sections (`en`/`hi`/`mr`), persistent `"In crisis? Get help now"` bar on every page, `/trust` safety page, `/auth/login` + `/auth/register` (18+ gated), `contact_messages` Supabase migration + Zod/rate-limited `/api/contact`, Lighthouse mobile verification (85+ perf / 95+ a11y), and browser QA across mobile/tablet/desktop.
 
 ## Deliverables
 
-1. **`docs/DESIGN-ANALYSIS.md`**: Complete inspection of all 4 design references, license audit (Skiper UI, GSAP/Webflow, Dribbble reference), conflict resolutions, WCAG AA palette, and Devanagari-ready typography pairing.
-2. **Frontend Stack Additions**: `gsap`, `@gsap/react`, `lenis`, `motion`, `three`, `@types/three`, `@react-three/fiber`, `embla-carousel-react`.
-3. **Public Motion & WebGL Infrastructure**:
-   - Skippable session-once intro loader (`< 1.8s`, skipped under `prefers-reduced-motion`).
-   - Lenis smooth scroll synced with GSAP ScrollTrigger (public site only; disabled under reduced motion).
-   - Desktop fine-pointer custom cursor + magnetic CTAs + scroll progress indicator.
-   - Smooth route transition wrapper with focus restoration & reduced-motion fallback.
-   - Lazy-loaded `react-three-fiber` calm WebGL hero shader/particle backdrop with low-power/slow-network/WebGL/reduced-motion CSS fallback, DPR cap, off-screen/hidden-tab pause, and resource disposal.
-4. **Rebuilt Design-Reference Sections**:
-   - **Editorial Hero + Slide Deck**: Slate-teal-to-cream misty hero inspired by the Vellura layout (no fake `1M+` metrics or fake booking CTAs) with accessible slide switching.
-   - **Pinned Storytelling Stack (`StickyStoryStack`, inspired by `skiper17`)**: GSAP ScrollTrigger pinned card stack for AAROH's core wellness & learning pillars.
-   - **Multi-Column Parallax Sanctuary (`ParallaxSanctuary`, inspired by `skiper30`)**: Motion scroll-linked vertical parallax gallery with calm editorial visuals.
-   - **Community Horizon Canvas (`CommunityWalkCanvas`, inspired by `skiper39`)**: GSAP + Canvas walking figures scene celebrating shared human resilience, with procedural sprite atlas, DPR cap, visibility pause, and reduced-motion static fallback.
-   - **Ecosystem Slider (`EcosystemCarousel`)**: Embla Carousel for the 5 portals & multilingual resources with drag, keyboard arrows, and pause/play.
-5. **Public Safety & Legal Pages**: `/crisis` (backed by `config/crisis-resources.json` with `VERIFY_BEFORE_LAUNCH` notices), `/legal/privacy`, and `/legal/terms` placeholders pending counsel review.
-6. **Verification**: Lint, format check, strict TypeScript, Vitest, Playwright (including reduced-motion & locale checks), production build, and Antigravity browser verification at mobile/tablet/desktop widths.
+1. **`docs/DESIGN-ANALYSIS.md` & `docs/PLAN.md`**: Document motion language (durations, easings, stagger, spring configs, WebGL FPS/memory targets).
+2. **Design System (`src/components/ui/`)**: `Button` (with magnetic variant), `Card`, `Input`, `Textarea`, `Label`, `Checkbox`, `FormField`, `Modal`, `DropdownMenu`, `Tabs`, `Alert`, `ToastProvider`/`useToast`, `Table`, `Skeleton`, `EmptyState`, `ErrorState`.
+3. **Typed Motion Layer (`src/components/motion/` & `src/lib/motion-prefs.ts`)**: `MotionPreferenceProvider` (global footer toggle + `useReducedMotion` + `useDeviceCapability`), `SmoothScrollProvider`, `Reveal`, `SplitText`, `Parallax`, `PinSection`, `CustomCursor`, `MagneticButton`, `PageTransition`.
+4. **Database & API**: `supabase/migrations/202612080001_contact_messages.sql` (RLS enabled) + `POST /api/contact` (Zod + rate limit + honest unconfigured-DB handling).
+5. **Public Pages & Auth UI**:
+   - Persistent `"In crisis? Get help now"` link on every page (`/` and portals) -> `/crisis`.
+   - Public homepage sections: Intro loader, full-screen sliding hero (with pause), navbar + mobile drawer, pinned 3 ecosystems storytelling, features, internship info, honest "psychologists coming soon", resources preview slider, mission & vision, FAQ, contact form, footer (with global motion toggle).
+   - Dedicated pages: `/trust` (privacy/safety/trust), `/auth/login`, `/auth/register` (18+ gate + Google & Email/Password UI), `/crisis`, `/legal/privacy`, `/legal/terms`.
+6. **QA & Performance**: Vitest, Playwright (reduced-motion & no-WebGL checks), Lighthouse mobile audit against production `next start`, browser screenshots, and branch commit.

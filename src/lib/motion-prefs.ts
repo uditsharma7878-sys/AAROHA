@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/components/motion/motion-provider";
 
 interface NavigatorExtras extends Navigator {
   deviceMemory?: number;
@@ -10,88 +11,119 @@ interface NavigatorExtras extends Navigator {
   };
 }
 
-/**
- * Tracks the user's prefers-reduced-motion setting reactively.
- * Defaults to true on first SSR pass until client hydrates safely.
- */
-export function useReducedMotionPref(): boolean {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return reduced;
+export interface DeviceCapability {
+  reducedMotion: boolean;
+  finePointer: boolean;
+  isTouch: boolean;
+  lowMemory: boolean;
+  lowCpu: boolean;
+  slowNetwork: boolean;
+  webglSupported: boolean;
+  canUseWebGL: boolean;
 }
 
 /**
- * Detects desktop fine pointers (mouse/trackpad) for optional cursor effects.
+ * Evaluates device hardware, network, pointer, WebGL, and reduced-motion capability.
+ * Short-circuits before probing WebGL on touch, low-power, slow-network, or
+ * reduced-motion devices so mobile never pays GPU/SwiftShader startup cost.
  */
-export function useFinePointer(): boolean {
-  const [isFine, setIsFine] = useState(false);
+export function useDeviceCapability(): DeviceCapability {
+  const reducedMotion = useReducedMotion();
+  const [caps, setCaps] = useState<
+    Omit<DeviceCapability, "reducedMotion" | "canUseWebGL">
+  >({
+    finePointer: false,
+    isTouch: false,
+    lowMemory: false,
+    lowCpu: false,
+    slowNetwork: false,
+    webglSupported: false,
+  });
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(pointer: fine)");
-    const update = () => setIsFine(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return isFine;
-}
-
-/**
- * Evaluates whether WebGL should mount: requires WebGL context support,
- * disables on reduced motion, low-memory/low-CPU devices, and save-data/slow connections.
- */
-export function useCanUseWebGL(reducedMotion: boolean): boolean {
-  const [eligible, setEligible] = useState(false);
-
-  useEffect(() => {
-    if (reducedMotion || typeof window === "undefined") {
-      setEligible(false);
-      return;
-    }
+    if (typeof window === "undefined") return;
 
     const nav = navigator as NavigatorExtras;
-    if (nav.connection?.saveData) {
-      setEligible(false);
-      return;
-    }
-    const netType = nav.connection?.effectiveType;
-    if (netType === "slow-2g" || netType === "2g") {
-      setEligible(false);
-      return;
-    }
-    if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2) {
-      setEligible(false);
-      return;
-    }
-    if (
-      typeof nav.hardwareConcurrency === "number" &&
-      nav.hardwareConcurrency <= 2
-    ) {
-      setEligible(false);
-      return;
-    }
+    const fineMq = window.matchMedia("(pointer: fine)");
+    const coarseMq = window.matchMedia("(pointer: coarse)");
 
-    try {
-      const canvas = document.createElement("canvas");
-      const gl =
-        canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: true }) ||
-        canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
-      setEligible(Boolean(gl));
-    } catch {
-      setEligible(false);
-    }
+    const lowMemory =
+      typeof nav.deviceMemory === "number" && nav.deviceMemory <= 2;
+    const lowCpu =
+      typeof nav.hardwareConcurrency === "number" &&
+      nav.hardwareConcurrency <= 2;
+    const netType = nav.connection?.effectiveType;
+    const slowNetwork = Boolean(
+      nav.connection?.saveData || netType === "slow-2g" || netType === "2g"
+    );
+
+    const evaluate = () => {
+      const finePointer = fineMq.matches;
+      const isDesktopViewport = window.innerWidth >= 1024;
+      const isTouch = (coarseMq.matches && !finePointer) || !isDesktopViewport;
+
+      let webglSupported = false;
+      if (
+        !reducedMotion &&
+        finePointer &&
+        !isTouch &&
+        !lowMemory &&
+        !lowCpu &&
+        !slowNetwork
+      ) {
+        try {
+          const canvas = document.createElement("canvas");
+          const gl =
+            canvas.getContext("webgl2", {
+              failIfMajorPerformanceCaveat: true,
+            }) ||
+            canvas.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+          webglSupported = Boolean(gl);
+        } catch {
+          webglSupported = false;
+        }
+      }
+
+      setCaps({
+        finePointer,
+        isTouch,
+        lowMemory,
+        lowCpu,
+        slowNetwork,
+        webglSupported,
+      });
+    };
+
+    evaluate();
+    fineMq.addEventListener("change", evaluate);
+    return () => fineMq.removeEventListener("change", evaluate);
   }, [reducedMotion]);
 
-  return eligible;
+  const canUseWebGL =
+    !reducedMotion &&
+    caps.webglSupported &&
+    caps.finePointer &&
+    !caps.isTouch &&
+    !caps.lowMemory &&
+    !caps.lowCpu &&
+    !caps.slowNetwork;
+
+  return {
+    ...caps,
+    reducedMotion,
+    canUseWebGL,
+  };
+}
+
+export function useReducedMotionPref(): boolean {
+  return useReducedMotion();
+}
+
+export function useFinePointer(): boolean {
+  return useDeviceCapability().finePointer;
+}
+
+export function useCanUseWebGL(reducedMotion: boolean): boolean {
+  const caps = useDeviceCapability();
+  return !reducedMotion && caps.canUseWebGL;
 }

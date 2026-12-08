@@ -103,3 +103,22 @@
 - **Display & UI Sans (`--font-sans`)**: `Plus Jakarta Sans` (Latin) paired seamlessly with `Noto Sans Devanagari` (Devanagari — clean matra rendering, open counters, harmonious x-height alignment with Plus Jakarta Sans).
 - **Editorial Serif Accent (`--font-serif`)**: `Instrument Serif` / `Noto Serif Devanagari` (optional italic/editorial accents in English, clean serif fallback for Devanagari).
 - **Rules**: Light-to-regular (`300`–`500`) display headings with `line-height: 1.12` for Latin and `1.28` for Devanagari (`:lang(hi), :lang(mr)`) so ascenders/matras never clip during line-reveal animations.
+
+---
+
+## 5. AAROH Motion Language
+
+Motion on AAROH must feel **calm, slow, and grounding**—never abrupt, flashy, or strobing.
+
+| Parameter                        | Value                                          | Usage                                                                                   |
+| :------------------------------- | :--------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| **Primary Ease (`ease-calm`)**   | `cubic-bezier(0.22, 1, 0.36, 1)`               | Page transitions, masked text reveals, drawer slides, card entrances                    |
+| **Ambient Ease (`ease-breath`)** | `easeInOut` (`8s` cycle)                       | Guided breathing mandala, hero mist oscillation                                         |
+| **Micro-Interaction Duration**   | `180ms` – `320ms`                              | Hover sweeps, button states, dropdowns, modals, tabs                                    |
+| **Section Reveal Duration**      | `500ms` – `650ms`                              | `Reveal` / `SplitText` entrances (`amount: 0.25`, `once: true`)                         |
+| **Page Transition Duration**     | `320ms`                                        | Smooth cross-fade (`y: 8px -> 0`) between public routes                                 |
+| **Intro Curtain Duration**       | `1350ms` max (skippable)                       | Session-once welcome veil (`sessionStorage`), skipped if reduced motion                 |
+| **Stagger Cadence**              | `45ms` (words) / `80ms` (grid items)           | Word-level Devanagari-safe text reveals and Bento cards                                 |
+| **Spring Physics**               | `stiffness: 110, damping: 16, mass: 0.9`       | Grounding thought-bubble cluster and subtle magnetic button return                      |
+| **Lenis Smooth Scroll**          | `lerp: 0.085`                                  | Public website only; disabled automatically on portals and reduced-motion               |
+| **WebGL Performance Target**     | `dpr <= 1.5`, `30–60 FPS` active, `0 FPS` idle | Pauses via `IntersectionObserver` & `visibilitychange`; disposes GPU buffers on unmount |

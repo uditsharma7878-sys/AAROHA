@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useFinePointer, useReducedMotionPref } from "@/lib/motion-prefs";
+import { cn } from "@/lib/utils";
 
 interface MagneticWrapperProps {
   children: React.ReactNode;
@@ -40,7 +41,10 @@ export function MagneticWrapper({
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={`inline-block transition-transform duration-300 ease-out will-change-transform ${className}`}
+      className={cn(
+        "inline-block transition-transform duration-300 ease-out will-change-transform",
+        className
+      )}
     >
       {children}
     </div>
