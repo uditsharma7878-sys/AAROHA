@@ -23,3 +23,4 @@ export class UnimplementedPhoneOtpProvider implements PhoneOtpProvider {
 }
 
 export * from "./age-gate";
+export * from "./rate-limit";

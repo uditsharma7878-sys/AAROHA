@@ -1,24 +1,12 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PortalStub } from "@/components/portal-stub";
-import { WELLNESS_MODULE } from "@/modules/wellness";
+import { setRequestLocale } from "next-intl/server";
+import { DashboardView } from "@/components/wellness/dashboard-view";
 
-export default async function WellnessPortalPage({
+export default async function WellnessDashboardPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("portals");
-
-  return (
-    <PortalStub
-      title={t("wellnessTitle")}
-      description={t("wellnessDesc")}
-      routePath={WELLNESS_MODULE.basePath}
-      requiredPermission={WELLNESS_MODULE.requiredPermission}
-      plannedFeatures={WELLNESS_MODULE.features}
-      gatedFlags={["appointments", "payments"]}
-    />
-  );
+  return <DashboardView />;
 }
