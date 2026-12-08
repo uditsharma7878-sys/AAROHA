@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,10 @@ export function ReviewsView() {
     AdminReviewApplication[]
   >([]);
   const [noteById, setNoteById] = React.useState<Record<string, string>>({});
+  const [batchById, setBatchById] = React.useState<Record<string, string>>({});
+  const [mentorById, setMentorById] = React.useState<Record<string, string>>(
+    {}
+  );
   const [loading, setLoading] = React.useState(true);
 
   const loadApps = React.useCallback(async () => {
@@ -43,19 +48,47 @@ export function ReviewsView() {
     status: "in_review" | "approved" | "verified" | "rejected"
   ) => {
     const reviewNote = (noteById[app.id] ?? "").trim() || `Marked ${status}`;
+    const payload: Record<string, unknown> = {
+      id: app.id,
+      kind: app.kind,
+      status,
+      reviewNote,
+    };
+
+    if (app.kind === "internship") {
+      payload.batchCode = batchById[app.id] ?? app.batchCode ?? "";
+      payload.mentorLabel = mentorById[app.id] ?? app.mentorLabel ?? "";
+    }
+
     const res = await fetch("/api/admin/reviews", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: app.id,
-        kind: app.kind,
-        status,
-        reviewNote,
-      }),
+      body: JSON.stringify(payload),
     });
     if (res.ok) {
       pushToast({ title: `Application updated (${status}).`, tone: "success" });
       await loadApps();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      pushToast({
+        title: err.message ?? "Could not update review decision.",
+        tone: "warning",
+      });
+    }
+  };
+
+  const handleOpenDocument = async (documentPath: string) => {
+    const res = await fetch(
+      `/api/internship/documents?path=${encodeURIComponent(documentPath)}`
+    );
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.signedUrl) {
+      window.open(json.signedUrl, "_blank", "noopener,noreferrer");
+    } else {
+      pushToast({
+        title: json.message ?? "Document preview unavailable.",
+        tone: "warning",
+      });
     }
   };
 
@@ -78,7 +111,8 @@ export function ReviewsView() {
             Review Queue ({applications.length})
           </CardTitle>
           <CardDescription>
-            Every decision records reviewer identity and audit trail timestamp.
+            Every decision records reviewer identity, notification dispatch,
+            and audit trail timestamp.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -106,9 +140,80 @@ export function ReviewsView() {
                         {app.credentialOrProgram}
                       </div>
                     </div>
-                    <Badge variant="neutral">{app.status}</Badge>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {app.documentPath && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleOpenDocument(app.documentPath!)}
+                        >
+                          <FileText className="mr-1 h-3.5 w-3.5" />
+                          View Document
+                        </Button>
+                      )}
+                      <Badge variant="neutral">{app.status}</Badge>
+                    </div>
                   </div>
                   <p className="mt-2 text-xs text-[#253342]">{app.summary}</p>
+
+                  {app.kind === "internship" && app.learningSummary && (
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs text-[#253342]">
+                      <Badge variant="neutral">
+                        Modules: {app.learningSummary.completedModules}/
+                        {app.learningSummary.totalModules}
+                      </Badge>
+                      <Badge variant="neutral">
+                        Quizzes: {app.learningSummary.passedQuizzes}/
+                        {app.learningSummary.totalModules}
+                      </Badge>
+                      <Badge variant="neutral">
+                        Assignments: {app.learningSummary.submittedAssignments}/
+                        {app.learningSummary.totalModules}
+                      </Badge>
+                      <Badge variant="neutral">
+                        Simulations: {app.learningSummary.completedSimulations}/
+                        {app.learningSummary.totalSimulations}
+                      </Badge>
+                    </div>
+                  )}
+
+                  {app.kind === "internship" && (
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                      <div>
+                        <Label htmlFor={`batch-${app.id}`} className="text-xs">
+                          Batch Code
+                        </Label>
+                        <Input
+                          id={`batch-${app.id}`}
+                          value={batchById[app.id] ?? app.batchCode ?? ""}
+                          onChange={(e) =>
+                            setBatchById((prev) => ({
+                              ...prev,
+                              [app.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="e.g. INT-2026-B1"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor={`mentor-${app.id}`} className="text-xs">
+                          Mentor Assignment (Optional)
+                        </Label>
+                        <Input
+                          id={`mentor-${app.id}`}
+                          value={mentorById[app.id] ?? app.mentorLabel ?? ""}
+                          onChange={(e) =>
+                            setMentorById((prev) => ({
+                              ...prev,
+                              [app.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Assigned coordinator or pending mentorship flag"
+                        />
+                      </div>
+                    </div>
+                  )}
+
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     <div className="grow">
                       <Label htmlFor={`note-${app.id}`} className="text-xs">

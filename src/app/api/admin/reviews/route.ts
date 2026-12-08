@@ -6,12 +6,20 @@ import {
   type AdminReviewApplication,
 } from "@/modules/admin";
 import { recordAdminAudit } from "@/modules/admin/audit-writer";
+import {
+  FICTIONAL_SIMULATIONS,
+  getLocalInternshipStore,
+  INTERNSHIP_MODULES,
+  pushLocalInternshipNotification,
+} from "@/modules/internship";
 
 const reviewDecisionSchema = z.object({
   id: z.string().uuid(),
   kind: z.enum(["internship", "professional"]),
   status: z.enum(["in_review", "approved", "verified", "rejected"]),
   reviewNote: z.string().trim().min(3).max(800),
+  batchCode: z.string().trim().max(40).optional().nullable(),
+  mentorLabel: z.string().trim().max(120).optional().nullable(),
 });
 
 export async function GET(request: Request) {
@@ -21,10 +29,42 @@ export async function GET(request: Request) {
   const { actor } = guard;
   if (actor.mode === "local_preview" || !actor.supabase) {
     const store = getLocalAdminStore();
+    const internStore = getLocalInternshipStore();
+
+    const enrichedInternshipApps: AdminReviewApplication[] =
+      store.internshipApps.map((app) => {
+        const internRecord = internStore.applications.find(
+          (a) => a.id === app.id
+        );
+        const progress = internStore.moduleProgress.get(app.userId) ?? [];
+        const assignments = internStore.assignments.filter(
+          (a) => a.userId === app.userId
+        );
+        const simIds = new Set(
+          internStore.simulationAttempts
+            .filter((s) => s.userId === app.userId)
+            .map((s) => s.simulationId)
+        );
+        return {
+          ...app,
+          batchCode: internRecord?.batchCode ?? app.batchCode ?? null,
+          mentorLabel: internRecord?.mentorLabel ?? app.mentorLabel ?? null,
+          documentPath: internRecord?.documentPath ?? app.documentPath ?? null,
+          learningSummary: {
+            completedModules: progress.filter((p) => p.readingCompleted).length,
+            totalModules: INTERNSHIP_MODULES.length,
+            passedQuizzes: progress.filter((p) => p.quizPassed).length,
+            submittedAssignments: assignments.length,
+            completedSimulations: simIds.size,
+            totalSimulations: FICTIONAL_SIMULATIONS.length,
+          },
+        };
+      });
+
     return NextResponse.json({
       ok: true,
       mode: "local_preview",
-      applications: [...store.internshipApps, ...store.professionalApps],
+      applications: [...enrichedInternshipApps, ...store.professionalApps],
     });
   }
 
@@ -32,7 +72,7 @@ export async function GET(request: Request) {
     actor.supabase
       .from("internship_applications")
       .select(
-        "id, user_id, applicant_name, institution, degree_program, statement_summary, status, review_note, reviewed_at, created_at"
+        "id, user_id, applicant_name, institution, degree_program, year_of_study, statement_summary, status, review_note, batch_code, mentor_label, document_path, reviewed_at, created_at"
       )
       .order("created_at", { ascending: false }),
     actor.supabase
@@ -43,20 +83,67 @@ export async function GET(request: Request) {
       .order("created_at", { ascending: false }),
   ]);
 
+  const studentUserIds = [
+    ...new Set((internRows ?? []).map((r) => r.user_id)),
+  ];
+
+  const [progRes, assignRes, simRes] =
+    studentUserIds.length > 0
+      ? await Promise.all([
+          actor.supabase
+            .from("internship_module_progress")
+            .select("user_id, reading_completed, quiz_passed")
+            .in("user_id", studentUserIds),
+          actor.supabase
+            .from("internship_assignment_submissions")
+            .select("user_id, module_id")
+            .in("user_id", studentUserIds),
+          actor.supabase
+            .from("internship_simulation_attempts")
+            .select("user_id, simulation_id")
+            .in("user_id", studentUserIds),
+        ])
+      : [{ data: [] }, { data: [] }, { data: [] }];
+
   const applications: AdminReviewApplication[] = [
-    ...(internRows ?? []).map((r) => ({
-      id: r.id,
-      kind: "internship" as const,
-      userId: r.user_id,
-      applicantName: r.applicant_name,
-      organizationOrCouncil: r.institution,
-      credentialOrProgram: r.degree_program,
-      summary: r.statement_summary,
-      status: r.status,
-      reviewNote: r.review_note,
-      reviewedAt: r.reviewed_at,
-      createdAt: r.created_at,
-    })),
+    ...(internRows ?? []).map((r) => {
+      const userProg = (progRes.data ?? []).filter(
+        (p) => p.user_id === r.user_id
+      );
+      const userAssign = (assignRes.data ?? []).filter(
+        (a) => a.user_id === r.user_id
+      );
+      const userSims = new Set(
+        (simRes.data ?? [])
+          .filter((s) => s.user_id === r.user_id)
+          .map((s) => s.simulation_id)
+      );
+
+      return {
+        id: r.id,
+        kind: "internship" as const,
+        userId: r.user_id,
+        applicantName: r.applicant_name,
+        organizationOrCouncil: r.institution,
+        credentialOrProgram: `${r.degree_program} (${r.year_of_study ?? ""})`,
+        summary: r.statement_summary,
+        status: r.status,
+        reviewNote: r.review_note,
+        batchCode: r.batch_code ?? null,
+        mentorLabel: r.mentor_label ?? null,
+        documentPath: r.document_path ?? null,
+        learningSummary: {
+          completedModules: userProg.filter((p) => p.reading_completed).length,
+          totalModules: INTERNSHIP_MODULES.length,
+          passedQuizzes: userProg.filter((p) => p.quiz_passed).length,
+          submittedAssignments: userAssign.length,
+          completedSimulations: userSims.size,
+          totalSimulations: FICTIONAL_SIMULATIONS.length,
+        },
+        reviewedAt: r.reviewed_at,
+        createdAt: r.created_at,
+      };
+    }),
     ...(proRows ?? []).map((r) => ({
       id: r.id,
       kind: "professional" as const,
@@ -105,7 +192,7 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const { id, kind, status, reviewNote } = parsed.data;
+  const { id, kind, status, reviewNote, batchCode, mentorLabel } = parsed.data;
   if (kind === "internship" && status === "verified") {
     return NextResponse.json(
       {
@@ -146,12 +233,47 @@ export async function PATCH(request: Request) {
     item.reviewNote = reviewNote;
     item.reviewedAt = now;
 
+    if (kind === "internship") {
+      const normalizedBatch = batchCode?.trim() || null;
+      const normalizedMentor = mentorLabel?.trim() || null;
+      item.batchCode = normalizedBatch;
+      item.mentorLabel = normalizedMentor;
+
+      const internApp = getLocalInternshipStore().applications.find(
+        (a) => a.id === id
+      );
+      if (internApp) {
+        internApp.status = status as typeof internApp.status;
+        internApp.reviewNote = reviewNote;
+        internApp.batchCode = normalizedBatch;
+        internApp.mentorLabel = normalizedMentor;
+        internApp.reviewedAt = now;
+        internApp.updatedAt = now;
+      }
+
+      pushLocalInternshipNotification({
+        userId: item.userId,
+        applicationId: item.id,
+        title: `Application status: ${status}`,
+        body: [
+          reviewNote,
+          normalizedBatch ? `Batch: ${normalizedBatch}` : null,
+          normalizedMentor ? `Mentor assignment: ${normalizedMentor}` : null,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      });
+    }
+
     await recordAdminAudit(actor, {
       action: `admin.review.${kind}`,
       resourceType: `${kind}_applications`,
       resourceId: id,
       reason: reviewNote,
-      metadata: { status },
+      metadata: {
+        status,
+        batchCode: batchCode ?? null,
+      },
     });
 
     return NextResponse.json({ ok: true, mode: "local_preview", item });
@@ -162,14 +284,25 @@ export async function PATCH(request: Request) {
       ? "internship_applications"
       : "professional_applications";
 
+  const updatePayload: Record<string, unknown> = {
+    status,
+    review_note: reviewNote,
+    reviewed_by: actor.userId,
+    reviewed_at: now,
+  };
+
+  if (kind === "internship") {
+    if (batchCode !== undefined) {
+      updatePayload.batch_code = batchCode?.trim() || null;
+    }
+    if (mentorLabel !== undefined) {
+      updatePayload.mentor_label = mentorLabel?.trim() || null;
+    }
+  }
+
   const { data, error } = await actor.supabase
     .from(table)
-    .update({
-      status,
-      review_note: reviewNote,
-      reviewed_by: actor.userId,
-      reviewed_at: now,
-    })
+    .update(updatePayload)
     .eq("id", id)
     .select("*")
     .maybeSingle();
@@ -185,12 +318,52 @@ export async function PATCH(request: Request) {
     );
   }
 
+  if (kind === "internship") {
+    const batchText = data.batch_code ? `Batch: ${data.batch_code}` : null;
+    const mentorText = data.mentor_label
+      ? `Mentor: ${data.mentor_label}`
+      : null;
+    await actor.supabase.from("internship_notifications").insert({
+      user_id: data.user_id,
+      application_id: data.id,
+      title: `Application status: ${status}`,
+      body: [reviewNote, batchText, mentorText].filter(Boolean).join(" · "),
+    });
+
+    if (status === "approved") {
+      const { data: studentRole } = await actor.supabase
+        .from("roles")
+        .select("id")
+        .eq("key", "psychology_student")
+        .maybeSingle();
+
+      if (studentRole?.id) {
+        await actor.supabase.from("user_roles").upsert(
+          {
+            user_id: data.user_id,
+            role_id: studentRole.id,
+            assigned_by: actor.userId,
+          },
+          { onConflict: "user_id,role_id" }
+        );
+        await actor.supabase
+          .from("profiles")
+          .update({ primary_role_key: "psychology_student" })
+          .eq("id", data.user_id)
+          .in("primary_role_key", ["adult_user", "internship_applicant"]);
+      }
+    }
+  }
+
   await recordAdminAudit(actor, {
     action: `admin.review.${kind}`,
     resourceType: table,
     resourceId: id,
     reason: reviewNote,
-    metadata: { status },
+    metadata: {
+      status,
+      batchCode: batchCode ?? null,
+    },
   });
 
   return NextResponse.json({ ok: true, mode: "supabase", item: data });

@@ -115,14 +115,19 @@ function createInitialStore(): LocalAdminStore {
   };
 }
 
-let store: LocalAdminStore = createInitialStore();
+const globalForAdmin = globalThis as unknown as {
+  __aarohLocalAdminStore?: LocalAdminStore;
+};
 
 export function getLocalAdminStore(): LocalAdminStore {
-  return store;
+  if (!globalForAdmin.__aarohLocalAdminStore) {
+    globalForAdmin.__aarohLocalAdminStore = createInitialStore();
+  }
+  return globalForAdmin.__aarohLocalAdminStore;
 }
 
 export function resetLocalAdminStoreForTest(): void {
-  store = createInitialStore();
+  globalForAdmin.__aarohLocalAdminStore = createInitialStore();
 }
 
 export function appendLocalAdminAuditLog(input: {
@@ -144,14 +149,16 @@ export function appendLocalAdminAuditLog(input: {
     metadata: sanitized.metadata,
     createdAt: sanitized.createdAt,
   };
-  store.auditLogs.unshift(entry);
-  if (store.auditLogs.length > 200) {
-    store.auditLogs = store.auditLogs.slice(0, 200);
+  const adminStore = getLocalAdminStore();
+  adminStore.auditLogs.unshift(entry);
+  if (adminStore.auditLogs.length > 200) {
+    adminStore.auditLogs = adminStore.auditLogs.slice(0, 200);
   }
   return entry;
 }
 
 export function computeLocalAdminMetrics(): AdminMetricsSnapshot {
+  const store = getLocalAdminStore();
   const activeUsers = store.users.filter((u) => u.accountStatus === "active");
   const suspendedUsers = store.users.filter(
     (u) => u.accountStatus === "suspended"
