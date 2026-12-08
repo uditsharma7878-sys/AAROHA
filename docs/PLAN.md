@@ -1,28 +1,21 @@
-# Phase 4 Plan: Authentication, Onboarding & `/app` Adult Wellness Portal
+# Phase 5 Plan: AI Wellness Companion & Safety Architecture
 
 ## Scope
 
-Deliver complete 18+ authentication, DPDP-aligned onboarding, swappable free-tier email delivery (`EmailProvider`), strict user-isolated Row Level Security (`supabase/migrations/202612080002_wellness_portal_rls.sql`), and the uncluttered `/app` Adult Wellness Portal with subtle functional motion only (no WebGL, no smooth-scroll hijacking).
+Implement the privacy-first, safety-gated AI Companion inside `/app/companion`, strictly enforcing server-side provider keys, explicit-only failover, per-user and global quotas, multi-language pre/post safety filtering (English, Hindi, Marathi, Hinglish), separated opt-in AI memory, and comprehensive safety/RLS verification.
 
 ## Deliverables
 
-1. **Auth & Security (`src/modules/auth/`, `src/modules/email/`, `/api/auth/*`, `/auth/*`)**:
-   - Google OAuth callback (`/api/auth/callback`) with safe open-redirect checks and active-status verification.
-   - Email/Password sign-up (verification notice), sign-in, password reset request + reset completion page (`/auth/reset-password`), account status check (`active` vs `suspended`/`deleted`), logout & logout everywhere (`scope: "global"`), and account deletion workflow (`POST /api/auth/delete-account`).
-   - Sliding-window rate limiting + progressive brute-force lockout protection (`src/modules/auth/rate-limit.ts`).
-   - Configurable free-tier `EmailProvider` interface (`ConsoleEmailProvider`, `ResendFreeEmailProvider`, `SupabaseBuiltInEmailProvider`), leaving `PhoneOtpProvider` unimplemented (`enabled = false`).
-2. **18+ Onboarding (`/[locale]/onboarding` & `POST /api/onboarding`)**:
-   - Strict 18+ age verification blocking under-18 users kindly with immediate `/crisis` link.
-   - Explicit consent toggles (`terms_18_plus`, `privacy_policy`, `non_clinical_disclaimer`, separate opt-in `ai_memory_opt_in`) and `en`/`hi`/`mr` language selection.
-3. **`/app` Adult Wellness Portal (`src/app/[locale]/app/...`)**:
-   - Distinct calm, uncluttered sanctuary layout (subtle functional CSS/Motion transitions only; zero WebGL or Lenis scroll hijacking).
-   - **Dashboard (`/app`)**: Daily check-in, personalized recommendations derived from real user mood/stress/assessment data, mood trend preview, quick breathing shortcut, honest `appointments = false` notice.
-   - **Mood Tracker (`/app/mood`)**: Score `1–5`, emotion tags, notes, Weekly (7d) & Monthly (30d) SVG trend charts, and full history.
-   - **Private Journal (`/app/journal`)**: Create, edit, search, delete entries with optional link to a mood log.
-   - **Self-Assessments (`/app/assessments`)**: Non-diagnostic original stress, low mood, and burnout check-ins with clear disclaimers, band reflection, and `/crisis` referral guidance.
-   - **Guided Breathing & Exercises (`/app/exercises`)**: Interactive SVG breathing & grounding guides (`4-7-8`, `Box`, `5-4-3-2-1`) with `prefers-reduced-motion` numeric fallback.
-   - **Resources Library (`/app/resources`)**: CMS-backed (`wellness_resources` table), categorized, localized across `en`/`hi`/`mr`.
-   - **Privacy & Data Controls (`/app/settings`)**: Opt-in AI memory management + wipe, global logout everywhere, JSON data export (`/api/app/export`), and double-confirmed account deletion.
-4. **Row Level Security & Verification**:
-   - Postgres RLS enabled on all wellness tables (`auth.uid() = user_id` ONLY—zero read policies for admins, super_admins, students, or interns).
-   - Automated unit tests proving rate limits, recommendation derivation, and static/schema RLS isolation guarantees, plus Playwright E2E coverage across `/auth/*`, `/onboarding`, and `/app/*`.
+1. **Documentation & Policy**:
+   - `docs/AI-SAFETY-POLICY.md`: Document provider data retention/training policies (Ollama local, Groq zero-training free tier, OpenRouter filterable free models, Gemini free tier), safest free-tier recommendation, crisis workflow, prompt-injection & anti-dependency safeguards, and memory separation.
+2. **Database & RLS (`supabase/migrations/202612080003_ai_companion_rls.sql`)**:
+   - `public.ai_chat_sessions`, `public.ai_chat_messages`, and `public.ai_daily_quotas` with Row Level Security (`auth.uid() = user_id` ONLY—zero admin, student, or psychologist read access).
+3. **AI Provider Layer (`src/modules/ai/`)**:
+   - `AIProvider` interface with concrete server-side adapters for **Gemini**, **Groq**, **OpenRouter**, and **Ollama**.
+   - **Explicit-only failover**: only swaps to providers listed in `AI_FAILOVER_PROVIDERS`; otherwise returns graceful outage state.
+   - Sliding daily per-user and global request quotas (`AI_USER_DAILY_QUOTA`, `AI_GLOBAL_DAILY_QUOTA`).
+   - Pre-model & post-model safety filter (`src/modules/ai/safety.ts`) handling crisis (`en`, `hi`, `mr`, `hinglish`), abuse, prompt injection, privacy probing, diagnosis requests, medication requests, and dependency-seeking.
+4. **Companion API & `/app/companion` UI**:
+   - Streaming chat endpoint (`/api/app/companion`) with `"delete all my chats"`, separate opt-in memory controls (`/api/app/privacy`), crisis banner reading `config/crisis-resources.json` (`VERIFY_BEFORE_LAUNCH` preserved), and graceful outage/quota fallbacks.
+5. **Testing**:
+   - Automated unit/safety test suite covering normal chat, 4-language suicidal ideation, self-harm, abuse, diagnosis, medication, prompt injection, privacy probing, dependency, memory opt-in/delete, explicit-only failover, quotas, outage, and RLS isolation, plus Playwright E2E + responsive browser verification.

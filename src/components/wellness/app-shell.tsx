@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   Activity,
   BookOpen,
+  Bot,
   ClipboardCheck,
   Home,
   LayoutDashboard,
@@ -20,6 +21,7 @@ import { useWellnessStore } from "./wellness-store";
 
 const APP_NAV_LINKS = [
   { href: "/app", key: "dashboard", Icon: LayoutDashboard },
+  { href: "/app/companion", key: "companion", Icon: Bot },
   { href: "/app/mood", key: "mood", Icon: Activity },
   { href: "/app/journal", key: "journal", Icon: NotebookPen },
   { href: "/app/assessments", key: "assessments", Icon: ClipboardCheck },

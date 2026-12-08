@@ -54,6 +54,9 @@ describe("Supabase Row Level Security & Isolation Invariants", () => {
       "journal_entries",
       "assessment_submissions",
       "ai_memory_items",
+      "ai_chat_sessions",
+      "ai_chat_messages",
+      "ai_daily_quotas",
     ] as const;
 
     for (const table of privateTables) {

@@ -100,17 +100,29 @@ export async function POST(request: Request) {
   });
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
   const session = await requireAppSession();
   if (session.kind === "unauthenticated") return session.response;
+  const itemId = new URL(request.url).searchParams.get("id");
+
   if (session.kind === "local_preview") {
-    return NextResponse.json({ ok: true, mode: "local_preview" });
+    return NextResponse.json({
+      ok: true,
+      mode: "local_preview",
+      deletedId: itemId,
+    });
   }
 
-  const { error } = await session.supabase
+  let query = session.supabase
     .from("ai_memory_items")
     .delete()
     .eq("user_id", session.user.id);
+
+  if (itemId) {
+    query = query.eq("id", itemId);
+  }
+
+  const { error } = await query;
 
   if (error) {
     return NextResponse.json(
@@ -119,5 +131,9 @@ export async function DELETE() {
     );
   }
 
-  return NextResponse.json({ ok: true, mode: "supabase" });
+  return NextResponse.json({
+    ok: true,
+    mode: "supabase",
+    deletedId: itemId,
+  });
 }

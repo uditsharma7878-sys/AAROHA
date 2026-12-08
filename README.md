@@ -12,13 +12,19 @@ AAROH is a free, India-first mental wellness and psychology platform built as a 
 - **Privacy First**: Permission-based RBAC + Postgres RLS; sensitive wellness records are isolated even from admins.
 - **Honest Status**: Appointments, mentorship, certificates, and payments are disabled behind feature flags until verified supply/completion exists.
 
-## Getting Started (Phase 1)
+## Getting Started
 
 ```bash
 cp .env.example .env.local
 npm install
 npm run dev
 ```
+
+## Implemented Areas
+
+- `/` — Multilingual public website (`en`, `hi`, `mr`), crisis resources (`/crisis` from `config/crisis-resources.json`), trust/privacy (`/trust`), FAQ, contact, and 18+ auth/onboarding.
+- `/app` — Wellness Portal: check-in, mood history & trends, private journal, non-diagnostic self-reflection assessments, guided breathing, CMS resources, and privacy/data settings (`/app/settings`).
+- `/app/companion` — Safety-gated AI Companion with Gemini, Groq, OpenRouter, and Ollama provider adapters, pre/post safety filters (`en`, `hi`, `mr`, Hinglish), isolated opt-in memory, and per-user/global quotas.
 
 ## Quality Checks
 
@@ -27,6 +33,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run test:e2e
 ```
 
 ## Documentation

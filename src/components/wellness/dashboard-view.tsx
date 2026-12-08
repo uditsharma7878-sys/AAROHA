@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   ArrowRight,
+  Bot,
   CalendarClock,
   CheckCircle2,
   NotebookPen,
@@ -115,6 +116,13 @@ export function DashboardView() {
         </div>
 
         <div className="flex flex-wrap gap-2.5">
+          <Link
+            href="/app/companion"
+            className="inline-flex items-center gap-2 rounded-full bg-[#090d12] px-4 py-2 text-xs font-semibold text-[#f5cd47] hover:bg-[#1a2430]"
+          >
+            <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t("quickCompanion")}</span>
+          </Link>
           <Link
             href="/app/exercises"
             className="inline-flex items-center gap-2 rounded-full bg-[#135e50] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0f4b40]"

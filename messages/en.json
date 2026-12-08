@@ -564,7 +564,8 @@
         "assessments": "Self-Checks",
         "exercises": "Breathing",
         "resources": "Library",
-        "settings": "Privacy & Data"
+        "settings": "Privacy & Data",
+        "companion": "AI Companion"
       }
     },
     "dashboard": {
@@ -621,7 +622,8 @@
       "weeklyTrendTitle": "7-Day Mood Rhythm",
       "viewFullMood": "Open Mood Tracker",
       "appointmentsOffTitle": "Verified Psychologists — Coming Soon",
-      "appointmentsOffBody": "1-on-1 appointments remain disabled by feature flag until credentialed RCI professionals complete onboarding and review."
+      "appointmentsOffBody": "1-on-1 appointments remain disabled by feature flag until credentialed RCI professionals complete onboarding and review.",
+      "quickCompanion": "Open AI Companion"
     },
     "mood": {
       "pageTitle": "Mood Tracking & Trends",
@@ -792,6 +794,37 @@
       "deleteAccountButton": "Delete my data & account",
       "deleteError": "Unable to complete deletion right now.",
       "accountDeletedToast": "Personal wellness data deleted cleanly."
+    },
+    "companion": {
+      "identityBadge": "AI Companion · Not a Clinician",
+      "providerLabel": "Provider: {provider}",
+      "quotaLabel": "Daily quota: {used}/{limit}",
+      "pageTitle": "Calm AI Reflection Companion",
+      "pageSubtitle": "Share everyday stress, organize your thoughts, or ask for grounding prompts. I always stay transparent as an AI and keep chat history separate from opt-in memory.",
+      "deleteAllChatsButton": "Delete all my chats",
+      "chatsDeletedToast": "All AI chat history erased cleanly.",
+      "chatCardTitle": "Reflective Conversation",
+      "chatCardDesc": "Safety checks run before and after every reply across English, Hindi, Marathi, and Hinglish.",
+      "emptyTitle": "Start whenever you feel ready",
+      "emptyBody": "Nothing is scored or tracked for ads. Ask for a gentle reflection prompt, or share how today feels.",
+      "crisisBannerHeading": "Immediate Safety & Free Support",
+      "openCrisisDirectory": "Open free crisis & helpline directory",
+      "providerOutageTitle": "AI Provider Currently Unavailable",
+      "providerOutageBody": "The configured free inference service did not respond or lacks credentials locally. Breathing exercises, journaling, and crisis helplines remain online.",
+      "fallbackBreathe": "Try Breathing Timer",
+      "quotaExceededTitle": "Daily Quota Reached",
+      "quotaExceededBody": "Daily companion limits protect zero-budget shared access. Please try again tomorrow or continue using private journaling and breathing exercises.",
+      "inputLabel": "Message to AI companion",
+      "inputPlaceholder": "Share what feels heavy or ask for a calm grounding prompt...",
+      "send": "Send",
+      "sending": "Thinking...",
+      "memoryCardTitle": "Separate Opt-In AI Memory",
+      "memoryCardDesc": "Off by default. Excludes clinical diagnoses or crisis details automatically and stays completely separate from chat history.",
+      "memoryOptInLabel": "Allow storing simple non-clinical communication preferences (e.g. preferred language or tea-break habits)",
+      "memoryEmpty": "No opt-in memory items saved.",
+      "deleteOneMemory": "Remove this memory item",
+      "wipeMemoryButton": "Erase all AI memory",
+      "memoryWipedToast": "All AI memory items deleted."
     }
   }
 }
