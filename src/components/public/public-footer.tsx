@@ -7,12 +7,12 @@ export async function PublicFooter() {
   const tPub = await getTranslations("public.footer");
 
   return (
-    <footer className="border-t border-stone-200 bg-[#16232b] text-stone-200">
+    <footer className="border-t border-white/15 bg-[#090d12] text-stone-200">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="text-lg font-medium tracking-wide text-white">
-              AAROH
+            <p className="text-lg font-bold tracking-wide text-[#f5cd47]">
+              AAR<span className="font-editorial-italic font-normal">OH</span>
             </p>
             <p className="mt-2 max-w-md text-sm text-stone-300">
               {tPub("mission")}

@@ -277,6 +277,18 @@
         "honestTitle": "Honest Launch Status",
         "honestBody": "Zero clinicians are listed today because none have completed verification yet. Crisis pathways remain always free.",
         "cta": "Preview /professional portal"
+      },
+      "editorial": {
+        "eyebrow": "Editorial Notes & Community",
+        "heading": "Designed like a quiet veranda—not a noisy feed",
+        "body": "Mental wellbeing spans college libraries, quiet late-evening reflections, and multi-generational Indian homes. We test every interaction for emotional safety before cosmetic speed.",
+        "circleAlt": "Diverse Indian adults gathered around tea on woven dhurrie mat",
+        "reflectionAlt": "Indian young adult seated calmly by balcony plants",
+        "elderAlt": "Smiling silver-haired Indian elder outdoors with flowerpots",
+        "card1Title": "Zero dark patterns or streak guilt",
+        "card1Body": "Miss a day or pause motion anytime—your rhythm stays yours.",
+        "card2Title": "Respectful across generations",
+        "card2Body": "Plain, legible type, high contrast, and free helpline links everywhere."
       }
     },
     "faq": {
@@ -321,7 +333,12 @@
       "validationError": "Please enter your name, a valid email, and a message of at least 10 characters.",
       "successMessage": "Message saved. Thank you for reaching out to AAROH.",
       "awaitingConfigMessage": "Contact form validated cleanly, but database storage is awaiting Supabase configuration in this local preview.",
-      "genericError": "Unable to send message right now. Please try again later."
+      "genericError": "Unable to send message right now. Please try again later.",
+      "bannerEyebrow": "Reach Out",
+      "bannerHeading": "Have concerns or questions? We’re a message away",
+      "bannerBody": "Questions about 18+ eligibility, university internship cohorts, credential onboarding, or accessibility? Send a note straight to the core team.",
+      "portraitLeftAlt": "Smiling silver-haired Indian elder in cotton kurta on a sunny terrace",
+      "portraitRightAlt": "Warm candid portrait of a smiling Indian woman outdoors"
     },
     "trustPage": {
       "badge": "Security, Privacy & Honesty",
@@ -416,6 +433,92 @@
             "label": "Reflect",
             "prompt": "Private reflection lives inside /app whenever you feel ready."
           }
+        }
+      }
+    },
+    "whoWeAre": {
+      "eyebrow": "Who We Are",
+      "heading": "Support for the moments that feel hard to move through alone",
+      "body": "AAROH blends calm self-reflection tools, bilingual crisis safeguards, and structured psychology education—never gated behind paywalls or inflated recovery promises.",
+      "ctaPrimary": "Open Wellness Space",
+      "ctaSecondary": "Read Safety Charter",
+      "photoAlt": "Two Indian adults conversing attentively across a wooden table in a sunlit room",
+      "photoTitle": "Calm, unhurried support built for Indian homes",
+      "photoBadge": "18+ Adult Launch",
+      "stats": {
+        "age": {
+          "value": "18+",
+          "label": "Adult-only safety boundary at launch"
+        },
+        "languages": {
+          "value": "3",
+          "label": "Indian languages live (EN · HI · MR)"
+        },
+        "free": {
+          "value": "₹0",
+          "label": "Free wellness core & 24/7 crisis directory"
+        }
+      }
+    },
+    "pathways": {
+      "eyebrow": "Care & Learning Paths",
+      "heading": "Thoughtful pathways—transparent about what is live today",
+      "subheading": "Use self-guided reflection today, train in structured psychology simulations, or follow verified specialist onboarding as it opens.",
+      "viewCharter": "Safety & Scope Charter",
+      "cards": {
+        "reflection": {
+          "title": "Private Reflection & AI Space",
+          "tags": "Opt-in memory · Bilingual safety · Daily check-ins",
+          "status": "Live",
+          "alt": "Smiling Indian woman resting thoughtfully near painted textured wall"
+        },
+        "grounding": {
+          "title": "Calm Chai Breaks & Grounding",
+          "tags": "Breath pacing · Journaling · Unhurried habits",
+          "status": "Live",
+          "alt": "Three Indian hands sharing glasses of warm cutting chai together"
+        },
+        "internship": {
+          "title": "Psychology Student Cohorts",
+          "tags": "Case simulations · Ethics quizzes · Guided modules",
+          "status": "Cohort Open",
+          "alt": "Indian postgraduate psychology student writing notes on campus veranda steps"
+        },
+        "specialists": {
+          "title": "RCI-Verified Psychologists",
+          "tags": "Credential queue · Zero fake profiles · Honest waitlist",
+          "status": "Coming Soon",
+          "alt": "Sunlit Indian consulting room conversation across teak table"
+        }
+      }
+    },
+    "approach": {
+      "eyebrow": "Here Is Our Approach",
+      "heading": "We prioritize emotional safety, clear communication, and choice",
+      "steps": {
+        "pacing": {
+          "title": "Choice and pacing come first",
+          "body": "Nothing auto-subscribes you or pushes diagnoses. Explore journals, breathing exercises, or assessments at the pace that feels steady for your day.",
+          "caption": "Unhurried morning space by an open sunlit window",
+          "alt": "Indian woman standing calmly by a sunlit casement window in morning breeze"
+        },
+        "everyday": {
+          "title": "Everyday moments grounded in Indian life",
+          "body": "Reflections acknowledge Indian family dynamics, academic stress, and bilingual nuances across English, Hindi, and Marathi—without sterile clinical jargon.",
+          "caption": "Practical everyday quiet across English, Hindi, and Marathi",
+          "alt": "Young Indian man reflecting near sunlit balcony greenery"
+        },
+        "privacy": {
+          "title": "Respect for privacy and clear boundaries",
+          "body": "Row-Level Security ensures administrators and student cohorts can never inspect your personal journal notes or companion conversations.",
+          "caption": "Focused student ethics and structured case simulation",
+          "alt": "Indian psychology student studying ethically on sunlit veranda"
+        },
+        "honesty": {
+          "title": "Calm honesty, never clinical cosplay",
+          "body": "AI tools always disclose what they are, crisis helplines stay permanently public and free, and psychologist booking turns on only after real credential verification.",
+          "caption": "Shared conversation built on transparent human dignity",
+          "alt": "Diverse Indian adults sharing chai and quiet conversation indoors"
         }
       }
     }

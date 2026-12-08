@@ -16,7 +16,7 @@ export function LocaleSwitcher() {
 
   return (
     <div
-      className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white p-1"
+      className="inline-flex items-center gap-1 rounded-full border border-[#090d12]/30 bg-white/95 p-1 shadow-2xs"
       role="group"
       aria-label="Language switcher"
     >
@@ -28,10 +28,10 @@ export function LocaleSwitcher() {
             href={pathname}
             locale={targetLocale}
             aria-current={active ? "page" : undefined}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:outline-none ${
+            className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none ${
               active
-                ? "bg-teal-800 text-white"
-                : "text-stone-700 hover:bg-stone-100"
+                ? "bg-[#090d12] text-[#f5cd47]"
+                : "text-[#090d12] hover:bg-[#090d12]/10"
             }`}
           >
             {LOCALE_LABELS[targetLocale]}

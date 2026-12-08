@@ -47,7 +47,7 @@ export function IntroCurtain() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#234152] px-6 text-white transition-opacity duration-400 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090d12] px-6 text-white transition-opacity duration-400 ${
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       role="dialog"
@@ -55,26 +55,18 @@ export function IntroCurtain() {
       aria-label={t("label")}
     >
       <div className="flex flex-col items-center text-center">
-        <svg
-          width="36"
-          height="36"
-          viewBox="0 0 36 36"
-          fill="none"
+        <span
           aria-hidden="true"
-          className="mb-4 text-white/90"
-        >
-          <path
-            d="M18 4C20 11 25 16 32 18C25 20 20 25 18 32C16 25 11 20 4 18C11 16 16 11 18 4Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-        <p className="text-lg font-light tracking-[0.24em] uppercase">AAROH</p>
-        <p className="mt-2 text-sm text-white/75">{t("tagline")}</p>
+          className="mb-5 h-7 w-7 animate-pulse rounded-full bg-[#f5cd47] shadow-[0_0_28px_rgba(245,205,71,0.75)]"
+        />
+        <p className="text-xl font-semibold tracking-[0.28em] text-[#f5cd47] uppercase">
+          AAR<span className="font-editorial-italic font-normal">OH</span>
+        </p>
+        <p className="mt-2 text-sm text-stone-300">{t("tagline")}</p>
         <button
           type="button"
           onClick={() => setPhase("hidden")}
-          className="mt-6 rounded-full border border-white/30 px-4 py-1.5 text-xs tracking-wider text-white/90 uppercase transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          className="mt-6 rounded-full border border-[#f5cd47]/50 px-5 py-1.5 text-xs font-medium tracking-wider text-[#f5cd47] uppercase transition-colors hover:bg-[#f5cd47] hover:text-[#090d12] focus-visible:ring-2 focus-visible:ring-[#f5cd47] focus-visible:outline-none"
         >
           {t("skip")}
         </button>

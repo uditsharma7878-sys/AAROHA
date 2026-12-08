@@ -13,17 +13,17 @@ export async function PersistentCrisisBar() {
     <div
       role="region"
       aria-label={t("aria")}
-      className="border-b border-[#b85d43]/25 bg-[#fdf4f1] px-4 py-1.5 text-center text-xs text-[#6b2f1f]"
+      className="border-b border-[#090d12]/15 bg-[#090d12] px-4 py-1.5 text-center text-xs text-white"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2">
         <HeartHandshake
-          className="h-3.5 w-3.5 shrink-0 text-[#b85d43]"
+          className="h-3.5 w-3.5 shrink-0 text-[#f5cd47]"
           aria-hidden="true"
         />
-        <span>{t("prompt")}</span>
+        <span className="text-stone-200">{t("prompt")}</span>
         <Link
           href="/crisis"
-          className="rounded-xs font-semibold underline decoration-[#b85d43] underline-offset-2 hover:text-[#4e1f13] focus-visible:ring-2 focus-visible:ring-[#b85d43] focus-visible:outline-none"
+          className="rounded-xs font-semibold text-[#f5cd47] underline decoration-[#f5cd47] underline-offset-2 hover:text-white focus-visible:ring-2 focus-visible:ring-[#f5cd47] focus-visible:outline-none"
         >
           {t("cta")}
         </Link>

@@ -1,4 +1,9 @@
 export {
+  KineticPhoto,
+  type KineticPhotoMode,
+  type KineticPhotoProps,
+} from "./kinetic-photo";
+export {
   MotionPreferenceProvider,
   useMotionPreference,
   useReducedMotion,

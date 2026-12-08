@@ -3,6 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
+const WhoWeAreSection = dynamic(
+  () => import("./who-we-are-section").then((m) => m.WhoWeAreSection),
+  { ssr: true }
+);
+
+const CarePathwaysSection = dynamic(
+  () => import("./care-pathways-section").then((m) => m.CarePathwaysSection),
+  { ssr: false }
+);
+
+const ApproachSwitcherSection = dynamic(
+  () =>
+    import("./approach-switcher-section").then(
+      (m) => m.ApproachSwitcherSection
+    ),
+  { ssr: false }
+);
+
 const StickyStoryStack = dynamic(
   () => import("./sticky-story-stack").then((m) => m.StickyStoryStack),
   { ssr: false }
@@ -80,6 +98,13 @@ function LazyBand({
 export function BelowFoldSections() {
   return (
     <>
+      <WhoWeAreSection />
+      <LazyBand minHeightClass="min-h-[520px]">
+        <CarePathwaysSection />
+      </LazyBand>
+      <LazyBand minHeightClass="min-h-[560px]">
+        <ApproachSwitcherSection />
+      </LazyBand>
       <LazyBand id="pillars" minHeightClass="min-h-[600px]">
         <StickyStoryStack />
       </LazyBand>

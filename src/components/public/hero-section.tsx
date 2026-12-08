@@ -1,4 +1,9 @@
-import { ArrowUpRight, HeartHandshake, ShieldCheck } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  HeartHandshake,
+  ShieldCheck,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -14,19 +19,19 @@ export async function HeroSection() {
 
   const slides: readonly HeroSlideItem[] = [
     {
-      src: "/images/hero-portrait.webp",
+      src: "/images/indian-hero-window.webp",
       alt: t("slides.slide1.alt"),
       kicker: t("slides.slide1.kicker"),
       caption: t("slides.slide1.caption"),
     },
     {
-      src: "/images/story-journal.webp",
+      src: "/images/indian-session-support.webp",
       alt: t("slides.slide2.alt"),
       kicker: t("slides.slide2.kicker"),
       caption: t("slides.slide2.caption"),
     },
     {
-      src: "/images/story-sanctuary.webp",
+      src: "/images/indian-man-reflection.webp",
       alt: t("slides.slide3.alt"),
       kicker: t("slides.slide3.kicker"),
       caption: t("slides.slide3.caption"),
@@ -45,65 +50,70 @@ export async function HeroSection() {
   ] as const;
 
   return (
-    <section className="relative overflow-hidden pb-16 sm:pb-24">
+    <section className="relative overflow-hidden bg-[#f5cd47] pb-16 text-[#090d12] sm:pb-24">
       <HeroWebGLBackdrop />
 
-      {/* Transparent editorial top bar */}
+      {/* Subtle architectural brushstroke ribbon kept clear of headline copy */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 360"
+        fill="none"
+        className="pointer-events-none absolute top-14 right-0 left-0 z-[5] hidden h-auto w-full opacity-90 sm:block"
+      >
+        <path
+          d="M 520 65 C 760 220, 1020 35, 1480 170"
+          stroke="#090d12"
+          strokeWidth="14"
+          strokeLinecap="round"
+          strokeOpacity="0.82"
+        />
+        <path
+          d="M 560 95 C 800 245, 1060 65, 1480 198"
+          stroke="#090d12"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeOpacity="0.35"
+        />
+      </svg>
+
+      {/* Studio high-contrast top bar */}
       <header className="relative z-20 mx-auto flex min-h-[108px] max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 pt-4 pb-3 sm:min-h-[72px] sm:flex-nowrap sm:gap-3 sm:px-6">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg px-1 py-0.5 text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#090d12]/30 bg-white/80 px-3 py-1 text-[#090d12] shadow-2xs backdrop-blur-xs focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
         >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 36 36"
-            fill="none"
+          <span
             aria-hidden="true"
-            className="text-white"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#090d12] text-[10px] font-bold text-[#f5cd47]"
           >
-            <path
-              d="M18 4C20 11 25 16 32 18C25 20 20 25 18 32C16 25 11 20 4 18C11 16 16 11 18 4Z"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            />
-          </svg>
-          <span className="text-base font-medium tracking-wide">AAROH</span>
+            ✦
+          </span>
+          <span className="text-sm font-bold tracking-tight">
+            AAR<span className="font-editorial-italic font-normal">OH</span>
+          </span>
         </Link>
 
         <nav
           aria-label="Public navigation"
-          className="hidden items-center gap-5 text-sm text-white/95 md:flex"
+          className="hidden items-center gap-2 md:flex"
         >
           <a
             href="#pillars"
-            className="group relative rounded-sm py-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
-            <span>{t("navPillars")}</span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100"
-            />
+            {t("navPillars")}
           </a>
           <a
             href="#ecosystem"
-            className="group relative rounded-sm py-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
-            <span>{t("navEcosystem")}</span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100"
-            />
+            {t("navEcosystem")}
           </a>
           <Link
             href="/crisis"
-            className="group relative rounded-sm py-1 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
-            <span>{t("navCrisis")}</span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100"
-            />
+            {t("navCrisis")}
           </Link>
         </nav>
 
@@ -116,49 +126,74 @@ export async function HeroSection() {
             <Link
               href="/app"
               data-cursor="button"
-              className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-xs font-medium text-[#1c3847] shadow-xs transition-colors hover:bg-[#faf8f5] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#090d12] py-1.5 pr-1.5 pl-4 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#1a2430] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none sm:text-sm"
             >
               <span>{tNav("wellness")}</span>
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#244254] text-white">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#f5cd47] text-[#090d12]">
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </Link>
           </MagneticWrapper>
-          <HeroMenuTrigger items={drawerItems} footerNote={t("badge18Plus")} />
+          <HeroMenuTrigger
+            items={drawerItems}
+            footerNote={t("badge18Plus")}
+            className="border-[#090d12]/50 bg-white/85 text-[#090d12] hover:bg-[#090d12] hover:text-[#f5cd47]"
+          />
         </div>
       </header>
 
-      {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 sm:px-6 lg:grid-cols-12 lg:pt-12">
+      {/* Edge-to-Edge Buttermax Mixed Display Band */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-3 sm:px-6 sm:pt-6">
+        <div
+          aria-hidden="true"
+          className="flex items-baseline justify-between select-none"
+        >
+          <p className="text-[15vw] leading-[0.86] font-extrabold tracking-[-0.05em] text-[#090d12] sm:text-[118px] lg:text-[148px]">
+            Aar
+            <span className="font-editorial-italic font-normal tracking-[-0.02em]">
+              oh
+            </span>
+          </p>
+          <span className="hidden rounded-full border border-[#090d12] bg-white/85 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#090d12] uppercase md:inline-flex">
+            18+ · EN / HI / MR
+          </span>
+        </div>
+      </div>
+
+      {/* Main Hero Editorial & Floating Media Grid */}
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pt-6 sm:px-6 lg:grid-cols-12 lg:pt-8">
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#1c3847]/40 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.14em] text-white uppercase">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#090d12]/35 bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#090d12] uppercase shadow-2xs backdrop-blur-xs">
+            <ShieldCheck
+              className="h-3.5 w-3.5 text-[#135e50]"
+              aria-hidden="true"
+            />
             <span>{t("eyebrow")}</span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-light tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#090d12] sm:text-5xl lg:text-6xl">
             <StaggeredTextReveal text={t("headlineLine1")} />
             <br />
             <StaggeredTextReveal
               text={t("headlineLine2")}
               delay={0.18}
-              className="font-normal text-[#f4efe8]"
+              className="font-editorial-italic font-normal text-[#090d12]"
             />
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/95 sm:text-lg">
+          <p className="mt-5 max-w-xl rounded-2xl bg-white/65 p-4 text-base leading-relaxed font-medium text-[#141e28] shadow-2xs backdrop-blur-xs sm:bg-transparent sm:p-0 sm:text-lg sm:shadow-none">
             {t("subtitle")}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <MagneticWrapper>
               <Link
                 href="/app"
                 data-cursor="button"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white py-2 pr-2 pl-5 text-sm font-medium text-[#1c3847] shadow-sm transition-colors hover:bg-[#faf8f5] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#3b667d] focus-visible:outline-none"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#090d12] py-2 pr-2 pl-5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#1a2430] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5cd47] focus-visible:outline-none"
               >
                 <span>{t("ctaPrimary")}</span>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#244254] text-white">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f5cd47] text-[#090d12]">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
@@ -166,27 +201,27 @@ export async function HeroSection() {
 
             <Link
               href="/crisis"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/45 bg-[#1c3847]/45 px-5 text-sm font-medium text-white transition-colors hover:bg-[#1c3847]/65 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+              className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-[#090d12] bg-white/90 px-5 text-sm font-semibold text-[#090d12] shadow-xs transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
             >
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
               <span>{t("ctaSecondary")}</span>
             </Link>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3 text-xs text-white/95">
-            <span className="rounded-full border border-white/25 bg-[#1c3847]/45 px-3 py-1">
+          <div className="mt-8 flex flex-wrap items-center gap-2.5 text-xs font-medium">
+            <span className="rounded-full bg-[#090d12] px-3.5 py-1.5 text-[#f5cd47]">
               {t("badge18Plus")}
             </span>
-            <span className="rounded-full border border-white/25 bg-[#1c3847]/45 px-3 py-1">
+            <span className="rounded-full border border-[#090d12]/35 bg-white/90 px-3.5 py-1.5 text-[#090d12]">
               {t("badgeFree")}
             </span>
-            <span className="rounded-full border border-white/25 bg-[#1c3847]/45 px-3 py-1">
+            <span className="rounded-full border border-[#090d12]/35 bg-white/90 px-3.5 py-1.5 text-[#090d12]">
               {t("badgeFlags")}
             </span>
           </div>
         </div>
 
-        {/* Hero Editorial Slider */}
+        {/* Hero Framed Moving Photography Dock */}
         <div className="lg:col-span-5">
           <HeroSlider
             slides={slides}
@@ -197,6 +232,17 @@ export async function HeroSection() {
             playLabel={t("playSlider")}
           />
         </div>
+      </div>
+
+      {/* Centered studio downward scroll indicator */}
+      <div className="relative z-10 mt-10 flex justify-center">
+        <a
+          href="#who-we-are"
+          aria-label="Scroll to Who We Are"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#090d12] bg-white/85 text-[#090d12] transition-transform hover:translate-y-1 focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
+        >
+          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

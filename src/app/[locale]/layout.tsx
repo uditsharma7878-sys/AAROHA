@@ -54,7 +54,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${plusJakarta.variable} ${notoDevanagari.variable}`}
     >
-      <body className="min-h-screen bg-[#faf8f5] text-[#16232b] antialiased selection:bg-[#3b667d]/20 selection:text-[#16232b]">
+      <body className="min-h-screen bg-white text-[#090d12] antialiased selection:bg-[#f5cd47]/45 selection:text-[#090d12]">
         <NextIntlClientProvider messages={messages}>
           <MotionPreferenceProvider>
             <ToastProvider>

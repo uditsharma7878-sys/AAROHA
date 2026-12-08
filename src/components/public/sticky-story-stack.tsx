@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
+import { KineticPhoto } from "@/components/motion";
 import { useReducedMotionPref } from "@/lib/motion-prefs";
 
 /**
@@ -18,7 +19,7 @@ import { useReducedMotionPref } from "@/lib/motion-prefs";
 const STORY_PILLARS = [
   {
     key: "companion",
-    image: "/images/hero-portrait.webp",
+    image: "/images/indian-hero-window.webp",
     badge: "01",
   },
   {
@@ -28,12 +29,12 @@ const STORY_PILLARS = [
   },
   {
     key: "internship",
-    image: "/images/story-learning.webp",
+    image: "/images/indian-student-campus.webp",
     badge: "03",
   },
   {
     key: "sanctuary",
-    image: "/images/story-sanctuary.webp",
+    image: "/images/indian-elder-terrace.webp",
     badge: "04",
   },
 ] as const;
@@ -92,9 +93,8 @@ export function StickyStoryStack() {
         tl.to(
           current,
           {
-            scale: 0.86,
-            rotation: 2.5,
-            opacity: 0.72,
+            scale: 0.9,
+            opacity: 0.14,
             duration: 1,
             ease: "none",
           },
@@ -121,17 +121,17 @@ export function StickyStoryStack() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#faf8f5] py-16 sm:py-24"
+      className="relative bg-[#090d12] py-20 text-white sm:py-26"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#e8eff3] px-3.5 py-1 text-[11px] font-medium tracking-[0.14em] text-[#1c3847] uppercase">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#f5cd47]/40 bg-[#f5cd47]/10 px-3.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#f5cd47] uppercase">
             <span>{t("eyebrow")}</span>
           </p>
-          <h2 className="mt-4 text-3xl font-light tracking-tight text-[#16232b] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             {t("heading")}
           </h2>
-          <p className="mt-3 text-base text-[#4d5e68]">{t("subheading")}</p>
+          <p className="mt-3 text-base text-stone-300">{t("subheading")}</p>
         </div>
       </div>
 
@@ -140,25 +140,25 @@ export function StickyStoryStack() {
           ref={stageRef}
           className="mt-8 flex h-[92svh] w-full items-center justify-center overflow-hidden px-4 sm:px-6"
         >
-          <div className="relative h-[74svh] w-full max-w-4xl overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-lg">
+          <div className="relative h-[74svh] w-full max-w-4xl overflow-hidden rounded-3xl border border-white/20 bg-[#090d12] shadow-2xl">
             {STORY_PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.key}
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className="absolute inset-0 overflow-hidden rounded-3xl bg-[#16232b]"
+                className="group absolute inset-0 overflow-hidden rounded-3xl bg-[#16232b]"
               >
                 <Image
                   src={pillar.image}
                   alt={t(`items.${pillar.key}.alt`)}
                   fill
                   sizes="(max-width: 1024px) 92vw, 896px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#16232b]/90 via-[#16232b]/35 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#090d12] via-[#090d12]/55 to-transparent"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-8 text-white sm:p-10">
                   <span className="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-medium tracking-wider">
@@ -182,15 +182,13 @@ export function StickyStoryStack() {
               key={pillar.key}
               className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs"
             >
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={pillar.image}
-                  alt={t(`items.${pillar.key}.alt`)}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+              <KineticPhoto
+                src={pillar.image}
+                alt={t(`items.${pillar.key}.alt`)}
+                sizes="(max-width: 640px) 100vw, 50vw"
+                mode="parallax"
+                aspectClassName="aspect-[16/10] w-full"
+              />
               <div className="p-6">
                 <span className="inline-flex rounded-full bg-[#e8eff3] px-2.5 py-0.5 text-xs font-medium text-[#1c3847]">
                   {pillar.badge} · {t(`items.${pillar.key}.tag`)}

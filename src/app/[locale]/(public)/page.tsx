@@ -11,7 +11,7 @@ export default async function PublicHomePage({
   setRequestLocale(locale);
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#faf8f5]">
+    <main id="main-content" className="min-h-screen bg-white">
       <HeroSection />
       <BelowFoldSections />
     </main>

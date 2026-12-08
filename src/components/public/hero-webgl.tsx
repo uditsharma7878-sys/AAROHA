@@ -39,16 +39,16 @@ export function HeroWebGLBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-b from-[#2f5468] via-[#4a7488] via-65% to-[#faf8f5]"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-b from-[#f5cd47] via-[#f7dc7a] via-78% to-white"
     >
       <div
-        className="absolute -top-24 right-[-10%] h-[36rem] w-[36rem] rounded-full"
+        className="absolute -top-24 right-[-8%] h-[34rem] w-[34rem] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(143,177,190,0.22) 0%, rgba(143,177,190,0) 70%)",
+            "radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 70%)",
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-[#faf8f5]" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
       {canUseWebGL && idleReady && <LazyWebGLCanvas />}
     </div>
   );

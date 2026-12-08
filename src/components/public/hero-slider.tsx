@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useReducedMotionPref } from "@/lib/motion-prefs";
 
@@ -55,18 +56,40 @@ export function HeroSlider({
         if (e.key === "ArrowLeft") stepSlide(-1);
         if (e.key === "ArrowRight") stepSlide(1);
       }}
-      className="relative overflow-hidden rounded-3xl border border-white/30 bg-[#234152]/65 shadow-xl focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+      className="relative overflow-hidden rounded-3xl border-2 border-[#090d12] bg-[#090d12] shadow-[0_24px_60px_-18px_rgba(9,13,18,0.45)] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
     >
-      <div className="relative aspect-[4/5] w-full">
-        <Image
-          key={currentSlide.src}
-          src={currentSlide.src}
-          alt={currentSlide.alt}
-          fill
-          priority={activeSlide === 0}
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className="object-cover"
-        />
+      <div className="relative aspect-[4/5] w-full overflow-hidden">
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={currentSlide.src}
+            initial={
+              reducedMotion ? { opacity: 1 } : { opacity: 0.35, scale: 1.05 }
+            }
+            animate={
+              reducedMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: 1,
+                    scale: autoPlay ? [1.01, 1.07] : 1.02,
+                  }
+            }
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{
+              opacity: { duration: 0.7, ease: "easeOut" },
+              scale: { duration: 10, ease: "easeInOut" },
+            }}
+            className="absolute inset-0 will-change-transform"
+          >
+            <Image
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              fill
+              priority={activeSlide === 0}
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
 
         <div
           aria-hidden="true"

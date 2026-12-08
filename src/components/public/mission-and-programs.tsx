@@ -3,7 +3,7 @@
 import { ArrowUpRight, Clock, GraduationCap, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Reveal } from "@/components/motion";
+import { KineticPhoto, Reveal } from "@/components/motion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,15 +13,15 @@ export function MissionAndProgramsSection() {
   const t = useTranslations("public.programs");
 
   return (
-    <section className="bg-[#f1ece4]/70 py-20 sm:py-24">
+    <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
         {/* Mission & Vision */}
         <Reveal>
-          <div className="rounded-3xl border border-stone-200/90 bg-white p-7 shadow-xs sm:p-10">
-            <p className="text-[11px] font-medium tracking-[0.16em] text-[#2e6f64] uppercase">
+          <div className="rounded-3xl border border-[#090d12]/15 bg-[#f4f7fb] p-7 shadow-xs sm:p-10">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#135e50] uppercase">
               {t("missionEyebrow")}
             </p>
-            <h2 className="mt-2 text-3xl font-light tracking-tight text-[#16232b] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#090d12] sm:text-4xl">
               {t("missionHeading")}
             </h2>
 
@@ -33,23 +33,23 @@ export function MissionAndProgramsSection() {
               </TabsList>
 
               <TabsContent value="mission">
-                <p className="max-w-3xl text-base leading-relaxed text-[#4d5e68]">
+                <p className="max-w-3xl text-base leading-relaxed text-[#253342]">
                   {t("missionBody")}
                 </p>
               </TabsContent>
               <TabsContent value="vision">
-                <p className="max-w-3xl text-base leading-relaxed text-[#4d5e68]">
+                <p className="max-w-3xl text-base leading-relaxed text-[#253342]">
                   {t("visionBody")}
                 </p>
               </TabsContent>
               <TabsContent value="trust">
                 <div className="space-y-4">
-                  <p className="max-w-3xl text-base leading-relaxed text-[#4d5e68]">
+                  <p className="max-w-3xl text-base leading-relaxed text-[#253342]">
                     {t("trustBody")}
                   </p>
                   <Link
                     href="/trust"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1c3847] underline underline-offset-4 hover:text-[#2e6f64]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#090d12] underline underline-offset-4 hover:text-[#135e50]"
                   >
                     <span>{t("trustLink")}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -132,6 +132,77 @@ export function MissionAndProgramsSection() {
             </Card>
           </Reveal>
         </div>
+
+        {/* Dark Obsidian Editorial Reflections Showcase */}
+        <Reveal delay={0.12}>
+          <div className="overflow-hidden rounded-3xl bg-[#090d12] p-6 text-white shadow-lg sm:p-10">
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <KineticPhoto
+                  src="/images/indian-circle-tea.webp"
+                  alt={t("editorial.circleAlt")}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  mode="reveal"
+                  aspectClassName="aspect-[4/3] rounded-2xl border border-white/20"
+                />
+              </div>
+
+              <div className="space-y-4 lg:col-span-7">
+                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#f5cd47] uppercase">
+                  {t("editorial.eyebrow")}
+                </p>
+                <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  {t("editorial.heading")}
+                </h3>
+                <p className="text-sm leading-relaxed text-stone-300 sm:text-base">
+                  {t("editorial.body")}
+                </p>
+
+                <div className="grid gap-4 pt-2 sm:grid-cols-2">
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-3">
+                    <div className="w-16 shrink-0">
+                      <KineticPhoto
+                        src="/images/indian-man-reflection.webp"
+                        alt={t("editorial.reflectionAlt")}
+                        sizes="80px"
+                        mode="hover-depth"
+                        aspectClassName="aspect-square rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-white">
+                        {t("editorial.card1Title")}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-stone-300">
+                        {t("editorial.card1Body")}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-3">
+                    <div className="w-16 shrink-0">
+                      <KineticPhoto
+                        src="/images/indian-elder-terrace.webp"
+                        alt={t("editorial.elderAlt")}
+                        sizes="80px"
+                        mode="hover-depth"
+                        aspectClassName="aspect-square rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-white">
+                        {t("editorial.card2Title")}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-stone-300">
+                        {t("editorial.card2Body")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
