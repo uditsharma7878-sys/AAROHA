@@ -105,6 +105,23 @@ describe("Supabase Row Level Security & Isolation Invariants", () => {
     expect(hasPermission(["super_admin"], "assessment.own.rw")).toBe(false);
   });
 
+  it("enforces privilege-escalation triggers and append-only break_glass_events in Postgres SQL", () => {
+    expect(fullSql).toMatch(
+      /CREATE OR REPLACE FUNCTION public\.guard_profile_privilege_escalation/i
+    );
+    expect(fullSql).toMatch(
+      /CREATE OR REPLACE FUNCTION public\.guard_user_role_escalation/i
+    );
+
+    const bgPolicies = extractPoliciesForTable(fullSql, "break_glass_events");
+    expect(bgPolicies.length).toBe(2);
+    const updateOrDelete = bgPolicies.filter((p) =>
+      /\bFOR\s+(UPDATE|DELETE|ALL)\b/i.test(p)
+    );
+    expect(updateOrDelete.length).toBe(0);
+    expect(bgPolicies.join("\n")).toMatch(/admin\.break_glass\.invoke/i);
+  });
+
   it("enforces simulated row-ownership predicate blocking cross-user and admin/student reads", () => {
     interface PrivateRow {
       id: string;

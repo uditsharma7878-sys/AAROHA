@@ -826,5 +826,23 @@
       "wipeMemoryButton": "सर्व AI मेमरी पुसा",
       "memoryWipedToast": "सर्व AI मेमरी साफ केली."
     }
+  },
+  "adminPortal": {
+    "nav": {
+      "portalTitle": "प्रशासन व नियंत्रण",
+      "modeLive": "थेट कार्यप्रणाली",
+      "modePreview": "स्थानिक पूर्वावलोकन",
+      "publicHome": "मुख्य वेबसाइट",
+      "navAria": "प्रशासन पोर्टल नेव्हिगेशन",
+      "overview": "आढावा",
+      "users": "वापरकर्ते व भूमिका",
+      "reviews": "पुनरावलोकन रांग",
+      "cms": "साहित्य CMS",
+      "moderation": "मॉडरेशन",
+      "notifications": "सूचना",
+      "flags": "वैशिष्ट्य ध्वज",
+      "audit": "ऑडिट नोंदी",
+      "settings": "सेटिंग्ज व ब्रेक-ग्लास"
+    }
   }
 }

@@ -826,5 +826,23 @@
       "wipeMemoryButton": "सारी AI मेमोरी मिटाएँ",
       "memoryWipedToast": "सारी AI मेमोरी साफ़ कर दी गई।"
     }
+  },
+  "adminPortal": {
+    "nav": {
+      "portalTitle": "प्रशासन और सुरक्षा",
+      "modeLive": "लाइव संचालन",
+      "modePreview": "लोकल पूर्वावलोकन",
+      "publicHome": "मुख्य वेबसाइट",
+      "navAria": "एडमिन पोर्टल नेविगेशन",
+      "overview": "डैशबोर्ड",
+      "users": "उपयोगकर्ता और भूमिकाएँ",
+      "reviews": "समीक्षा कतार",
+      "cms": "सामग्री CMS",
+      "moderation": "मॉडरेशन",
+      "notifications": "घोषणाएँ",
+      "flags": "फ़ीचर फ़्लैग",
+      "audit": "ऑडिट लॉग",
+      "settings": "सेटिंग्स व ब्रेक-ग्लास"
+    }
   }
 }

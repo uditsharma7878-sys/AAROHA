@@ -826,5 +826,23 @@
       "wipeMemoryButton": "Erase all AI memory",
       "memoryWipedToast": "All AI memory items deleted."
     }
+  },
+  "adminPortal": {
+    "nav": {
+      "portalTitle": "Governance Admin",
+      "modeLive": "Live Operations",
+      "modePreview": "Local Preview",
+      "publicHome": "Public Site",
+      "navAria": "Admin portal navigation",
+      "overview": "Overview",
+      "users": "Users & Roles",
+      "reviews": "Reviews",
+      "cms": "Resource CMS",
+      "moderation": "Moderation",
+      "notifications": "Announcements",
+      "flags": "Feature Flags",
+      "audit": "Audit Logs",
+      "settings": "Settings & Break-Glass"
+    }
   }
 }

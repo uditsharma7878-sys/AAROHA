@@ -13,6 +13,13 @@ Phase 1 migration: [202612070001_init_rbac_profiles_consents.sql](../supabase/mi
 - `public.feature_flags` — Server-controlled feature flags (`appointments`, `mentorship`, `certificates`, `payments` initialized to `false`).
 - `public.audit_logs` — Append-only sanitized operational audit trail.
 
+## Subsequent Phase Migrations
+
+- [202612080001_contact_messages.sql](../supabase/migrations/202612080001_contact_messages.sql) — Public contact form submissions (`contact_messages`).
+- [202612080002_wellness_portal_rls.sql](../supabase/migrations/202612080002_wellness_portal_rls.sql) — Owner-only private wellness tables (`daily_check_ins`, `mood_entries`, `journal_entries`, `assessment_submissions`, `ai_memory_items`) and public/CMS-managed `wellness_resources`.
+- [202612080003_ai_companion_rls.sql](../supabase/migrations/202612080003_ai_companion_rls.sql) — Owner-only isolated AI companion tables (`ai_chat_sessions`, `ai_chat_messages`, `ai_daily_quotas`).
+- [202612080004_admin_portal_rls.sql](../supabase/migrations/202612080004_admin_portal_rls.sql) — Admin governance tables (`internship_applications`, `professional_applications`, `moderation_queue`, `platform_announcements`, `platform_settings`, and append-only `break_glass_events`), privilege-escalation triggers on `user_roles`, and strict permission-scoped RLS.
+
 ## Entity-Relationship Diagram
 
 ```mermaid
