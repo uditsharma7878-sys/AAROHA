@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * AAROH Phase 6 — One-Time Passwordless Admin Bootstrap Script.
  *

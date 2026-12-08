@@ -60,6 +60,17 @@ export interface AdminReviewApplication {
   summary: string;
   status: string;
   reviewNote: string;
+  batchCode?: string | null;
+  mentorLabel?: string | null;
+  documentPath?: string | null;
+  learningSummary?: {
+    completedModules: number;
+    totalModules: number;
+    passedQuizzes: number;
+    submittedAssignments: number;
+    completedSimulations: number;
+    totalSimulations: number;
+  };
   reviewedAt: string | null;
   createdAt: string;
 }

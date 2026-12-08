@@ -92,7 +92,7 @@ export function AdminShell({
 
         <nav
           aria-label={t("navAria")}
-          className="mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:px-6"
+          className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2.5 sm:flex-wrap sm:px-6"
         >
           {ADMIN_NAV_LINKS.map(({ href, key, Icon }) => {
             const active =
@@ -105,7 +105,7 @@ export function AdminShell({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[#135e50] focus-visible:outline-none sm:text-sm",
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-[#135e50] focus-visible:outline-none sm:text-[13px]",
                   active
                     ? "bg-[#090d12] text-white"
                     : "text-[#253342] hover:bg-stone-100"
