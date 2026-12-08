@@ -247,7 +247,15 @@
       "under18CrisisLink": "Open free crisis resources",
       "verifyEmailSent": "Verification email requested—check your inbox to confirm your account.",
       "hasAccountPrompt": "Already have an account?",
-      "loginLink": "Sign in"
+      "loginLink": "Sign in",
+      "forgotPasswordLink": "Forgot password?",
+      "resetTitle": "Reset your AAROH password",
+      "resetSubtitle": "Enter your email to request a recovery link, or set a new password once verified.",
+      "resetSubmit": "Send recovery link",
+      "resetEmailSent": "If an account exists for that email, a password reset link has been queued via the configured email provider.",
+      "newPasswordLabel": "New password",
+      "updatePasswordSubmit": "Update password",
+      "passwordUpdated": "Your password has been updated cleanly."
     },
     "programs": {
       "missionEyebrow": "Mission & Roadmap Honesty",
@@ -521,6 +529,269 @@
           "alt": "Diverse Indian adults sharing chai and quiet conversation indoors"
         }
       }
+    }
+  },
+  "onboarding": {
+    "badge": "18+ Launch Onboarding",
+    "title": "Set up your private wellness preferences",
+    "subtitle": "Confirm your adult eligibility, choose your preferred language, and review individual consent controls before entering /app.",
+    "previewNotice": "Local preview mode active (Supabase env vars absent). Your onboarding preferences save locally on this browser.",
+    "nameLabel": "Preferred name",
+    "languageLegend": "Preferred language",
+    "consentLegend": "Required 18+ eligibility & transparent consents",
+    "acceptTermsLabel": "I accept the Terms & 18+ Policy draft and understand AAROH is adult-only at launch.",
+    "acceptPrivacyLabel": "I understand my journal notes, moods, check-ins, and assessments are isolated to my account via Row Level Security.",
+    "acceptNonClinicalLabel": "I understand AAROH provides supportive wellness tools and education, not emergency medicine or clinical diagnosis.",
+    "aiMemoryTitle": "Optional AI Memory (Opt-in, default off)",
+    "aiMemoryDesc": "Allow future companion summaries stored separately from chat logs. You can inspect or erase them anytime.",
+    "missingRequired": "Please enter your preferred name and confirm all three required launch consents.",
+    "completedToast": "Preferences saved—entering your wellness sanctuary.",
+    "saving": "Saving preferences...",
+    "submit": "Save & Enter /app"
+  },
+  "wellnessApp": {
+    "nav": {
+      "portalTitle": "Wellness Space",
+      "modeLive": "Postgres RLS Active",
+      "modePreview": "Local Preview",
+      "onboardingLink": "Onboarding",
+      "publicHome": "Public Site",
+      "navAria": "Adult wellness portal navigation",
+      "links": {
+        "dashboard": "Dashboard",
+        "mood": "Moods",
+        "journal": "Journal",
+        "assessments": "Self-Checks",
+        "exercises": "Breathing",
+        "resources": "Library",
+        "settings": "Privacy & Data"
+      }
+    },
+    "dashboard": {
+      "eyebrow": "Private Sanctuary",
+      "greeting": "Welcome back, {name}",
+      "subtitle": "Take a steady pause. Track how today feels, reflect privately, or practice a calm exercise at your own pace.",
+      "quickBreathe": "Start Breathing",
+      "quickJournal": "Write Journal",
+      "checkInTitle": "Daily Check-In",
+      "checkedInToday": "Logged today",
+      "checkInDesc": "A brief snapshot of today's mood, energy, stress, and sleep—visible only to you.",
+      "moodLabel": "Mood (1-5)",
+      "energyLabel": "Energy (1-5)",
+      "stressLabel": "Stress (1-5)",
+      "sleepLabel": "Sleep hours last night",
+      "intentionLabel": "Gentle intention for today (optional)",
+      "intentionPlaceholder": "One small, kind focus for today...",
+      "saving": "Saving...",
+      "saveCheckIn": "Save today's check-in",
+      "checkInSaved": "Daily check-in saved.",
+      "recommendationsTitle": "Based on Your Recent Reflections",
+      "recommendationsDesc": "Dynamic next steps derived only from your logged entries—no hidden profiling.",
+      "recReasons": {
+        "first_check_in": {
+          "tag": "Gentle Start",
+          "title": "Try a 2-minute calm breathing pause before logging your first check-in."
+        },
+        "high_stress": {
+          "tag": "Elevated Stress",
+          "title": "Your latest check-in shows higher tension—try the 4-7-8 breathing timer."
+        },
+        "low_sleep": {
+          "tag": "Rest Debt",
+          "title": "Lighter sleep recorded—explore the evening wind-down guide in the library."
+        },
+        "low_mood_trend": {
+          "tag": "Heavy Days",
+          "title": "Recent moods have felt lower—writing an unhurried note in your journal may help clarify what feels heavy."
+        },
+        "heavy_assessment": {
+          "tag": "Extra Support",
+          "title": "Your recent self-reflection flagged heavier distress—free confidential crisis support is one click away."
+        },
+        "elevated_assessment": {
+          "tag": "Care Cue",
+          "title": "Explore structured stress and boundaries guides in your localized library."
+        },
+        "steady_journal": {
+          "tag": "Daily Habit",
+          "title": "Capture one brief thought in your private journal while things feel steady."
+        }
+      },
+      "openAction": "Open",
+      "weeklyTrendTitle": "7-Day Mood Rhythm",
+      "viewFullMood": "Open Mood Tracker",
+      "appointmentsOffTitle": "Verified Psychologists — Coming Soon",
+      "appointmentsOffBody": "1-on-1 appointments remain disabled by feature flag until credentialed RCI professionals complete onboarding and review."
+    },
+    "mood": {
+      "pageTitle": "Mood Tracking & Trends",
+      "pageSubtitle": "Notice gentle patterns over 7 days or 30 days—never scored or shared with admins or students.",
+      "logTitle": "Log how you feel right now",
+      "logSubtitle": "Pick 1 (very heavy) to 5 (calm and steady).",
+      "scoreLabel": "Mood scale (1–5)",
+      "tagsLabel": "What feels present?",
+      "tags": {
+        "calm": "Calm",
+        "hopeful": "Hopeful",
+        "tired": "Tired",
+        "anxious": "Anxious",
+        "overwhelmed": "Overwhelmed",
+        "grateful": "Grateful"
+      },
+      "noteLabel": "Context note (optional)",
+      "notePlaceholder": "Work, sleep, family conversation, quiet walk...",
+      "saving": "Saving...",
+      "submitMood": "Save mood entry",
+      "savedToast": "Mood entry recorded.",
+      "chartTitle": "Mood Trend Chart",
+      "chartSubtitle": "Daily averages across your chosen window.",
+      "weekly": "Weekly (7d)",
+      "monthly": "Monthly (30d)",
+      "chartAria": "Mood trend line chart over the last {days} days",
+      "chartEntriesSummary": "{count} active day(s) in {days}-day view",
+      "emptyChartTitle": "No mood trend yet",
+      "emptyChartBody": "Log your first mood entry on the left to start your chart.",
+      "historyTitle": "Recorded Mood Entries",
+      "emptyHistoryTitle": "Nothing logged yet",
+      "emptyHistoryBody": "Your recorded mood snapshots will appear here privately.",
+      "deleteEntry": "Delete mood entry"
+    },
+    "journal": {
+      "pageTitle": "Private Reflective Journal",
+      "pageSubtitle": "Write freely without fear of oversight—row-level security blocks all administrators, interns, and other users.",
+      "privacyBadge": "RLS Private · Only You",
+      "editTitle": "Edit Journal Entry",
+      "newTitle": "New Journal Entry",
+      "editorDesc": "Optionally link this reflection to a mood entry.",
+      "titleLabel": "Entry title",
+      "contentLabel": "Reflection",
+      "moodLinkLabel": "Link to a recorded mood (optional)",
+      "moodLinkNone": "No linked mood",
+      "tagsLabel": "Tags (comma-separated)",
+      "saving": "Saving...",
+      "updateButton": "Update entry",
+      "saveButton": "Save private entry",
+      "cancelEdit": "Cancel",
+      "searchLabel": "Search your notes",
+      "searchPlaceholder": "Search titles, reflections, or tags...",
+      "emptyTitle": "Your private journal is clear",
+      "emptyBody": "Create your first entry whenever you want quiet space to think.",
+      "editEntry": "Edit entry",
+      "deleteEntry": "Delete entry",
+      "linkedMoodBadge": "Linked mood: {score}/5",
+      "createdToast": "Journal entry saved privately.",
+      "updatedToast": "Journal entry updated."
+    },
+    "assessments": {
+      "pageTitle": "Non-Diagnostic Self-Check Reflections",
+      "pageSubtitle": "Original reflection prompts designed solely for self-awareness and timely referral guidance.",
+      "globalDisclaimerTitle": "Not a Clinical Diagnosis",
+      "globalDisclaimerBody": "These check-ins never diagnose medical conditions or replace licensed mental health professionals.",
+      "submitButton": "View reflection summary",
+      "submitting": "Saving reflection...",
+      "savedToast": "Self-reflection recorded.",
+      "bands": {
+        "steady": {
+          "label": "Steady Range",
+          "title": "Steady reflection band ({score} / {max})",
+          "guidance": "Recent strain appears manageable. Keep protecting ordinary rest, sleep routines, and quiet pauses."
+        },
+        "elevated": {
+          "label": "Elevated Strain",
+          "title": "Elevated reflection band ({score} / {max})",
+          "guidance": "You appear to be carrying sustained everyday tension. Gentle breathing, boundary guides, or talking with a trusted loved one or qualified counsellor can help."
+        },
+        "heavy": {
+          "label": "Heavy Distress",
+          "title": "Heavy reflection band ({score} / {max})",
+          "guidance": "You do not have to carry this intensity alone. Please consider reaching out to a qualified human professional or speaking immediately with a free helpline."
+        }
+      },
+      "referralTitle": "Referral & Human Support Guidance",
+      "referralBody": "When distress persists across weeks or feels overwhelming right now, confidential Indian support lines are free and available 24/7:",
+      "openCrisisLink": "Open free crisis & helpline directory",
+      "steadyFooter": "Reflection saved privately to your history.",
+      "recentHistoryTitle": "Recent Reflection History",
+      "noHistory": "No self-check reflections submitted yet."
+    },
+    "exercises": {
+      "pageTitle": "Breathing & Grounding Exercises",
+      "pageSubtitle": "Gentle pacing timers respecting reduced-motion preferences—no jarring flashes or countdown pressure.",
+      "modes": {
+        "calm478": {
+          "title": "4-7-8 Evening Calm",
+          "desc": "Longer exhalation helps settle heightened evening tension."
+        },
+        "box4444": {
+          "title": "4-4-4-4 Box Breathing",
+          "desc": "Even rhythm to steady focus before studying or difficult conversations."
+        },
+        "grounding54321": {
+          "title": "5-5 Steady Anchor",
+          "desc": "Balanced gentle breath paired with the 5-4-3-2-1 sensory check."
+        }
+      },
+      "phases": {
+        "inhale": "Inhale Gently",
+        "hold": "Hold Softly",
+        "exhale": "Exhale Slowly",
+        "rest": "Rest Quietly"
+      },
+      "cyclesCompleted": "{count} cycle(s)",
+      "pause": "Pause",
+      "start": "Begin",
+      "reset": "Reset",
+      "groundingChecklistTitle": "5-4-3-2-1 Sensory Grounding",
+      "groundingChecklistDesc": "Read slowly if thoughts race or surroundings feel distant:",
+      "steps": {
+        "s5": "5 — Notice five ordinary colors or shapes you can see right now.",
+        "s4": "4 — Feel four physical textures (chair fabric, floor under feet, cool air).",
+        "s3": "3 — Listen for three gentle background sounds without judging them.",
+        "s2": "2 — Notice two mild scents or tastes near you.",
+        "s1": "1 — Offer yourself one unhurried sentence of kindness."
+      }
+    },
+    "resources": {
+      "pageTitle": "Mindfulness & Resource Library",
+      "pageSubtitle": "Short, culturally grounded reading guides backed by the platform CMS across English, Hindi, and Marathi.",
+      "categories": {
+        "all": "All Topics",
+        "stress": "Stress",
+        "sleep": "Sleep",
+        "mindfulness": "Mindfulness",
+        "boundaries": "Boundaries",
+        "study": "Study & Focus"
+      },
+      "emptyTitle": "No guides in this category yet",
+      "emptyBody": "Try selecting another topic above.",
+      "readMinutes": "{minutes} min guide",
+      "collapseGuide": "Close guide",
+      "readGuide": "Read guide"
+    },
+    "settings": {
+      "pageTitle": "Privacy, Sessions & Data Controls",
+      "pageSubtitle": "Control opt-in AI memory, inspect active sessions, export your wellness data, or delete your account.",
+      "memoryTitle": "Isolated AI Companion Memory",
+      "memoryDesc": "Opt-in memory stays strictly separated from mood logs and raw chats. Toggle it off or wipe stored memory items anytime.",
+      "memoryToggleLabel": "Allow opt-in, non-clinical preference memory for future AI companion replies",
+      "wipeMemoryButton": "Erase all AI memory items",
+      "memoryOnToast": "Opt-in AI memory enabled.",
+      "memoryOffToast": "Opt-in AI memory disabled.",
+      "memoryWipedToast": "Isolated AI memory cleared.",
+      "sessionsTitle": "Data Export & Active Sessions",
+      "sessionsDesc": "Download a complete JSON copy of your own records or revoke sessions across all signed-in devices.",
+      "exportDataButton": "Export My Wellness Data (JSON)",
+      "logoutEverywhereButton": "Log out everywhere",
+      "loggedOutToast": "All active sessions have been signed out.",
+      "deleteTitle": "Delete Account & Personal Data",
+      "deleteDesc": "Permanently erase your moods, journals, check-ins, reflections, consents, and deactivate your profile.",
+      "deleteWarningTitle": "Permanent action",
+      "deleteWarningBody": "Type \"DELETE\" below to confirm deletion of your personal wellness records and active sessions.",
+      "confirmDeleteLabel": "Confirmation (type \"DELETE\")",
+      "confirmDeletePrompt": "Please type \"DELETE\" in capitals to confirm.",
+      "deleteAccountButton": "Delete my data & account",
+      "deleteError": "Unable to complete deletion right now.",
+      "accountDeletedToast": "Personal wellness data deleted cleanly."
     }
   }
 }

@@ -6,13 +6,18 @@ export const WELLNESS_MODULE = {
   requiredPermission: "wellness.access" as PermissionKey,
   features: [
     "dashboard",
-    "ai-companion",
+    "daily-check-in",
     "mood-tracking",
     "journal",
     "assessments",
     "guided-exercises",
     "resources",
+    "recommendations",
     "appointments",
     "privacy-settings",
   ],
 } as const;
+
+export * from "./assessments";
+export * from "./recommendations";
+export * from "./resources-catalog";

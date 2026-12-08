@@ -3,7 +3,7 @@
 import * as React from "react";
 import { z } from "zod";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { evaluateLaunchAgeEligibility } from "@/modules/auth";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -34,6 +34,7 @@ const registerSchema = z.object({
 
 export function LoginFormCard() {
   const t = useTranslations("public.auth");
+  const router = useRouter();
   const { pushToast } = useToast();
 
   const [email, setEmail] = React.useState("");
@@ -72,23 +73,36 @@ export function LoginFormCard() {
       return;
     }
 
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      setStatusMessage(t("supabaseNotConfigured"));
-      return;
-    }
-
     setSubmitting(true);
-    const { error } = await supabase.auth.signInWithPassword(parsed.data);
-    setSubmitting(false);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        code?: string;
+        message?: string;
+        redirectTo?: string;
+      };
 
-    if (error) {
-      setErrorMessage(error.message);
-      return;
+      if (res.ok && json.ok) {
+        pushToast({ title: t("loginSuccess"), tone: "success" });
+        setStatusMessage(t("loginSuccess"));
+        if (json.redirectTo) {
+          router.push("/app");
+        }
+      } else if (json.code === "SUPABASE_NOT_CONFIGURED") {
+        setStatusMessage(t("supabaseNotConfigured"));
+      } else {
+        setErrorMessage(json.message ?? t("invalidCredentialsFormat"));
+      }
+    } catch {
+      setErrorMessage(t("invalidCredentialsFormat"));
+    } finally {
+      setSubmitting(false);
     }
-
-    pushToast({ title: t("loginSuccess"), tone: "success" });
-    setStatusMessage(t("loginSuccess"));
   };
 
   return (
@@ -141,6 +155,15 @@ export function LoginFormCard() {
               required
             />
           </FormField>
+
+          <div className="flex justify-end">
+            <Link
+              href="/auth/reset-password"
+              className="text-xs font-medium text-[#1c3847] underline underline-offset-2 hover:text-[#135e50]"
+            >
+              {t("forgotPasswordLink")}
+            </Link>
+          </div>
 
           {errorMessage && (
             <Alert variant="crisis">
@@ -221,35 +244,37 @@ export function RegisterFormCard() {
       return;
     }
 
-    const supabase = createBrowserSupabaseClient();
-    if (!supabase) {
-      setStatusMessage(t("supabaseNotConfigured"));
-      return;
-    }
-
     setSubmitting(true);
-    const { error } = await supabase.auth.signUp({
-      email: parsed.data.email,
-      password: parsed.data.password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/api/auth/callback`,
-        data: {
-          display_name: parsed.data.displayName,
-          preferred_locale: locale,
-          age_group: "adult_18_plus",
-          is_18_plus_verified: true,
-        },
-      },
-    });
-    setSubmitting(false);
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...parsed.data,
+          locale,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        code?: string;
+        message?: string;
+      };
 
-    if (error) {
-      setErrorMessage(error.message);
-      return;
+      if (res.ok && json.ok) {
+        pushToast({ title: t("verifyEmailSent"), tone: "success" });
+        setStatusMessage(t("verifyEmailSent"));
+      } else if (json.code === "UNDER_18_NOT_ELIGIBLE") {
+        setUnder18Blocked(true);
+      } else if (json.code === "SUPABASE_NOT_CONFIGURED") {
+        setStatusMessage(t("supabaseNotConfigured"));
+      } else {
+        setErrorMessage(json.message ?? t("invalidRegisterFormat"));
+      }
+    } catch {
+      setErrorMessage(t("invalidRegisterFormat"));
+    } finally {
+      setSubmitting(false);
     }
-
-    pushToast({ title: t("verifyEmailSent"), tone: "success" });
-    setStatusMessage(t("verifyEmailSent"));
   };
 
   return (
