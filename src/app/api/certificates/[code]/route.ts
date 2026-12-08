@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getEnv, isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { checkRateLimit } from "@/modules/auth";
 import {
   CERTIFICATE_NON_ACCREDITATION_NOTICE,
   getLocalInternshipStore,
@@ -9,9 +10,27 @@ import {
 const CERT_CODE_PATTERN = /^AAROH-INT-[0-9]{4}-[A-Z0-9]{6}$/;
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ code: string }> }
 ) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const limit = checkRateLimit(`cert:verify:ip:${ip}`, 30, 15 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        verified: false,
+        code: "RATE_LIMITED",
+        message: "Too many verification lookups. Please try again shortly.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   const { code } = await context.params;
   const normalized = decodeURIComponent(code).trim().toUpperCase();
 

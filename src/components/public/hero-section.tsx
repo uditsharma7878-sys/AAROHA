@@ -77,7 +77,7 @@ export async function HeroSection() {
       </svg>
 
       {/* Studio high-contrast top bar */}
-      <header className="relative z-20 mx-auto flex min-h-[108px] max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 pt-4 pb-3 sm:min-h-[72px] sm:flex-nowrap sm:gap-3 sm:px-6">
+      <header className="relative z-20 mx-auto flex min-h-[108px] max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 pt-4 pb-3 sm:min-h-[72px] sm:gap-3 sm:px-6 lg:flex-nowrap">
         <Link
           href="/"
           className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#090d12]/30 bg-white/80 px-3 py-1 text-[#090d12] shadow-2xs backdrop-blur-xs focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
@@ -95,23 +95,23 @@ export async function HeroSection() {
 
         <nav
           aria-label="Public navigation"
-          className="hidden items-center gap-2 md:flex"
+          className="hidden items-center gap-2 lg:flex"
         >
           <a
             href="#pillars"
-            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
+            className="whitespace-nowrap rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
             {t("navPillars")}
           </a>
           <a
             href="#ecosystem"
-            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
+            className="whitespace-nowrap rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
             {t("navEcosystem")}
           </a>
           <Link
             href="/crisis"
-            className="rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
+            className="whitespace-nowrap rounded-full border border-[#090d12]/45 bg-white/75 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#090d12] uppercase transition-colors hover:bg-[#090d12] hover:text-[#f5cd47] focus-visible:ring-2 focus-visible:ring-[#090d12] focus-visible:outline-none"
           >
             {t("navCrisis")}
           </Link>

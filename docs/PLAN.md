@@ -1,28 +1,21 @@
-# Phase 8 Plan: /professional Portal & Double-Booking-Safe Appointments
+# Phase 9 Plan: Security, Accessibility, Performance & Operational Hardening
 
 ## Scope
 
-Implement the `/professional` psychologist verification and practice portal, admin credential lifecycle (`submitted`, `pending_verification`, `under_review`, `approved`, `rejected`, `suspended`), and flag-gated appointments (`/app/appointments`) backed by Postgres exclusion constraints, configurable cancellation/reschedule policies, session confidentiality controls, and strict zero-fake-supply honesty.
+Harden AAROH across security headers, rate limiting, account erasure completeness, WebGL fault tolerance, accessibility (skip links, focus rings, landmarks, contrast, reduced motion), full-journey automated tests (unit, concurrency, integration, Playwright E2E), and production-ready governance documentation (`SECURITY.md`, `PRIVACY.md`, `COSTS.md`, `LEGAL-TODO.md`, backup/recovery, troubleshooting).
 
 ## Deliverables
 
-1. **Database Migration, Private Storage & Exclusion Constraints (`supabase/migrations/202612080006_professional_and_appointments_rls.sql`)**:
-   - Extend `professional_applications` with the 6-state lifecycle (`submitted`, `pending_verification`, `under_review`, `approved`, `rejected`, `suspended`), practice metadata, and private credential + identity document columns.
-   - Create private storage bucket `professional-documents` (`public = false`, 5 MB max, PDF/PNG/JPEG) with owner + reviewer `storage.objects` policies.
-   - Create `professional_profiles`, `professional_availability_slots`, `appointments`, `professional_notifications`, and `appointment_notifications` with RLS enabled everywhere.
-   - Enable `btree_gist` and enforce `EXCLUDE USING gist` on `appointments` (`professional_user_id WITH =, tstzrange(starts_at, ends_at, '[)') WITH &&`) for active bookings (`booked`, `confirmed`) to guarantee DB-level double-booking prevention.
-   - Extend `consents` with `'session_confidentiality'` and keep private `/app` journals, moods, assessments, and AI chats 100% isolated from professionals.
-2. **Backend Modules (`src/modules/professional/`) & Auth Helper (`src/lib/supabase/professional-auth.ts`)**:
-   - Document validator (PDF/PNG/JPEG magic bytes, <= 5 MB, traversal-safe `<userId>/` paths) supporting separate credential and identity uploads.
-   - Availability, policy engine (configurable cancellation/reschedule notice hours), booking concurrency reservation lock + Postgres `23P01` exclusion error handling, and honest `"professional services are not available yet"` supply check.
-   - Zero fake or seeded professional profiles anywhere in production or preview stores.
-3. **API Routes (`/api/professional/*`, `/api/appointments/*`, `/api/admin/reviews`, `/api/admin/flags`)**:
-   - `/api/professional/application`, `/api/professional/documents`, `/api/professional/profile`, `/api/professional/availability`, `/api/professional/appointments`, `/api/professional/notifications`.
-   - `/api/appointments` (browse approved public profiles + slots, book with explicit confidentiality consent, reschedule, cancel with policy checks, status transitions, notifications).
-   - Extend `/api/admin/reviews` & `/admin/reviews` for `pending_verification`, `under_review`, `approved`, `rejected`, `suspended` with mandatory reason and audit logging; guard `/api/admin/flags` so `appointments` cannot be turned ON when zero approved professionals exist.
-4. **UI Routes (`/professional/*`, `/app/appointments`) & Translations (`en`, `hi`, `mr`)**:
-   - Subtle, functional `/professional` shell covering Application & Status, Profile & Practice Areas, Availability Calendar, Appointments, Notifications & Mentorship (flag-gated), and Settings.
-   - `/app/appointments` inside the Wellness Portal with honest `"Professional services are not available yet"` empty/flag-off state, confidentiality consent controls, booking, rescheduling, and cancellation.
-5. **Testing (Fixtures Strictly Inside `tests/`)**:
-   - Security, RBAC, isolation, lifecycle state, policy, and simultaneous concurrency (`Promise.all`) double-booking tests (`tests/unit/phase8-professional-appointments.test.ts`).
-   - End-to-end Playwright suite (`tests/e2e/phase8.spec.ts`) using test-only fixtures.
+1. **Security Hardening Fixes**:
+   - Add `Content-Security-Policy` (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) to `next.config.ts`.
+   - Enforce `checkRateLimit` with `Retry-After` headers on `/api/certificates/[code]`, `/api/contact`, and burst-protection on `/api/app/companion`.
+   - Ensure `/api/auth/delete-account` also deletes `ai_chat_sessions` (cascading messages) and `ai_daily_quotas`.
+2. **Accessibility & Performance Hardening**:
+   - Unified `Skip to main content` link in `src/app/[locale]/layout.tsx` and `id="main-content"` across all portal layouts (`/`, `/app`, `/internship`, `/professional`, `/admin`).
+   - Baseline `:focus-visible` indicator in `src/app/globals.css`.
+   - React `ErrorBoundary` around `LazyWebGLCanvas` in `src/components/public/hero-webgl.tsx` for graceful CSS fallback if WebGL context fails.
+   - Automated Playwright accessibility + performance/WebGL fallback audit (`tests/e2e/phase9-hardening.spec.ts`).
+3. **Full-Journey E2E & Integration Coverage**:
+   - Expand E2E verification across registration, onboarding, dashboard check-in, AI chat, memory settings, journal CRUD (create, edit, delete), student application & selection, learning module completion (reading + quiz + assignment), fictional case simulation, professional verification, appointment booking (test-only fixtures), and admin management (CMS, moderation, flags, audit logs, break-glass).
+4. **Hardening & Operations Documentation**:
+   - Update `docs/SECURITY.md`, `docs/PRIVACY.md`, `docs/COSTS.md`, `docs/LEGAL-TODO.md`, `docs/BACKUP-AND-RECOVERY.md`, `docs/TROUBLESHOOTING.md`, and `README.md`.

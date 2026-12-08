@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { useCanUseWebGL, useReducedMotionPref } from "@/lib/motion-prefs";
 
@@ -8,6 +8,26 @@ const LazyWebGLCanvas = dynamic(() => import("./hero-webgl-canvas"), {
   ssr: false,
   loading: () => null,
 });
+
+class WebGLErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { failed: boolean }
+> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  override componentDidCatch() {
+    // Graceful silent fallback to CSS gradient backdrop when WebGL context fails
+  }
+
+  override render() {
+    if (this.state.failed) return null;
+    return this.props.children;
+  }
+}
 
 /**
  * Renders the calm misty CSS backdrop immediately for fast LCP, and lazily
@@ -49,7 +69,11 @@ export function HeroWebGLBackdrop() {
         }}
       />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
-      {canUseWebGL && idleReady && <LazyWebGLCanvas />}
+      {canUseWebGL && idleReady && (
+        <WebGLErrorBoundary>
+          <LazyWebGLCanvas />
+        </WebGLErrorBoundary>
+      )}
     </div>
   );
 }

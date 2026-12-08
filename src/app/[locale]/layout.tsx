@@ -58,6 +58,12 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <MotionPreferenceProvider>
             <ToastProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#090d12] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+              >
+                Skip to main content
+              </a>
               <PersistentCrisisBar />
               {children}
             </ToastProvider>

@@ -1,18 +1,21 @@
 import { ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export function AdminAccessDenied({ reason }: { reason: string }) {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-[#f8fafc] px-4 py-12">
+    <main
+      id="main-content"
+      className="flex min-h-[70vh] items-center justify-center bg-[#f8fafc] px-4 py-12"
+    >
       <Card className="w-full max-w-lg border-rose-200 bg-white">
         <CardHeader>
           <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700">
             <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           </div>
-          <CardTitle className="text-xl text-[#090d12]">
+          <h1 className="text-xl font-semibold text-[#090d12]">
             403 · Administrative Access Restricted
-          </CardTitle>
+          </h1>
         </CardHeader>
         <CardContent className="space-y-4 text-sm text-[#253342]">
           <p>{reason}</p>
@@ -37,6 +40,6 @@ export function AdminAccessDenied({ reason }: { reason: string }) {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

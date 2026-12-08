@@ -49,7 +49,7 @@ export async function PortalStub({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <Badge>{routePath}</Badge>
           <Badge variant="neutral">

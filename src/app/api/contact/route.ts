@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getEnv, isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { buildAuditLogRecord } from "@/modules/audit";
+import { checkRateLimit } from "@/modules/auth";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -19,34 +20,21 @@ const contactSchema = z.object({
   website: z.string().max(0).optional(), // Honeypot anti-spam field
 });
 
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
-const ipHits = new Map<string, number[]>();
-
-function isRateLimited(ip: string, now: number): boolean {
-  const recent = (ipHits.get(ip) ?? []).filter(
-    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
-  );
-  if (recent.length >= RATE_LIMIT_MAX) {
-    ipHits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  ipHits.set(ip, recent);
-  return false;
-}
-
 export async function POST(request: Request) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (isRateLimited(ip, Date.now())) {
+  const limit = checkRateLimit(`contact:ip:${ip}`, 5, 15 * 60 * 1000);
+  if (!limit.allowed) {
     return NextResponse.json(
       {
         ok: false,
         code: "RATE_LIMITED",
         message: "Too many messages sent recently. Please try again later.",
       },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
     );
   }
 

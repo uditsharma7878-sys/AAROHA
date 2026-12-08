@@ -65,7 +65,9 @@ export async function POST(request: Request) {
     );
   }
 
-  // Delete all personal wellness data strictly scoped by user RLS policies
+  // Delete all personal wellness & AI companion data strictly scoped by user RLS policies
+  await supabase.from("ai_chat_sessions").delete().eq("user_id", user.id);
+  await supabase.from("ai_daily_quotas").delete().eq("user_id", user.id);
   await supabase.from("ai_memory_items").delete().eq("user_id", user.id);
   await supabase.from("journal_entries").delete().eq("user_id", user.id);
   await supabase.from("mood_entries").delete().eq("user_id", user.id);
@@ -83,7 +85,7 @@ export async function POST(request: Request) {
     action: "account.deleted",
     resourceType: "profile",
     resourceId: user.id,
-    metadata: { wipedTables: 6 },
+    metadata: { wipedTables: 8 },
   });
   await supabase.from("audit_logs").insert({
     actor_user_id: audit.actorUserId,
