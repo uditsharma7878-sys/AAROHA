@@ -313,7 +313,15 @@ export function DashboardView() {
             <CalendarClock className="h-4 w-4" aria-hidden="true" />
             {t("appointmentsOffTitle")}
           </AlertTitle>
-          <AlertDescription>{t("appointmentsOffBody")}</AlertDescription>
+          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+            <span>{t("appointmentsOffBody")}</span>
+            <Link
+              href="/app/appointments"
+              className="font-semibold text-[#135e50] underline underline-offset-2"
+            >
+              {t("appointmentsLink")}
+            </Link>
+          </AlertDescription>
         </Alert>
       )}
     </div>

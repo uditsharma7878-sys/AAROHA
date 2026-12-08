@@ -5,6 +5,7 @@ import {
   Activity,
   BookOpen,
   Bot,
+  CalendarClock,
   ClipboardCheck,
   Home,
   LayoutDashboard,
@@ -27,6 +28,7 @@ const APP_NAV_LINKS = [
   { href: "/app/assessments", key: "assessments", Icon: ClipboardCheck },
   { href: "/app/exercises", key: "exercises", Icon: Wind },
   { href: "/app/resources", key: "resources", Icon: BookOpen },
+  { href: "/app/appointments", key: "appointments", Icon: CalendarClock },
   { href: "/app/settings", key: "settings", Icon: Shield },
 ] as const;
 
@@ -83,7 +85,7 @@ export function WellnessShell({ children }: { children: React.ReactNode }) {
         {/* Uncluttered Single-Row Portal Tabs */}
         <nav
           aria-label={t("navAria")}
-          className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:px-6"
+          className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:flex-wrap sm:px-6"
         >
           {APP_NAV_LINKS.map(({ href, key, Icon }) => {
             const active =

@@ -1,6 +1,8 @@
 import { buildAuditLogRecord } from "@/modules/audit";
 import { FALLBACK_CMS_RESOURCES } from "@/modules/wellness/resources-catalog";
 import type { FeatureFlagKey } from "@/modules/feature-flags";
+import { canProfessionalProvideServices } from "@/modules/professional/booking-engine";
+import { getLocalProfessionalStore } from "@/modules/professional/local-preview-store";
 import type {
   AdminAnnouncement,
   AdminAuditEntry,
@@ -159,20 +161,30 @@ export function appendLocalAdminAuditLog(input: {
 
 export function computeLocalAdminMetrics(): AdminMetricsSnapshot {
   const store = getLocalAdminStore();
+  const proStore = getLocalProfessionalStore();
   const activeUsers = store.users.filter((u) => u.accountStatus === "active");
   const suspendedUsers = store.users.filter(
     (u) => u.accountStatus === "suspended"
   );
-  const verifiedProfessionals = store.users.filter(
-    (u) =>
-      u.accountStatus === "active" && u.roles.includes("verified_psychologist")
+  const verifiedProfessionals = proStore.profiles.filter((p) =>
+    canProfessionalProvideServices(p)
   ).length;
 
   const internshipPending = store.internshipApps.filter(
     (a) => a.status === "pending" || a.status === "in_review"
   ).length;
-  const professionalPending = store.professionalApps.filter(
-    (a) => a.status === "pending" || a.status === "in_review"
+  const professionalPending = store.professionalApps.filter((a) =>
+    ["submitted", "pending_verification", "under_review", "pending", "in_review"].includes(
+      a.status
+    )
+  ).length;
+
+  const totalAppts = proStore.appointments.length;
+  const upcomingAppts = proStore.appointments.filter(
+    (a) => a.status === "booked" || a.status === "confirmed"
+  ).length;
+  const completedAppts = proStore.appointments.filter(
+    (a) => a.status === "completed"
   ).length;
 
   return {
@@ -208,9 +220,9 @@ export function computeLocalAdminMetrics(): AdminMetricsSnapshot {
     },
     appointmentStats: {
       flagEnabled: store.featureFlags.appointments.enabled,
-      total: 0,
-      upcoming: 0,
-      completed: 0,
+      total: totalAppts,
+      upcoming: upcomingAppts,
+      completed: completedAppts,
     },
   };
 }

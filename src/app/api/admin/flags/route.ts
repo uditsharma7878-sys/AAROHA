@@ -7,6 +7,10 @@ import {
 } from "@/modules/admin";
 import { recordAdminAudit } from "@/modules/admin/audit-writer";
 import { FEATURE_FLAG_KEYS } from "@/modules/feature-flags";
+import {
+  canProfessionalProvideServices,
+  getLocalProfessionalStore,
+} from "@/modules/professional";
 
 const toggleFlagSchema = z.object({
   key: z.enum(FEATURE_FLAG_KEYS),
@@ -80,6 +84,23 @@ export async function PATCH(request: Request) {
   const { key, enabled, reason } = parsed.data;
 
   if (actor.mode === "local_preview" || !actor.supabase) {
+    if (key === "appointments" && enabled) {
+      const approvedCount = getLocalProfessionalStore().profiles.filter((p) =>
+        canProfessionalProvideServices(p)
+      ).length;
+      if (approvedCount === 0) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "NO_APPROVED_PROFESSIONALS",
+            message:
+              "Cannot enable appointments until at least one approved professional exists.",
+          },
+          { status: 409 }
+        );
+      }
+    }
+
     const flag = getLocalAdminStore().featureFlags[key];
     flag.enabled = enabled;
     flag.updatedAt = new Date().toISOString();
@@ -93,6 +114,26 @@ export async function PATCH(request: Request) {
     });
 
     return NextResponse.json({ ok: true, mode: "local_preview", flag });
+  }
+
+  if (key === "appointments" && enabled) {
+    const { count } = await actor.supabase
+      .from("professional_profiles")
+      .select("*", { count: "exact", head: true })
+      .eq("verification_status", "approved")
+      .eq("is_publicly_listed", true);
+
+    if ((count ?? 0) === 0) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "NO_APPROVED_PROFESSIONALS",
+          message:
+            "Cannot enable appointments until at least one approved professional exists.",
+        },
+        { status: 409 }
+      );
+    }
   }
 
   const { data, error } = await actor.supabase
