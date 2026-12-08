@@ -21,6 +21,11 @@ html {
   scroll-behavior: smooth;
 }
 
+:focus-visible {
+  outline: 2px solid #135e50;
+  outline-offset: 2px;
+}
+
 .font-editorial-italic {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;

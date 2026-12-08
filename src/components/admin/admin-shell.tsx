@@ -119,7 +119,10 @@ export function AdminShell({
         </nav>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main
+        id="main-content"
+        className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8"
+      >
         {children}
       </main>
     </div>

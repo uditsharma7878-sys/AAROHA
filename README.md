@@ -51,4 +51,6 @@ npm run test:e2e
 - [AI Safety Policy](docs/AI-SAFETY-POLICY.md)
 - [Costs & Free-Tier Limits](docs/COSTS.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [Backup & Recovery Guide](docs/BACKUP-AND-RECOVERY.md)
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md)
 - [Legal Review Checklist](docs/LEGAL-TODO.md)

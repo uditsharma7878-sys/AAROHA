@@ -1,30 +1,31 @@
-# Legal & Compliance Review Checklist (`LEGAL-TODO`)
+# Legal & Compliance Review Checklist (`docs/LEGAL-TODO.md`)
 
 > [!IMPORTANT]
-> This checklist tracks items that **must be reviewed and approved by qualified legal counsel** before public launch. Nothing in this repository constitutes legal advice or a claim of regulatory compliance.
+> This checklist tracks items that **must be reviewed and signed off by qualified Indian legal counsel** before public launch (`"go live"`). Nothing in this repository constitutes legal advice or a compliance certification.
 
 ## 1. Digital Personal Data Protection (DPDP) Act, 2023 & Rules (India)
 
-- [ ] Draft and verify the **Privacy Notice** and **Consent Management** flow in English, Hindi, and Marathi.
-- [ ] Confirm retention limits, data erasure ("right to correction and erasure"), and grievance officer contact details.
-- [ ] Review whether mood logs, journals, AI chats, and self-assessments require heightened consent/safeguards under DPDP rules.
-- [ ] Confirm cross-border data transfer rules for chosen free-tier hosting, database, and AI inference providers (including zero-training / data residency terms).
-- [ ] Review **age-gating** implementation (`18+` at launch) and verifiable parental consent requirements before ever enabling `teen_future` or `child_future` tiers.
+- [ ] Approve final **Privacy Notice** ([PRIVACY.md](PRIVACY.md), `/legal/privacy`) and **Terms of Service** (`/legal/terms`) in English, Hindi, and Marathi.
+- [ ] Designate and publish **Data Protection / Grievance Officer** contact details and SLA timelines for correction/erasure requests.
+- [ ] Confirm explicit consent wording (`terms_18_plus`, `privacy_policy`, `non_clinical_disclaimer`, `ai_memory_opt_in`, `session_confidentiality`).
+- [ ] Review data residency and cross-border transfer compliance for chosen hosting (Vercel/Cloudflare), Supabase region (`ap-south-1` Mumbai), email provider (Resend), and hosted AI free-tier terms.
+- [ ] Validate **age-gating** (`18+` at launch) and verifiable parental consent workflows before ever unlocking `teen_future` or `child_future` tiers.
 
-## 2. Mental Healthcare Act, 2017 & Telemedicine / Psychologist Practice Rules
+## 2. Mental Healthcare Act, 2017 & Tele-Mental Health / Psychologist Rules
 
-- [ ] Confirm clear non-clinical positioning and disclaimer wording for the AI companion, self-assessments, and guided exercises (not a medical device, not diagnosis, not therapy).
-- [ ] Define credential verification standards for `/professional` onboarding (RCI registration / state licensing / degree verification as applicable).
-- [ ] Review Telemedicine Practice Guidelines / tele-mental-health rules before enabling the `appointments` feature flag.
-- [ ] Confirm mandatory crisis-escalation wording and verify every entry in `config/crisis-resources.json` (`VERIFY_BEFORE_LAUNCH`).
+- [ ] Verify non-clinical positioning and disclaimer wording across `/`, `/app`, `/app/companion`, `/app/assessments`, and `/internship` (educational & reflective wellness only; not diagnosis, therapy, or emergency care).
+- [ ] Confirm **every helpline entry** in `config/crisis-resources.json` and remove `VERIFY_BEFORE_LAUNCH` markers only after live phone/hours verification (Tele-MANAS `14416`, Kiran, Vandrevala, AASRA, iCall, 112).
+- [ ] Approve `/professional` verification SOP: required RCI CRR / state council / university degree documents and suspension/revocation procedures before enabling `appointments = true`.
+- [ ] Review Telemedicine Practice Guidelines / Tele-MANAS alignment for live video/audio sessions and session confidentiality consent language.
 
-## 3. Psychology Student & Internship Program
+## 3. Student Internship & Certificate Governance
 
-- [ ] Review internship agreement, confidentiality/NDA obligations, and supervision boundaries (simulations only use fictionalized cases — never real user data).
-- [ ] Review wording of any future `/internship` certificates (when `certificates` flag is enabled) so they accurately state scope (educational/training completion, not clinical licensure).
+- [ ] Approve student/intern NDA, ethical conduct agreement, and zero-real-user-data policy (fictional case simulations only).
+- [ ] Sign off on the exact **non-accreditation disclaimer** on `/verify-certificate/[code]` (`"Educational Completion Record Only ... NOT a clinical license, RCI/statutory accreditation..."`) before enabling the `certificates` feature flag.
+- [ ] Define mentor vetting and supervision liability boundaries before enabling the `mentorship` feature flag.
 
-## 4. Terms of Service, AI Disclaimers & Break-Glass Policy
+## 4. Break-Glass, Payments & Open-Source Licenses
 
-- [ ] Draft Terms of Service (18+ eligibility, acceptable use, limitation of liability, intellectual property).
-- [ ] Validate the documented **break-glass access policy** (legal basis, dual-approval or emergency threshold, user notification rules, retention of audit logs).
-- [ ] Verify third-party library & template licenses (including GSAP standard "no-charge" license terms vs commercial/SaaS scenarios, and `/design-references/` licenses before Phase 2).
+- [ ] Approve the break-glass emergency safeguarding SOP (`imminent_life_safety`, `legal_court_order`, `regulatory_mandate`), dual-review oversight, and audit log retention period.
+- [ ] Complete payment gateway, GST/invoicing, refund policy, and RBI compliance review before ever enabling `payments = true`.
+- [ ] Confirm third-party frontend library licenses for commercial/non-commercial deployment (including GSAP standard license terms for `gsap` / `@gsap/react`).

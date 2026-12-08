@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getEnv } from "@/lib/env";
 import { requireAppSession } from "@/lib/supabase/route-auth";
 import { buildAuditLogRecord } from "@/modules/audit";
+import { checkRateLimit } from "@/modules/auth";
 import {
   AIProviderUnavailableError,
   buildSafeCompanionSystemPrompt,
@@ -128,6 +129,23 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const burst = checkRateLimit(`ai:chat:ip:${ip}`, 30, 60 * 1000);
+  if (!burst.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "RATE_LIMITED",
+        message: "Please pause briefly before sending another message.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(burst.retryAfterSeconds) },
+      }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();

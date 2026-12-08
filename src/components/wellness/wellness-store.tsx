@@ -369,13 +369,14 @@ export function WellnessPortalProvider({
   const setAiMemoryOptIn: WellnessContextValue["setAiMemoryOptIn"] = async (
     enabled
   ) => {
+    const previous = aiMemoryOptIn;
+    setAiMemoryState(enabled);
     const res = await fetch("/api/app/privacy", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ aiMemoryOptIn: enabled }),
     });
     if (res.ok) {
-      setAiMemoryState(enabled);
       persistPreview({
         checkIns,
         moods,
@@ -383,6 +384,8 @@ export function WellnessPortalProvider({
         assessments,
         aiMemoryOptIn: enabled,
       });
+    } else {
+      setAiMemoryState(previous);
     }
   };
 
