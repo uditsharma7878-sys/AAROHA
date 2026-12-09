@@ -1,0 +1,22 @@
+name: Uptime & Health Check
+
+on:
+  schedule:
+    # Every 30 minutes (~240 min/yr within GitHub Actions 2,000 free private mins/mo)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    name: Probe AAROH /api/health
+    runs-on: ubuntu-latest
+    if: ${{ vars.AAROH_UPTIME_URL != '' }}
+    steps:
+      - name: Check /api/health?deep=1
+        run: |
+          STATUS=$(curl -sS -o /tmp/health.json -w "%{http_code}" "${{ vars.AAROH_UPTIME_URL }}/api/health?deep=1")
+          cat /tmp/health.json
+          if [ "$STATUS" != "200" ]; then
+            echo "Health probe returned HTTP $STATUS"
+            exit 1
+          fi

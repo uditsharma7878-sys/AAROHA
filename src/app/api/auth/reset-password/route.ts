@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getEnv, isSupabaseConfigured } from "@/lib/env";
+import { resolveRequestOrigin } from "@/lib/request-origin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/modules/auth";
 import { getEmailProvider } from "@/modules/email";
@@ -74,7 +75,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const redirectTo = `${env.NEXT_PUBLIC_APP_URL}/${parsed.data.locale}/auth/reset-password`;
+  const origin = resolveRequestOrigin(request, env.NEXT_PUBLIC_APP_URL);
+  const redirectTo = `${origin}/${parsed.data.locale}/auth/reset-password`;
   await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo });
 
   const emailProvider = getEmailProvider(env);

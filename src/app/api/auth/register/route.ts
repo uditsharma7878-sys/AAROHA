@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getEnv, isSupabaseConfigured } from "@/lib/env";
+import { resolveRequestOrigin } from "@/lib/request-origin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { checkRateLimit, evaluateLaunchAgeEligibility } from "@/modules/auth";
 import { getEmailProvider } from "@/modules/email";
@@ -98,7 +99,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const callbackUrl = `${env.NEXT_PUBLIC_APP_URL}/api/auth/callback`;
+  const origin = resolveRequestOrigin(request, env.NEXT_PUBLIC_APP_URL);
+  const callbackUrl = `${origin}/api/auth/callback`;
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,

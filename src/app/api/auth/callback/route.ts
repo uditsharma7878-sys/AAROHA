@@ -1,11 +1,22 @@
 import { NextResponse } from "next/server";
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { getEnv, isSupabaseConfigured } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { sanitizeNextPath } from "@/modules/auth";
 
+const VALID_OTP_TYPES = new Set<EmailOtpType>([
+  "signup",
+  "invite",
+  "magiclink",
+  "recovery",
+  "email_change",
+  "email",
+]);
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
+  const tokenHash = url.searchParams.get("token_hash");
   const nextPath = sanitizeNextPath(url.searchParams.get("next"), "/app");
   const type = url.searchParams.get("type");
   const origin = url.origin;
@@ -15,12 +26,31 @@ export async function GET(request: Request) {
   }
 
   const supabase = await createServerSupabaseClient();
-  if (!supabase || !code) {
+  if (!supabase || (!code && !tokenHash)) {
     return NextResponse.redirect(new URL("/en/auth/login", origin));
   }
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) {
+  let authError: Error | null = null;
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    authError = error;
+  } else if (
+    tokenHash &&
+    type &&
+    VALID_OTP_TYPES.has(type as EmailOtpType)
+  ) {
+    const { error } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: type as EmailOtpType,
+    });
+    authError = error;
+  } else {
+    return NextResponse.redirect(
+      new URL("/en/auth/login?error=invalid_callback", origin)
+    );
+  }
+
+  if (authError) {
     return NextResponse.redirect(
       new URL("/en/auth/login?error=callback_failed", origin)
     );

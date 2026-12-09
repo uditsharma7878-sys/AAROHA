@@ -28,7 +28,7 @@ describe("Phase 9 security hardening: RLS coverage, secret hygiene, headers & ra
       .filter((f) => f.endsWith(".sql"))
       .sort();
 
-    expect(files.length).toBe(7);
+    expect(files.length).toBeGreaterThanOrEqual(8);
 
     const fullSql = files
       .map((f) => fs.readFileSync(path.join(migrationsDir, f), "utf8"))

@@ -3,8 +3,10 @@
 /.pnp
 .pnp.*
 
-# Next.js
+# Next.js & Cloudflare OpenNext
 /.next/
+/.open-next/
+/.wrangler/
 /out/
 
 # Production
@@ -19,6 +21,9 @@
 /coverage
 /playwright-report
 /test-results
+
+# Supabase local CLI temp metadata
+/supabase/.temp/
 
 # Debug & OS
 npm-debug.log*

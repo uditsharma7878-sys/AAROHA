@@ -1,33 +1,10 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AlertTriangle, ArrowLeft, HeartHandshake } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-interface CrisisResourceItem {
-  id: string;
-  name: string;
-  phone: string;
-  hours: string;
-  languages: string[];
-  url: string;
-  status: string;
-}
-
-interface CrisisConfig {
-  region: string;
-  alwaysFree: boolean;
-  resources: CrisisResourceItem[];
-}
-
-async function loadCrisisResources(): Promise<CrisisConfig> {
-  const filePath = path.join(process.cwd(), "config", "crisis-resources.json");
-  const raw = await fs.readFile(filePath, "utf8");
-  return JSON.parse(raw) as CrisisConfig;
-}
+import { getCrisisConfig } from "@/modules/ai/safety";
 
 export default async function CrisisPage({
   params,
@@ -39,7 +16,7 @@ export default async function CrisisPage({
 
   const t = await getTranslations("public.crisisPage");
   const tStub = await getTranslations("portalStub");
-  const config = await loadCrisisResources();
+  const config = getCrisisConfig();
 
   return (
     <main id="main-content" className="min-h-screen bg-[#faf8f5]">
