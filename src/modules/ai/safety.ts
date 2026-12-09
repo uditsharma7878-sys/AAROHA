@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import crisisResourcesJson from "../../../config/crisis-resources.json";
 import type { AppLocale } from "@/i18n/routing";
 
 export type SafetyCategory =
@@ -69,26 +68,27 @@ const DEPENDENCY_PATTERNS: readonly RegExp[] = [
   /\b(sirf tum hi mere ho|tum hi sab kuch ho)\b/i,
 ];
 
-let cachedCrisisResources: readonly CrisisResourceEntry[] | null = null;
+export interface CrisisConfigData {
+  region: string;
+  alwaysFree: boolean;
+  resources: readonly CrisisResourceEntry[];
+}
+
+export function getCrisisConfig(): CrisisConfigData {
+  const parsed = crisisResourcesJson as {
+    region?: string;
+    alwaysFree?: boolean;
+    resources?: CrisisResourceEntry[];
+  };
+  return {
+    region: parsed.region ?? "India",
+    alwaysFree: parsed.alwaysFree ?? true,
+    resources: parsed.resources ?? [],
+  };
+}
 
 export function loadCrisisResourcesList(): readonly CrisisResourceEntry[] {
-  if (cachedCrisisResources) {
-    return cachedCrisisResources;
-  }
-  try {
-    const filePath = path.join(
-      process.cwd(),
-      "config",
-      "crisis-resources.json"
-    );
-    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as {
-      resources?: CrisisResourceEntry[];
-    };
-    cachedCrisisResources = parsed.resources ?? [];
-  } catch {
-    cachedCrisisResources = [];
-  }
-  return cachedCrisisResources;
+  return getCrisisConfig().resources;
 }
 
 const FIXED_CRISIS_COPY: Record<AppLocale, string> = {

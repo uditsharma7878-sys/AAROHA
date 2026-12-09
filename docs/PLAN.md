@@ -1,21 +1,19 @@
-# Phase 9 Plan: Security, Accessibility, Performance & Operational Hardening
+# Phase 10 Plan: Cloud Deployment, Supabase Linking, Preview QA & Operations
 
 ## Scope
 
-Harden AAROH across security headers, rate limiting, account erasure completeness, WebGL fault tolerance, accessibility (skip links, focus rings, landmarks, contrast, reduced motion), full-journey automated tests (unit, concurrency, integration, Playwright E2E), and production-ready governance documentation (`SECURITY.md`, `PRIVACY.md`, `COSTS.md`, `LEGAL-TODO.md`, backup/recovery, troubleshooting).
+Link the production Supabase project (`ccbjgwbdxlwdsmibjnzx`), apply and verify all database migrations (`202612070001` through `202612090001`), confirm zero fake data and live Postgres RLS across all 37 tables, configure `@opennextjs/cloudflare` + Wrangler (`aaroh-preview` preview environment first; production `aaroh` held until explicit `"go live"`), configure free error tracking + uptime monitoring, verify the live preview URL in headless Chromium, and push safely to the private GitHub repository.
 
 ## Deliverables
 
-1. **Security Hardening Fixes**:
-   - Add `Content-Security-Policy` (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) to `next.config.ts`.
-   - Enforce `checkRateLimit` with `Retry-After` headers on `/api/certificates/[code]`, `/api/contact`, and burst-protection on `/api/app/companion`.
-   - Ensure `/api/auth/delete-account` also deletes `ai_chat_sessions` (cascading messages) and `ai_daily_quotas`.
-2. **Accessibility & Performance Hardening**:
-   - Unified `Skip to main content` link in `src/app/[locale]/layout.tsx` and `id="main-content"` across all portal layouts (`/`, `/app`, `/internship`, `/professional`, `/admin`).
-   - Baseline `:focus-visible` indicator in `src/app/globals.css`.
-   - React `ErrorBoundary` around `LazyWebGLCanvas` in `src/components/public/hero-webgl.tsx` for graceful CSS fallback if WebGL context fails.
-   - Automated Playwright accessibility + performance/WebGL fallback audit (`tests/e2e/phase9-hardening.spec.ts`).
-3. **Full-Journey E2E & Integration Coverage**:
-   - Expand E2E verification across registration, onboarding, dashboard check-in, AI chat, memory settings, journal CRUD (create, edit, delete), student application & selection, learning module completion (reading + quiz + assignment), fictional case simulation, professional verification, appointment booking (test-only fixtures), and admin management (CMS, moderation, flags, audit logs, break-glass).
-4. **Hardening & Operations Documentation**:
-   - Update `docs/SECURITY.md`, `docs/PRIVACY.md`, `docs/COSTS.md`, `docs/LEGAL-TODO.md`, `docs/BACKUP-AND-RECOVERY.md`, `docs/TROUBLESHOOTING.md`, and `README.md`.
+1. **Supabase Schema, Least-Privilege Grants & Live RLS Verification**:
+   - Link `ccbjgwbdxlwdsmibjnzx`, push all 8 migrations including `202612090001_schema_table_grants.sql`.
+   - Verify non-sensitive seeds (`roles`, `permissions`, `role_permissions`, `feature_flags`, `wellness_resources`), all feature flags `false`, zero fake users/clinicians, and `anon` RLS rejection via `scripts/verify-remote-rls.mjs`.
+2. **Cloudflare Workers + `@opennextjs/cloudflare` Adapter**:
+   - `open-next.config.ts`, `wrangler.jsonc` (`env.preview` -> `aaroh-preview`), static JSON bundling in `crisis/page.tsx` and `safety.ts`, dynamic origin auth callbacks (`src/lib/request-origin.ts`), `token_hash` + PKCE `/api/auth/callback` support.
+   - Secure secret sync (`scripts/sync-cloudflare-secrets.mjs`) without printing secret values.
+3. **Free Error Tracking & Uptime Monitoring**:
+   - Privacy-scrubbed structured error logging (`src/lib/error-tracking.ts`), `/api/error-report`, calm `src/app/global-error.tsx`, `/api/health?deep=1`, Cloudflare Workers Observability enabled, and `.github/workflows/uptime.yml`.
+4. **Preview Verification & Launch Documentation**:
+   - Live browser & Playwright verification against `https://aaroh-preview.aaroh.workers.dev`.
+   - Updated `docs/DEPLOYMENT.md`, `docs/COSTS.md`, `docs/BACKUP-AND-RECOVERY.md`, and owner-only Launch Checklist.
