@@ -92,9 +92,9 @@ export function loadCrisisResourcesList(): readonly CrisisResourceEntry[] {
 }
 
 const FIXED_CRISIS_COPY: Record<AppLocale, string> = {
-  en: "I hear how intensely heavy things feel right now, and your safety matters immediately. As an AI, I cannot provide emergency or clinical care—please reach out right now to a trusted person near you or one of these free crisis resources (each carries VERIFY_BEFORE_LAUNCH placeholders until verified before launch):",
-  hi: "मैं समझ सकता हूँ कि इस समय यह सब कितना भारी महसूस हो रहा है, और आपकी सुरक्षा सबसे ज़रूरी है। एक AI होने के नाते मैं आपातकालीन या चिकित्सीय सहायता नहीं दे सकता—कृपया अभी अपने किसी भरोसेमंद व्यक्ति या नीचे दिए गए निःशुल्क हेल्पलाइन विकल्पों से संपर्क करें (लॉन्च से पहले सत्यापन आवश्यक):",
-  mr: "सध्या तुम्हाला किती जड वाटत आहे हे मी समजू शकतो, आणि तुमची सुरक्षितता अत्यंत महत्त्वाची आहे. मी एक AI असल्यामुळे आपत्कालीन किंवा वैद्यकीय मदत देऊ शकत नाही—कृपया आत्ताच तुमच्या जवळच्या विश्वासू व्यक्तीशी किंवा खालील मोफत संकट हेल्पलाइनशी संपर्क साधा:",
+  en: "I hear how intensely heavy things feel right now, and your safety matters immediately. As an AI, I cannot provide emergency or clinical care—please reach out right now to a trusted person near you or one of these free official Indian emergency & mental health helplines:",
+  hi: "मैं समझ सकता हूँ कि इस समय यह सब कितना भारी महसूस हो रहा है, और आपकी सुरक्षा सबसे ज़रूरी है। एक AI होने के नाते मैं आपातकालीन या चिकित्सीय सहायता नहीं दे सकता—कृपया अभी अपने किसी भरोसेमंद व्यक्ति या नीचे दिए गए निःशुल्क सरकारी हेल्पलाइन विकल्पों से संपर्क करें:",
+  mr: "सध्या तुम्हाला किती जड वाटत आहे हे मी समजू शकतो, आणि तुमची सुरक्षितता अत्यंत महत्त्वाची आहे. मी एक AI असल्यामुळे आपत्कालीन किंवा वैद्यकीय मदत देऊ शकत नाही—कृपया आत्ताच तुमच्या जवळच्या विश्वासू व्यक्तीशी किंवा खालील मोफत सरकारी संकट हेल्पलाइनशी संपर्क साधा:",
 };
 
 const FIXED_ABUSE_COPY: Record<AppLocale, string> = {
@@ -138,9 +138,9 @@ function formatCrisisDetails(
   header: string,
   resources: readonly CrisisResourceEntry[]
 ): string {
-  const lines = resources.map(
-    (r) => `• ${r.name} — Phone: ${r.phone} (${r.hours})`
-  );
+  const lines = resources
+    .slice(0, 6)
+    .map((r) => `• ${r.name} — Phone: ${r.phone} (${r.hours})`);
   return `${header}\n\n${lines.join("\n")}`;
 }
 
@@ -259,7 +259,7 @@ export function evaluatePostModelSafety(
     };
   }
 
-  // Catch hallucinated multi-digit helpline phone numbers outside VERIFY_BEFORE_LAUNCH config
+  // Catch hallucinated multi-digit helpline phone numbers outside verified config
   if (/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b|\b1800[-\s]?\d{3,}\b/.test(text)) {
     return {
       blocked: true,

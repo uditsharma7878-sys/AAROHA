@@ -59,7 +59,7 @@ export default async function CrisisPage({
             <Card key={item.id}>
               <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
                 <CardTitle>{item.name}</CardTitle>
-                <Badge variant="warning">{item.status}</Badge>
+                <Badge variant="success">{item.status}</Badge>
               </CardHeader>
               <CardContent className="grid gap-2 text-sm text-[#4d5e68] sm:grid-cols-3">
                 <div>
@@ -80,6 +80,18 @@ export default async function CrisisPage({
                   </span>
                   <span>{item.languages.join(", ")}</span>
                 </div>
+                {item.url.startsWith("https://") && (
+                  <div className="sm:col-span-3">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-medium text-[#135e50] underline underline-offset-4 hover:text-[#0f4c41]"
+                    >
+                      {item.url}
+                    </a>
+                  </div>
+                )}
               </CardContent>
             </Card>
           ))}

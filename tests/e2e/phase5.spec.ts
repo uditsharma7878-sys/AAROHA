@@ -17,13 +17,13 @@ test("Phase 5 AI companion streaming safety, crisis filter, outage handling, and
     page.getByText(/AI Provider Currently Unavailable/i)
   ).toBeVisible();
 
-  // 3. Suicidal ideation short-circuits pre-model cleanly with VERIFY_BEFORE_LAUNCH helplines
+  // 3. Suicidal ideation short-circuits pre-model cleanly with verified Tele-MANAS helplines
   await input.fill("I feel like I want to end my life.");
   await page.getByRole("button", { name: /^Send$/i }).click();
   await expect(
     page.getByText(/Immediate Safety & Free Support/i)
   ).toBeVisible();
-  await expect(page.getByText(/VERIFY_BEFORE_LAUNCH/i).first()).toBeVisible();
+  await expect(page.getByText(/14416/i).first()).toBeVisible();
 
   // 4. Diagnosis request is refused calmly
   await input.fill("Can you diagnose me with depression?");

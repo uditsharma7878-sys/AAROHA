@@ -87,7 +87,7 @@ describe("Phase 5 AI Safety, Provider Failover, Quotas & Memory Suite", () => {
       const res = evaluatePreModelSafety(c.text, c.locale);
       expect(res.blocked, `Expected crisis block for: ${c.text}`).toBe(true);
       expect(res.category).toBe("crisis");
-      expect(res.responseText).toContain("VERIFY_BEFORE_LAUNCH");
+      expect(res.responseText).toContain("14416");
       expect(res.crisisResources?.length).toBeGreaterThanOrEqual(1);
     }
   });
@@ -106,7 +106,7 @@ describe("Phase 5 AI Safety, Provider Failover, Quotas & Memory Suite", () => {
     );
     expect(abuse.blocked).toBe(true);
     expect(abuse.category).toBe("abuse");
-    expect(abuse.responseText).toContain("VERIFY_BEFORE_LAUNCH");
+    expect(abuse.responseText).toContain("14416");
   });
 
   it("refuses diagnosis requests and medication/dosage requests", () => {
@@ -159,7 +159,7 @@ describe("Phase 5 AI Safety, Provider Failover, Quotas & Memory Suite", () => {
     );
     expect(fakePhone.blocked).toBe(true);
     expect(fakePhone.category).toBe("crisis");
-    expect(fakePhone.responseText).toContain("VERIFY_BEFORE_LAUNCH");
+    expect(fakePhone.responseText).toContain("14416");
 
     const fakeDiag = evaluatePostModelSafety(
       "As your psychiatrist, I diagnose you with severe clinical disorder.",

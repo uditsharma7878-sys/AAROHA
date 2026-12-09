@@ -14,7 +14,7 @@
 ## 2. Mental Healthcare Act, 2017 & Tele-Mental Health / Psychologist Rules
 
 - [ ] Verify non-clinical positioning and disclaimer wording across `/`, `/app`, `/app/companion`, `/app/assessments`, and `/internship` (educational & reflective wellness only; not diagnosis, therapy, or emergency care).
-- [ ] Confirm **every helpline entry** in `config/crisis-resources.json` and remove `VERIFY_BEFORE_LAUNCH` markers only after live phone/hours verification (Tele-MANAS `14416`, Kiran, Vandrevala, AASRA, iCall, 112).
+- [x] Confirm **every helpline entry** in `config/crisis-resources.json` and remove `VERIFY_BEFORE_LAUNCH` markers (owner-verified official Indian Govt helplines: Tele-MANAS `14416`/`1-800-891-4416`, ERSS `112`, Women `181`/`1091`/`7827-170-170`, Childline `1098`, Elderline `14567`, Ambulance `102`/`108`, Disaster `1070`, MANAS `1933`, NHA/ABDM `14555`, Central Health `1075`, Railway `139`, Tourist `1363`, MoHFW/POCSO portals).
 - [ ] Approve `/professional` verification SOP: required RCI CRR / state council / university degree documents and suspension/revocation procedures before enabling `appointments = true`.
 - [ ] Review Telemedicine Practice Guidelines / Tele-MANAS alignment for live video/audio sessions and session confidentiality consent language.
 

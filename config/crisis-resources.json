@@ -1,34 +1,151 @@
 {
-  "_notice": "VERIFY_BEFORE_LAUNCH: All helpline numbers, hours, languages, and URLs below are placeholders and MUST be verified directly against official sources before any public or preview release.",
+  "_notice": "Verified Indian government mental health, crisis, emergency, and support directory confirmed by project owner.",
   "region": "India",
   "alwaysFree": true,
   "resources": [
     {
-      "id": "tele-manas-placeholder",
-      "name": "VERIFY_BEFORE_LAUNCH: Tele-MANAS (Government of India)",
-      "phone": "VERIFY_BEFORE_LAUNCH",
-      "hours": "VERIFY_BEFORE_LAUNCH",
-      "languages": ["en", "hi", "mr"],
-      "url": "VERIFY_BEFORE_LAUNCH",
-      "status": "VERIFY_BEFORE_LAUNCH"
+      "id": "tele-manas",
+      "name": "Tele-MANAS (National Mental Health Programme, MoHFW)",
+      "phone": "14416 / 1-800-891-4416",
+      "hours": "24/7 Toll-Free Counselling & Crisis Support",
+      "languages": ["en", "hi", "mr", "20 Indian languages"],
+      "url": "https://telemanas.mohfw.gov.in/",
+      "status": "Verified · Official Govt"
     },
     {
-      "id": "kiran-placeholder",
-      "name": "VERIFY_BEFORE_LAUNCH: National Mental Health Helpline",
-      "phone": "VERIFY_BEFORE_LAUNCH",
-      "hours": "VERIFY_BEFORE_LAUNCH",
+      "id": "india-112",
+      "name": "All-in-One Emergency (ERSS: Police, Fire, Medical)",
+      "phone": "112",
+      "hours": "24/7 Emergency Response",
+      "languages": ["en", "hi", "mr", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "women-helpline-181",
+      "name": "Women Helpline (National — Distress, Violence & Crisis)",
+      "phone": "181",
+      "hours": "24/7 Toll-Free",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "women-distress-1091",
+      "name": "Women in Distress (Police-Linked Safety Helpline)",
+      "phone": "1091",
+      "hours": "24/7 Emergency Safety",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "ncw-domestic-violence",
+      "name": "National Commission for Women (NCW) — Domestic Violence & Crisis",
+      "phone": "7827-170-170",
+      "hours": "24/7 Crisis Support",
       "languages": ["en", "hi"],
-      "url": "VERIFY_BEFORE_LAUNCH",
-      "status": "VERIFY_BEFORE_LAUNCH"
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
     },
     {
-      "id": "emergency-placeholder",
-      "name": "VERIFY_BEFORE_LAUNCH: Local Emergency Services (India 112)",
-      "phone": "VERIFY_BEFORE_LAUNCH",
-      "hours": "24/7 (VERIFY_BEFORE_LAUNCH)",
-      "languages": ["en", "hi", "mr"],
-      "url": "VERIFY_BEFORE_LAUNCH",
-      "status": "VERIFY_BEFORE_LAUNCH"
+      "id": "ambulance-102-108",
+      "name": "National Ambulance & Emergency Medical Response",
+      "phone": "102 / 108",
+      "hours": "24/7 (108 availability varies by state)",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "elderline-14567",
+      "name": "Elderline (Senior Citizens' Mental & Emotional Support)",
+      "phone": "14567",
+      "hours": "National Senior Citizen Helpline",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "childline-1098",
+      "name": "Childline India (Distress, Abuse & Child Protection)",
+      "phone": "1098",
+      "hours": "24/7 Emergency Support for Children",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "pocso-ebox-ncpcr",
+      "name": "POCSO e-Box (NCPCR Online Reporting for Child Sexual Abuse)",
+      "phone": "Online Portal (NCPCR)",
+      "hours": "24/7 Online Reporting",
+      "languages": ["en", "hi"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "disaster-ndrf",
+      "name": "Disaster Management & NDRF Crisis Helpline",
+      "phone": "1070 / 011-24363260",
+      "hours": "24/7 Disaster & Crisis Support",
+      "languages": ["en", "hi"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "manas-narcotics-1933",
+      "name": "National Narcotics Helpline (MANAS)",
+      "phone": "1933",
+      "hours": "National Helpline",
+      "languages": ["en", "hi"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "nha-abdm-14555",
+      "name": "National Health Authority (Ayushman Bharat PM-JAY & ABDM)",
+      "phone": "14555 / 1800-11-4477",
+      "hours": "PM-JAY & Digital Health Support",
+      "languages": ["en", "hi"],
+      "url": "https://nha.gov.in/tollFree",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "central-health-1075",
+      "name": "National Portal of India — Central Health Emergency Line",
+      "phone": "1075 / 011-23978046",
+      "hours": "Central Health Directory",
+      "languages": ["en", "hi"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "mohfw-portal",
+      "name": "Ministry of Health & Family Welfare (MoHFW)",
+      "phone": "Official Govt Portal",
+      "hours": "Mental Health & Public Health Programmes",
+      "languages": ["en", "hi"],
+      "url": "https://www.mohfw.gov.in",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "railway-medical-139",
+      "name": "Railway Medical Assistance",
+      "phone": "139",
+      "hours": "24/7 Railway Distress & Medical Support",
+      "languages": ["en", "hi", "Regional"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
+    },
+    {
+      "id": "tourist-health-1363",
+      "name": "Tourist Health & Safety Helpline",
+      "phone": "1363",
+      "hours": "National Helpline",
+      "languages": ["en", "hi", "Multi-language"],
+      "url": "https://www.india.gov.in/directory/helpline",
+      "status": "Verified · Official Govt"
     }
   ]
 }

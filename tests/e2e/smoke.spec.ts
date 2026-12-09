@@ -85,7 +85,7 @@ test("18+ registration blocks under-18 kindly and trust/crisis pages render", as
 
   // Check Crisis page
   await page.goto("/crisis");
-  await expect(page.getByText("VERIFY_BEFORE_LAUNCH").first()).toBeVisible();
+  await expect(page.getByText(/14416/).first()).toBeVisible();
 
   // Check mobile header fits cleanly within 375px without clipping
   await page.setViewportSize({ width: 375, height: 812 });

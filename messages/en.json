@@ -29,7 +29,7 @@
     "honestyTitle": "Honest Feature Status",
     "honestyBody": "Appointments, mentorship, certificates, and payments are currently turned off by feature flags until verified professionals and completed programs exist.",
     "crisisTitle": "Always-Free Crisis Support",
-    "crisisBody": "AAROH is not a clinical diagnosis or emergency service. Crisis helpline entries in config/crisis-resources.json are currently marked VERIFY_BEFORE_LAUNCH."
+    "crisisBody": "AAROH is not a clinical diagnosis or emergency service. Official Indian Government helplines (Tele-MANAS 14416, ERSS 112, Women 181, Childline 1098, Elderline 14567) are always free and accessible on /crisis."
   },
   "portals": {
     "heading": "Five Role-Scoped Areas",
@@ -378,7 +378,7 @@
       "title": "Crisis & Immediate Support Resources",
       "subtitle": "If you or someone near you is in immediate danger or severe distress, please contact local emergency services or a verified crisis helpline right away.",
       "disclaimer": "AAROH is not an emergency responder and never automatically contacts emergency services on your behalf.",
-      "verifyWarning": "Pre-Launch Notice: Entries below come from config/crisis-resources.json and are still marked VERIFY_BEFORE_LAUNCH. Confirm all phone numbers and hours before public release.",
+      "verifyWarning": "Verified Indian Government Helplines: Numbers and official portals below are sourced from MoHFW / Tele-MANAS (14416), National Portal of India (112, 181, 1098, 14567), and NHA. Call 112 immediately in life-threatening emergencies.",
       "phoneLabel": "Phone",
       "hoursLabel": "Hours",
       "languagesLabel": "Languages"
