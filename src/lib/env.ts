@@ -38,7 +38,7 @@ export const envSchema = z.object({
   OPENROUTER_API_KEY: optionalNonEmptySchema,
   OLLAMA_BASE_URL: optionalUrlSchema.default("http://127.0.0.1:11434"),
   GEMINI_MODEL: z.string().trim().default("gemini-2.0-flash"),
-  GROQ_MODEL: z.string().trim().default("llama-3.1-8b-instant"),
+  GROQ_MODEL: z.string().trim().default("openai/gpt-oss-20b"),
   OPENROUTER_MODEL: z
     .string()
     .trim()

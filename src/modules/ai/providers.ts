@@ -86,7 +86,7 @@ export class GroqProvider implements AIProvider {
         body: JSON.stringify({
           model: this.model,
           temperature: 0.4,
-          max_tokens: 320,
+          max_tokens: 700,
           messages: [
             { role: "system", content: req.systemPrompt },
             { role: "user", content: req.userMessage },
@@ -138,7 +138,7 @@ export class OpenRouterProvider implements AIProvider {
         body: JSON.stringify({
           model: this.model,
           temperature: 0.4,
-          max_tokens: 320,
+          max_tokens: 700,
           messages: [
             { role: "system", content: req.systemPrompt },
             { role: "user", content: req.userMessage },
