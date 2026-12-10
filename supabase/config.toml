@@ -3,19 +3,24 @@ project_id = "aaroh"
 [api]
 enabled = true
 port = 54321
-schemas = ["public", "storage"]
+schemas = ["public", "graphql_public"]
 max_rows = 1000
 
 [db]
 port = 54322
-major_version = 15
+major_version = 17
 
 [auth]
 enabled = true
-site_url = "http://localhost:3000"
-additional_redirect_urls = ["http://localhost:3000/api/auth/callback"]
+site_url = "https://aaroh.aaroh.workers.dev"
+additional_redirect_urls = [
+  "http://localhost:3000/api/auth/callback",
+  "http://localhost:3000/**",
+  "https://aaroh-preview.aaroh.workers.dev/**",
+  "https://aaroh.aaroh.workers.dev/**"
+]
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 enable_confirmations = true

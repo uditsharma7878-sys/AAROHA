@@ -30,10 +30,23 @@ export const envSchema = z.object({
   AI_PROVIDER: z
     .enum(["gemini", "groq", "openrouter", "ollama"])
     .default("ollama"),
+  AI_FAILOVER_PROVIDERS: optionalNonEmptySchema,
+  AI_USER_DAILY_QUOTA: z.coerce.number().int().min(1).max(500).default(25),
+  AI_GLOBAL_DAILY_QUOTA: z.coerce.number().int().min(1).max(10000).default(500),
   GEMINI_API_KEY: optionalNonEmptySchema,
   GROQ_API_KEY: optionalNonEmptySchema,
   OPENROUTER_API_KEY: optionalNonEmptySchema,
   OLLAMA_BASE_URL: optionalUrlSchema.default("http://127.0.0.1:11434"),
+  GEMINI_MODEL: z.string().trim().default("gemini-2.0-flash"),
+  GROQ_MODEL: z.string().trim().default("openai/gpt-oss-20b"),
+  OPENROUTER_MODEL: z
+    .string()
+    .trim()
+    .default("meta-llama/llama-3.1-8b-instruct:free"),
+  OLLAMA_MODEL: z.string().trim().default("llama3.2"),
+  EMAIL_PROVIDER: z.enum(["console", "resend", "supabase"]).default("console"),
+  RESEND_API_KEY: optionalNonEmptySchema,
+  EMAIL_FROM: z.string().trim().default("AAROH Support <no-reply@aaroh.local>"),
   FEATURE_FLAG_APPOINTMENTS: booleanFlagSchema,
   FEATURE_FLAG_MENTORSHIP: booleanFlagSchema,
   FEATURE_FLAG_CERTIFICATES: booleanFlagSchema,
@@ -59,7 +72,18 @@ let cachedEnv: AppEnv | null = null;
  */
 export function getEnv(): AppEnv {
   if (!cachedEnv) {
-    cachedEnv = parseEnv();
+    if (typeof window !== "undefined") {
+      cachedEnv = parseEnv({
+        NODE_ENV: process.env.NODE_ENV,
+        NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+        NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
+        NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+        NEXT_PUBLIC_SUPABASE_ANON_KEY:
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      });
+    } else {
+      cachedEnv = parseEnv();
+    }
   }
   return cachedEnv;
 }

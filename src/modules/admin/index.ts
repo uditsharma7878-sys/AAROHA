@@ -13,6 +13,10 @@ export const ADMIN_MODULE = {
     "notifications",
     "feature-flags",
     "audit-logs",
-    "settings",
+    "settings-break-glass",
   ],
 } as const;
+
+export * from "./types";
+export * from "./authz";
+export * from "./local-preview-store";

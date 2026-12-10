@@ -1,12 +1,17 @@
 {
+  "crisisBar": {
+    "aria": "Immediate crisis support",
+    "prompt": "In crisis?",
+    "cta": "Get help now (Always Free)"
+  },
   "brand": {
     "name": "AAROH",
     "tagline": "Every mind deserves room to grow.",
-    "phaseBadge": "Phase 1 Scaffold · Honest Preview"
+    "phaseBadge": "Phase 2 Public Website · Honest Preview"
   },
   "nav": {
     "home": "Home",
-    "wellness": "Wellness (/app)",
+    "wellness": "Wellness Space",
     "internship": "Internship (/internship)",
     "professional": "Professional (/professional)",
     "admin": "Admin (/admin)",
@@ -14,7 +19,7 @@
   },
   "hero": {
     "title": "A calm, India-first mental wellness and psychology platform.",
-    "subtitle": "Built for emotional safety, privacy, and honest access across English, Hindi, and Marathi. Currently in Phase 1 architecture and scaffold.",
+    "subtitle": "Built for emotional safety, privacy, and honest access across English, Hindi, and Marathi.",
     "ctaPrimary": "Explore Wellness Portal",
     "ctaSecondary": "View Architecture Notice"
   },
@@ -24,12 +29,12 @@
     "honestyTitle": "Honest Feature Status",
     "honestyBody": "Appointments, mentorship, certificates, and payments are currently turned off by feature flags until verified professionals and completed programs exist.",
     "crisisTitle": "Always-Free Crisis Support",
-    "crisisBody": "AAROH is not a clinical diagnosis or emergency service. Crisis helpline entries in config/crisis-resources.json are currently marked VERIFY_BEFORE_LAUNCH."
+    "crisisBody": "AAROH is not a clinical diagnosis or emergency service. Official Indian Government helplines (Tele-MANAS 14416, ERSS 112, Women 181, Childline 1098, Elderline 14567) are always free and accessible on /crisis."
   },
   "portals": {
     "heading": "Five Role-Scoped Areas",
     "publicTitle": "Public Website (/)",
-    "publicDesc": "Multilingual editorial experience planned for Phase 2 after design reference analysis.",
+    "publicDesc": "Calm, accessible multilingual editorial experience.",
     "wellnessTitle": "Wellness Portal (/app)",
     "wellnessDesc": "AI companion, mood tracking, private journal, non-diagnostic self-assessments, exercises, and privacy controls.",
     "internshipTitle": "Student & Internship (/internship)",
@@ -41,11 +46,1112 @@
   },
   "portalStub": {
     "backHome": "Back to Home",
-    "scaffoldNotice": "Phase 1 route placeholder. Authentication, RBAC enforcement, and Supabase persistence are scaffolded and awaiting Phase 2+ UI and workflows.",
+    "scaffoldNotice": "Phase 1 route placeholder. Authentication, RBAC enforcement, and Supabase persistence are scaffolded and awaiting Phase 3+ workflows.",
     "flagDisabled": "Currently disabled by feature flag"
   },
   "footer": {
     "copyright": "AAROH · Zero-budget, open-source modular monolith.",
-    "disclaimer": "Non-clinical wellness & psychology learning scaffold. Not medical advice."
+    "disclaimer": "Non-clinical wellness & psychology learning platform. Not medical advice or emergency care."
+  },
+  "public": {
+    "intro": {
+      "label": "AAROH loading screen",
+      "tagline": "Every mind deserves room to grow.",
+      "skip": "Skip intro"
+    },
+    "hero": {
+      "navPillars": "Approach",
+      "navEcosystem": "Portals",
+      "navCrisis": "Crisis Support",
+      "navTrust": "Trust & Privacy",
+      "navLogin": "Sign In",
+      "navRegister": "Register (18+)",
+      "eyebrow": "18+ Adult Launch · Privacy-First · Always Free Core",
+      "headlineLine1": "A calmer way",
+      "headlineLine2": "to begin growing",
+      "subtitle": "Whether you are navigating quiet stress, reflecting privately, or learning applied psychology—AAROH offers respectful space in English, Hindi, and Marathi at a pace that feels safe.",
+      "ctaPrimary": "Open Wellness Space",
+      "ctaSecondary": "Crisis Support (Free)",
+      "badge18Plus": "18+ Only at Launch",
+      "badgeFree": "Zero-Budget Free Core",
+      "badgeFlags": "Appointments & Payments: Off by Flag",
+      "sliderLabel": "AAROH editorial highlights",
+      "prevSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "pauseSlider": "Pause autoplay",
+      "playSlider": "Play autoplay",
+      "slides": {
+        "slide1": {
+          "alt": "Calm illustrated portrait in soft morning light",
+          "kicker": "Emotional Safety",
+          "caption": "Every mind deserves room to pause, reflect, and grow without pressure."
+        },
+        "slide2": {
+          "alt": "Open linen journal and warm teacup in morning sunlight",
+          "kicker": "Private by Design",
+          "caption": "Journals, mood reflections, and opt-in AI memory stay strictly yours—isolated even from admins."
+        },
+        "slide3": {
+          "alt": "Sunlit Indian courtyard veranda with greenery and cane chair",
+          "kicker": "India-First",
+          "caption": "Designed across English, हिन्दी, and मराठी with transparent non-clinical boundaries."
+        }
+      }
+    },
+    "pillars": {
+      "eyebrow": "Built on Trust & Honesty",
+      "heading": "Four quiet pillars designed around human dignity",
+      "subheading": "No exaggerated metrics, no simulated doctors, and no dark patterns—just thoughtful tools guided by safety and privacy.",
+      "items": {
+        "companion": {
+          "tag": "AI Safety Layer",
+          "title": "Empathetic AI Companion with clear boundaries",
+          "body": "Always identifies as an AI, runs pre- and post-response crisis checks across English, Hindi, Marathi, and Hinglish, and keeps opt-in memory separate and deletable.",
+          "alt": "Calm portrait reflecting emotional safety"
+        },
+        "journal": {
+          "tag": "Wellness Space",
+          "title": "Private mood tracking and reflective journaling",
+          "body": "Protected by Postgres Row Level Security so your personal entries remain unreadable to administrators, students, and interns.",
+          "alt": "Open journal and teacup in morning light"
+        },
+        "internship": {
+          "tag": "Psychology Learning",
+          "title": "Structured student and internship simulations",
+          "body": "Guided learning modules, quizzes, and strictly fictional case simulations—certificates and mentorship unlock only when real verified supply exists.",
+          "alt": "Stacked psychology notebooks on wooden desk"
+        },
+        "sanctuary": {
+          "tag": "Honest Care",
+          "title": "Verified professional workflows, never fake profiles",
+          "body": "Appointments stay honestly disabled by feature flag until credentialed professionals complete verification and legal review.",
+          "alt": "Sunlit Indian courtyard sanctuary"
+        }
+      }
+    },
+    "parallax": {
+      "eyebrow": "A Grounded Rhythm",
+      "heading": "Calm technology that respects attention, language, and consent",
+      "facts": {
+        "languagesLabel": "Languages",
+        "ageLabel": "Launch Policy",
+        "coreLabel": "Core Access"
+      },
+      "tiles": {
+        "tile1": {
+          "alt": "Linen journal and warm chai",
+          "caption": "Quiet morning check-ins"
+        },
+        "tile2": {
+          "alt": "Sunlit Indian courtyard veranda",
+          "caption": "Rooted in familiar spaces"
+        },
+        "tile3": {
+          "alt": "Calm sunlit portrait",
+          "caption": "Gentle, non-judgmental pace"
+        },
+        "tile4": {
+          "alt": "Psychology notebooks and pen",
+          "caption": "Evidence-informed learning"
+        },
+        "tile5": {
+          "alt": "Courtyard greenery and light",
+          "caption": "Always-free crisis pathways"
+        },
+        "tile6": {
+          "alt": "Open journal in daylight",
+          "caption": "Consent-first data control"
+        }
+      }
+    },
+    "ecosystem": {
+      "eyebrow": "One Modular Platform",
+      "heading": "Explore the five role-scoped areas",
+      "subheading": "Each portal uses tailored permissions and fast, focused interfaces without heavy visual clutter.",
+      "prev": "Previous portal",
+      "next": "Next portal",
+      "pause": "Pause carousel",
+      "play": "Play carousel",
+      "slide": "Go to slide",
+      "openRoute": "Open area",
+      "cards": {
+        "wellness": {
+          "title": "Adult Wellness Portal",
+          "body": "Mood trends, private journals, non-diagnostic self-assessments, breathing guides, AI companion, and privacy controls."
+        },
+        "internship": {
+          "title": "Student & Internship Portal",
+          "body": "Structured psychology modules, quizzes, fictional case simulations, moderated discussion, and portfolio building."
+        },
+        "professional": {
+          "title": "Professional Portal",
+          "body": "Credential verification queue and availability management. Appointments remain off until real supply is verified."
+        },
+        "admin": {
+          "title": "Governance & Admin Portal",
+          "body": "Feature flags, CMS, moderation, and sanitized audit logs—architecturally blocked from reading user journals or chats."
+        },
+        "crisis": {
+          "title": "Crisis & Helpline Directory",
+          "body": "Always public and always free, backed by config/crisis-resources.json with explicit verification safeguards."
+        }
+      }
+    },
+    "community": {
+      "eyebrow": "Shared Resilience",
+      "heading": "Every mind moves at its own pace",
+      "body": "Whether you arrive for quiet reflection, structured psychology study, or safe guidance, you never have to hurry.",
+      "canvasLabel": "Calm animated illustration of people walking peacefully across a horizon"
+    },
+    "footer": {
+      "mission": "A free, India-first mental wellness and psychology platform built with strict privacy, 18+ launch safeguards, and zero fake metrics.",
+      "portalsHeading": "Portals",
+      "safetyHeading": "Safety & Legal",
+      "crisisLink": "Crisis Resources (Always Free)",
+      "trustLink": "Trust, Privacy & Safety",
+      "loginLink": "Sign In",
+      "registerLink": "Create 18+ Account",
+      "privacyLink": "Privacy Notice (Pre-Launch)",
+      "termsLink": "Terms & 18+ Policy (Pre-Launch)",
+      "motionOn": "Motion: Calm On (Turn Off)",
+      "motionOff": "Motion: Off (Turn On)",
+      "motionOsReduced": "Motion: Reduced by OS",
+      "credits": "Scroll & canvas patterns adapted with attribution to Skiper UI."
+    },
+    "auth": {
+      "loginTitle": "Sign in to AAROH",
+      "loginSubtitle": "Access your 18+ wellness, student, or professional workspace.",
+      "noSmsNotice": "Launch auth supports Google Sign-In and verified Email/Password only. No SMS OTP at launch.",
+      "googleButton": "Continue with Google",
+      "orDivider": "or",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "passwordHint": "Minimum 8 characters.",
+      "loginSubmit": "Sign in",
+      "loginSuccess": "Signed in successfully.",
+      "invalidCredentialsFormat": "Please enter a valid email and an 8+ character password.",
+      "supabaseNotConfigured": "Supabase environment keys are not configured yet in this local preview (awaiting configuration).",
+      "noAccountPrompt": "New to AAROH?",
+      "registerLink": "Register (18+)",
+      "registerTitle": "Create an adult (18+) account",
+      "registerSubtitle": "AAROH is strictly 18+ at launch with explicit consent controls.",
+      "nameLabel": "Display name",
+      "birthYearLabel": "Year of birth",
+      "birthYearHint": "Used only for 18+ launch eligibility verification.",
+      "confirm18Label": "I confirm that I am 18 years of age or older.",
+      "acceptConsentLabel": "I understand AAROH is non-clinical and agree to the pre-launch privacy & terms drafts.",
+      "registerSubmit": "Create 18+ account",
+      "invalidRegisterFormat": "Please complete all fields, accept consents, and confirm you are 18+.",
+      "under18Title": "AAROH is currently 18+ only",
+      "under18Body": "Thank you for visiting AAROH. At launch, accounts are limited to adults aged 18 and above while youth protections undergo legal review. Immediate support resources remain free for everyone:",
+      "under18CrisisLink": "Open free crisis resources",
+      "verifyEmailSent": "Verification email requested—check your inbox to confirm your account.",
+      "hasAccountPrompt": "Already have an account?",
+      "loginLink": "Sign in",
+      "forgotPasswordLink": "Forgot password?",
+      "resetTitle": "Reset your AAROH password",
+      "resetSubtitle": "Enter your email to request a recovery link, or set a new password once verified.",
+      "resetSubmit": "Send recovery link",
+      "resetEmailSent": "If an account exists for that email, a password reset link has been queued via the configured email provider.",
+      "newPasswordLabel": "New password",
+      "updatePasswordSubmit": "Update password",
+      "passwordUpdated": "Your password has been updated cleanly."
+    },
+    "programs": {
+      "missionEyebrow": "Mission & Roadmap Honesty",
+      "missionHeading": "Why we are building AAROH slowly and transparently",
+      "tabs": {
+        "mission": "Mission",
+        "vision": "Vision",
+        "trust": "Safety Architecture"
+      },
+      "missionBody": "India deserves a calm, multilingual mental wellness and psychology learning platform that treats privacy, consent, and cultural context as foundational—not an afterthought or monetization funnel.",
+      "visionBody": "A zero-barrier ecosystem where adults can reflect safely, psychology students learn responsibly with fictionalized cases, and verified professionals join only after genuine credential checks.",
+      "trustBody": "Every sensitive record is isolated via Postgres Row Level Security so admins, students, and interns cannot read personal journals, chats, moods, or assessments.",
+      "trustLink": "Read the full Trust, Privacy & Safety overview",
+      "internship": {
+        "badge": "Phase 4 · Fictional Cases Only",
+        "title": "Psychology Student & Internship Track",
+        "body": "Built for Indian psychology students seeking structured modules, quizzes, and supervised-style reflection on strictly fictional cases.",
+        "point1": "Zero real user data is ever used in student simulations.",
+        "point2": "Mentorship and certificates remain OFF until real mentors and completed programs exist.",
+        "point3": "Moderated peer community with strict ethics guidelines.",
+        "cta": "Preview /internship portal"
+      },
+      "comingSoon": {
+        "badge": "Appointments Flag: OFF",
+        "title": "Verified Psychologists — Coming Soon",
+        "body": "We never invent doctor profiles, fake availability, or simulated reviews. Professional onboarding opens after credential verification and legal review.",
+        "honestTitle": "Honest Launch Status",
+        "honestBody": "Zero clinicians are listed today because none have completed verification yet. Crisis pathways remain always free.",
+        "cta": "Preview /professional portal"
+      },
+      "editorial": {
+        "eyebrow": "Editorial Notes & Community",
+        "heading": "Designed like a quiet veranda—not a noisy feed",
+        "body": "Mental wellbeing spans college libraries, quiet late-evening reflections, and multi-generational Indian homes. We test every interaction for emotional safety before cosmetic speed.",
+        "circleAlt": "Diverse Indian adults gathered around tea on woven dhurrie mat",
+        "reflectionAlt": "Indian young adult seated calmly by balcony plants",
+        "elderAlt": "Smiling silver-haired Indian elder outdoors with flowerpots",
+        "card1Title": "Zero dark patterns or streak guilt",
+        "card1Body": "Miss a day or pause motion anytime—your rhythm stays yours.",
+        "card2Title": "Respectful across generations",
+        "card2Body": "Plain, legible type, high contrast, and free helpline links everywhere."
+      }
+    },
+    "faq": {
+      "eyebrow": "Questions & Clarity",
+      "heading": "Frequently asked questions",
+      "items": {
+        "q1": {
+          "q": "Why is AAROH 18+ only at launch?",
+          "a": "Under India's DPDP Act, serving minors requires verifiable parental consent and specialized safeguarding. Our schema keeps age_group ready, while teen/child tiers stay blocked until legal review."
+        },
+        "q2": {
+          "q": "Can admins or psychology interns read my journals or AI chats?",
+          "a": "No. Journals, moods, assessments, and AI memory are protected by owner-only Postgres Row Level Security. Admins and interns have zero read access."
+        },
+        "q3": {
+          "q": "Is the AI companion a replacement for therapy or emergency care?",
+          "a": "Never. It always identifies as an AI, does not diagnose or prescribe, and surfaces crisis resources on distress signals."
+        },
+        "q4": {
+          "q": "Why are appointments, mentorship, and certificates disabled?",
+          "a": "Per our honesty rules, those feature flags stay OFF until real verified psychologists, mentors, and completed programs exist."
+        }
+      }
+    },
+    "contact": {
+      "eyebrow": "Get in Touch",
+      "heading": "Write to the AAROH team",
+      "subheading": "Questions about partnerships, psychology internships, privacy, or feedback—validated and saved cleanly.",
+      "nameLabel": "Your name",
+      "emailLabel": "Email address",
+      "topicLabel": "Topic",
+      "messageLabel": "Message",
+      "topics": {
+        "general": "General inquiry",
+        "internship": "Psychology internship program",
+        "professional": "Psychologist verification",
+        "privacy": "Privacy & data governance",
+        "feedback": "Website feedback"
+      },
+      "submit": "Send message",
+      "sending": "Sending...",
+      "validationError": "Please enter your name, a valid email, and a message of at least 10 characters.",
+      "successMessage": "Message saved. Thank you for reaching out to AAROH.",
+      "awaitingConfigMessage": "Contact form validated cleanly, but database storage is awaiting Supabase configuration in this local preview.",
+      "genericError": "Unable to send message right now. Please try again later.",
+      "bannerEyebrow": "Reach Out",
+      "bannerHeading": "Have concerns or questions? We’re a message away",
+      "bannerBody": "Questions about 18+ eligibility, university internship cohorts, credential onboarding, or accessibility? Send a note straight to the core team.",
+      "portraitLeftAlt": "Smiling silver-haired Indian elder in cotton kurta on a sunny terrace",
+      "portraitRightAlt": "Warm candid portrait of a smiling Indian woman outdoors"
+    },
+    "trustPage": {
+      "badge": "Security, Privacy & Honesty",
+      "title": "Trust, Privacy & Safety Architecture",
+      "subtitle": "How AAROH protects emotional safety, isolates personal records, and enforces honest pre-launch boundaries.",
+      "legalNoticeTitle": "Pre-Launch Legal Review Notice",
+      "legalNoticeBody": "AAROH makes no statutory compliance claim yet. Items in docs/LEGAL-TODO.md await qualified Indian legal counsel review prior to public launch.",
+      "cards": {
+        "isolation": {
+          "title": "Owner-Only Data Isolation (RLS)",
+          "body": "Authorization is enforced both in server RBAC helpers and Postgres Row Level Security. Admins, students, and interns cannot read personal wellness records."
+        },
+        "ai": {
+          "title": "Pre & Post AI Crisis Safeguards",
+          "body": "Crisis checks run before and after inference across English, Hindi, Marathi, and Hinglish. Opt-in AI memory is separate, viewable, and deletable."
+        },
+        "age": {
+          "title": "Strict 18+ Launch Gating",
+          "body": "Under-18 registrations are kindly blocked at both UI validation and database CHECK constraints until parental consent frameworks are reviewed."
+        },
+        "honesty": {
+          "title": "Zero Fake Supply or Metrics",
+          "body": "Appointments, mentorship, certificates, and payments stay disabled behind server feature flags until verified supply exists."
+        }
+      }
+    },
+    "crisisPage": {
+      "badge": "Always Free · Public Access",
+      "title": "Crisis & Immediate Support Resources",
+      "subtitle": "If you or someone near you is in immediate danger or severe distress, please contact local emergency services or a verified crisis helpline right away.",
+      "disclaimer": "AAROH is not an emergency responder and never automatically contacts emergency services on your behalf.",
+      "verifyWarning": "Verified Indian Government Helplines: Numbers and official portals below are sourced from MoHFW / Tele-MANAS (14416), National Portal of India (112, 181, 1098, 14567), and NHA. Call 112 immediately in life-threatening emergencies.",
+      "phoneLabel": "Phone",
+      "hoursLabel": "Hours",
+      "languagesLabel": "Languages"
+    },
+    "legalPage": {
+      "badge": "Draft Pending Legal Counsel",
+      "privacyTitle": "Privacy Notice (Pre-Launch Placeholder)",
+      "privacyBody": "AAROH is designed around India's DPDP Act principles: explicit consent tracking, strict 18+ launch gating, isolated personal wellness tables via Postgres RLS, and sanitized audit logs. Full statutory wording awaits review by legal counsel (see docs/LEGAL-TODO.md).",
+      "termsTitle": "Terms of Use & 18+ Policy (Pre-Launch Placeholder)",
+      "termsBody": "At launch, AAROH is strictly for adults aged 18 and above. Content, self-assessments, and AI companion interactions are non-clinical and do not constitute medical diagnosis, therapy, or emergency care. Final terms await legal review (see docs/LEGAL-TODO.md)."
+    },
+    "sanctuary": {
+      "eyebrow": "Interactive Calm & Safeguards",
+      "heading": "Motion designed to settle the nervous system, never rush it",
+      "subheading": "Every safeguard is paired with gentle tactile feedback—respecting fine pointers, keyboards, and reduced-motion preferences equally.",
+      "grid": {
+        "ageGate": {
+          "title": "18+ Adult Gate",
+          "body": "Under-18 sign-ups are gently blocked at launch while preserving age_group in schema for future legal review."
+        },
+        "rls": {
+          "title": "Isolated Privacy",
+          "body": "Journals, moods, and assessments are owner-only via Postgres Row Level Security—even admins cannot read them."
+        },
+        "crisis": {
+          "title": "Bilingual Safety Layer",
+          "body": "Pre- and post-model crisis checks in EN, HI, MR, and Hinglish surface verified-to-be helplines instantly."
+        },
+        "memory": {
+          "title": "Opt-In Memory",
+          "body": "AI memory stays separate from chat history, excludes sensitive details by default, and can be deleted anytime."
+        }
+      },
+      "svg": {
+        "kicker": "SVG Breathing Guide",
+        "title": "4-4-6 Guided Lotus Breath",
+        "body": "Follow the slow stroke expansion to inhale, pause softly, and exhale.",
+        "pause": "Pause breathing animation",
+        "play": "Play breathing animation",
+        "aria": "Animated lotus breathing guide"
+      },
+      "physics": {
+        "kicker": "Spring Grounding",
+        "title": "Interactive Thought Bubbles",
+        "body": "Move your cursor gently or select any anchor to center your focus.",
+        "nodes": {
+          "breathe": {
+            "label": "Breathe",
+            "prompt": "Notice one slow breath in through your nose, and a longer breath out."
+          },
+          "pause": {
+            "label": "Pause",
+            "prompt": "You do not have to solve everything in the next five minutes."
+          },
+          "notice": {
+            "label": "Notice",
+            "prompt": "Feel both feet resting steadily against the floor beneath you."
+          },
+          "reflect": {
+            "label": "Reflect",
+            "prompt": "Private reflection lives inside /app whenever you feel ready."
+          }
+        }
+      }
+    },
+    "whoWeAre": {
+      "eyebrow": "Who We Are",
+      "heading": "Support for the moments that feel hard to move through alone",
+      "body": "AAROH blends calm self-reflection tools, bilingual crisis safeguards, and structured psychology education—never gated behind paywalls or inflated recovery promises.",
+      "ctaPrimary": "Open Wellness Space",
+      "ctaSecondary": "Read Safety Charter",
+      "photoAlt": "Two Indian adults conversing attentively across a wooden table in a sunlit room",
+      "photoTitle": "Calm, unhurried support built for Indian homes",
+      "photoBadge": "18+ Adult Launch",
+      "stats": {
+        "age": {
+          "value": "18+",
+          "label": "Adult-only safety boundary at launch"
+        },
+        "languages": {
+          "value": "3",
+          "label": "Indian languages live (EN · HI · MR)"
+        },
+        "free": {
+          "value": "₹0",
+          "label": "Free wellness core & 24/7 crisis directory"
+        }
+      }
+    },
+    "pathways": {
+      "eyebrow": "Care & Learning Paths",
+      "heading": "Thoughtful pathways—transparent about what is live today",
+      "subheading": "Use self-guided reflection today, train in structured psychology simulations, or follow verified specialist onboarding as it opens.",
+      "viewCharter": "Safety & Scope Charter",
+      "cards": {
+        "reflection": {
+          "title": "Private Reflection & AI Space",
+          "tags": "Opt-in memory · Bilingual safety · Daily check-ins",
+          "status": "Live",
+          "alt": "Smiling Indian woman resting thoughtfully near painted textured wall"
+        },
+        "grounding": {
+          "title": "Calm Chai Breaks & Grounding",
+          "tags": "Breath pacing · Journaling · Unhurried habits",
+          "status": "Live",
+          "alt": "Three Indian hands sharing glasses of warm cutting chai together"
+        },
+        "internship": {
+          "title": "Psychology Student Cohorts",
+          "tags": "Case simulations · Ethics quizzes · Guided modules",
+          "status": "Cohort Open",
+          "alt": "Indian postgraduate psychology student writing notes on campus veranda steps"
+        },
+        "specialists": {
+          "title": "RCI-Verified Psychologists",
+          "tags": "Credential queue · Zero fake profiles · Honest waitlist",
+          "status": "Coming Soon",
+          "alt": "Sunlit Indian consulting room conversation across teak table"
+        }
+      }
+    },
+    "approach": {
+      "eyebrow": "Here Is Our Approach",
+      "heading": "We prioritize emotional safety, clear communication, and choice",
+      "steps": {
+        "pacing": {
+          "title": "Choice and pacing come first",
+          "body": "Nothing auto-subscribes you or pushes diagnoses. Explore journals, breathing exercises, or assessments at the pace that feels steady for your day.",
+          "caption": "Unhurried morning space by an open sunlit window",
+          "alt": "Indian woman standing calmly by a sunlit casement window in morning breeze"
+        },
+        "everyday": {
+          "title": "Everyday moments grounded in Indian life",
+          "body": "Reflections acknowledge Indian family dynamics, academic stress, and bilingual nuances across English, Hindi, and Marathi—without sterile clinical jargon.",
+          "caption": "Practical everyday quiet across English, Hindi, and Marathi",
+          "alt": "Young Indian man reflecting near sunlit balcony greenery"
+        },
+        "privacy": {
+          "title": "Respect for privacy and clear boundaries",
+          "body": "Row-Level Security ensures administrators and student cohorts can never inspect your personal journal notes or companion conversations.",
+          "caption": "Focused student ethics and structured case simulation",
+          "alt": "Indian psychology student studying ethically on sunlit veranda"
+        },
+        "honesty": {
+          "title": "Calm honesty, never clinical cosplay",
+          "body": "AI tools always disclose what they are, crisis helplines stay permanently public and free, and psychologist booking turns on only after real credential verification.",
+          "caption": "Shared conversation built on transparent human dignity",
+          "alt": "Diverse Indian adults sharing chai and quiet conversation indoors"
+        }
+      }
+    }
+  },
+  "onboarding": {
+    "badge": "18+ Launch Onboarding",
+    "title": "Set up your private wellness preferences",
+    "subtitle": "Confirm your adult eligibility, choose your preferred language, and review individual consent controls before entering /app.",
+    "previewNotice": "Local preview mode active (Supabase env vars absent). Your onboarding preferences save locally on this browser.",
+    "nameLabel": "Preferred name",
+    "languageLegend": "Preferred language",
+    "consentLegend": "Required 18+ eligibility & transparent consents",
+    "acceptTermsLabel": "I accept the Terms & 18+ Policy draft and understand AAROH is adult-only at launch.",
+    "acceptPrivacyLabel": "I understand my journal notes, moods, check-ins, and assessments are isolated to my account via Row Level Security.",
+    "acceptNonClinicalLabel": "I understand AAROH provides supportive wellness tools and education, not emergency medicine or clinical diagnosis.",
+    "aiMemoryTitle": "Optional AI Memory (Opt-in, default off)",
+    "aiMemoryDesc": "Allow future companion summaries stored separately from chat logs. You can inspect or erase them anytime.",
+    "missingRequired": "Please enter your preferred name and confirm all three required launch consents.",
+    "completedToast": "Preferences saved—entering your wellness sanctuary.",
+    "saving": "Saving preferences...",
+    "submit": "Save & Enter /app"
+  },
+  "wellnessApp": {
+    "nav": {
+      "portalTitle": "Wellness Space",
+      "modeLive": "Postgres RLS Active",
+      "modePreview": "Local Preview",
+      "onboardingLink": "Onboarding",
+      "publicHome": "Public Site",
+      "navAria": "Adult wellness portal navigation",
+      "links": {
+        "dashboard": "Dashboard",
+        "mood": "Moods",
+        "journal": "Journal",
+        "assessments": "Self-Checks",
+        "exercises": "Breathing",
+        "resources": "Library",
+        "appointments": "Appointments",
+        "settings": "Privacy & Data",
+        "companion": "AI Companion"
+      }
+    },
+    "dashboard": {
+      "eyebrow": "Private Sanctuary",
+      "greeting": "Welcome back, {name}",
+      "subtitle": "Take a steady pause. Track how today feels, reflect privately, or practice a calm exercise at your own pace.",
+      "quickBreathe": "Start Breathing",
+      "quickJournal": "Write Journal",
+      "checkInTitle": "Daily Check-In",
+      "checkedInToday": "Logged today",
+      "checkInDesc": "A brief snapshot of today's mood, energy, stress, and sleep—visible only to you.",
+      "moodLabel": "Mood (1-5)",
+      "energyLabel": "Energy (1-5)",
+      "stressLabel": "Stress (1-5)",
+      "sleepLabel": "Sleep hours last night",
+      "intentionLabel": "Gentle intention for today (optional)",
+      "intentionPlaceholder": "One small, kind focus for today...",
+      "saving": "Saving...",
+      "saveCheckIn": "Save today's check-in",
+      "checkInSaved": "Daily check-in saved.",
+      "recommendationsTitle": "Based on Your Recent Reflections",
+      "recommendationsDesc": "Dynamic next steps derived only from your logged entries—no hidden profiling.",
+      "recReasons": {
+        "first_check_in": {
+          "tag": "Gentle Start",
+          "title": "Try a 2-minute calm breathing pause before logging your first check-in."
+        },
+        "high_stress": {
+          "tag": "Elevated Stress",
+          "title": "Your latest check-in shows higher tension—try the 4-7-8 breathing timer."
+        },
+        "low_sleep": {
+          "tag": "Rest Debt",
+          "title": "Lighter sleep recorded—explore the evening wind-down guide in the library."
+        },
+        "low_mood_trend": {
+          "tag": "Heavy Days",
+          "title": "Recent moods have felt lower—writing an unhurried note in your journal may help clarify what feels heavy."
+        },
+        "heavy_assessment": {
+          "tag": "Extra Support",
+          "title": "Your recent self-reflection flagged heavier distress—free confidential crisis support is one click away."
+        },
+        "elevated_assessment": {
+          "tag": "Care Cue",
+          "title": "Explore structured stress and boundaries guides in your localized library."
+        },
+        "steady_journal": {
+          "tag": "Daily Habit",
+          "title": "Capture one brief thought in your private journal while things feel steady."
+        }
+      },
+      "openAction": "Open",
+      "weeklyTrendTitle": "7-Day Mood Rhythm",
+      "viewFullMood": "Open Mood Tracker",
+      "appointmentsOffTitle": "Verified Psychologists — Coming Soon",
+      "appointmentsOffBody": "1-on-1 appointments remain disabled by feature flag until credentialed RCI professionals complete onboarding and review.",
+      "appointmentsLink": "View Appointments Status",
+      "quickCompanion": "Open AI Companion"
+    },
+    "mood": {
+      "pageTitle": "Mood Tracking & Trends",
+      "pageSubtitle": "Notice gentle patterns over 7 days or 30 days—never scored or shared with admins or students.",
+      "logTitle": "Log how you feel right now",
+      "logSubtitle": "Pick 1 (very heavy) to 5 (calm and steady).",
+      "scoreLabel": "Mood scale (1–5)",
+      "tagsLabel": "What feels present?",
+      "tags": {
+        "calm": "Calm",
+        "hopeful": "Hopeful",
+        "tired": "Tired",
+        "anxious": "Anxious",
+        "overwhelmed": "Overwhelmed",
+        "grateful": "Grateful"
+      },
+      "noteLabel": "Context note (optional)",
+      "notePlaceholder": "Work, sleep, family conversation, quiet walk...",
+      "saving": "Saving...",
+      "submitMood": "Save mood entry",
+      "savedToast": "Mood entry recorded.",
+      "chartTitle": "Mood Trend Chart",
+      "chartSubtitle": "Daily averages across your chosen window.",
+      "weekly": "Weekly (7d)",
+      "monthly": "Monthly (30d)",
+      "chartAria": "Mood trend line chart over the last {days} days",
+      "chartEntriesSummary": "{count} active day(s) in {days}-day view",
+      "emptyChartTitle": "No mood trend yet",
+      "emptyChartBody": "Log your first mood entry on the left to start your chart.",
+      "historyTitle": "Recorded Mood Entries",
+      "emptyHistoryTitle": "Nothing logged yet",
+      "emptyHistoryBody": "Your recorded mood snapshots will appear here privately.",
+      "deleteEntry": "Delete mood entry"
+    },
+    "journal": {
+      "pageTitle": "Private Reflective Journal",
+      "pageSubtitle": "Write freely without fear of oversight—row-level security blocks all administrators, interns, and other users.",
+      "privacyBadge": "RLS Private · Only You",
+      "editTitle": "Edit Journal Entry",
+      "newTitle": "New Journal Entry",
+      "editorDesc": "Optionally link this reflection to a mood entry.",
+      "titleLabel": "Entry title",
+      "contentLabel": "Reflection",
+      "moodLinkLabel": "Link to a recorded mood (optional)",
+      "moodLinkNone": "No linked mood",
+      "tagsLabel": "Tags (comma-separated)",
+      "saving": "Saving...",
+      "updateButton": "Update entry",
+      "saveButton": "Save private entry",
+      "cancelEdit": "Cancel",
+      "searchLabel": "Search your notes",
+      "searchPlaceholder": "Search titles, reflections, or tags...",
+      "emptyTitle": "Your private journal is clear",
+      "emptyBody": "Create your first entry whenever you want quiet space to think.",
+      "editEntry": "Edit entry",
+      "deleteEntry": "Delete entry",
+      "linkedMoodBadge": "Linked mood: {score}/5",
+      "createdToast": "Journal entry saved privately.",
+      "updatedToast": "Journal entry updated."
+    },
+    "assessments": {
+      "pageTitle": "Non-Diagnostic Self-Check Reflections",
+      "pageSubtitle": "Original reflection prompts designed solely for self-awareness and timely referral guidance.",
+      "globalDisclaimerTitle": "Not a Clinical Diagnosis",
+      "globalDisclaimerBody": "These check-ins never diagnose medical conditions or replace licensed mental health professionals.",
+      "submitButton": "View reflection summary",
+      "submitting": "Saving reflection...",
+      "savedToast": "Self-reflection recorded.",
+      "bands": {
+        "steady": {
+          "label": "Steady Range",
+          "title": "Steady reflection band ({score} / {max})",
+          "guidance": "Recent strain appears manageable. Keep protecting ordinary rest, sleep routines, and quiet pauses."
+        },
+        "elevated": {
+          "label": "Elevated Strain",
+          "title": "Elevated reflection band ({score} / {max})",
+          "guidance": "You appear to be carrying sustained everyday tension. Gentle breathing, boundary guides, or talking with a trusted loved one or qualified counsellor can help."
+        },
+        "heavy": {
+          "label": "Heavy Distress",
+          "title": "Heavy reflection band ({score} / {max})",
+          "guidance": "You do not have to carry this intensity alone. Please consider reaching out to a qualified human professional or speaking immediately with a free helpline."
+        }
+      },
+      "referralTitle": "Referral & Human Support Guidance",
+      "referralBody": "When distress persists across weeks or feels overwhelming right now, confidential Indian support lines are free and available 24/7:",
+      "openCrisisLink": "Open free crisis & helpline directory",
+      "steadyFooter": "Reflection saved privately to your history.",
+      "recentHistoryTitle": "Recent Reflection History",
+      "noHistory": "No self-check reflections submitted yet."
+    },
+    "exercises": {
+      "pageTitle": "Breathing & Grounding Exercises",
+      "pageSubtitle": "Gentle pacing timers respecting reduced-motion preferences—no jarring flashes or countdown pressure.",
+      "modes": {
+        "calm478": {
+          "title": "4-7-8 Evening Calm",
+          "desc": "Longer exhalation helps settle heightened evening tension."
+        },
+        "box4444": {
+          "title": "4-4-4-4 Box Breathing",
+          "desc": "Even rhythm to steady focus before studying or difficult conversations."
+        },
+        "grounding54321": {
+          "title": "5-5 Steady Anchor",
+          "desc": "Balanced gentle breath paired with the 5-4-3-2-1 sensory check."
+        }
+      },
+      "phases": {
+        "inhale": "Inhale Gently",
+        "hold": "Hold Softly",
+        "exhale": "Exhale Slowly",
+        "rest": "Rest Quietly"
+      },
+      "cyclesCompleted": "{count} cycle(s)",
+      "pause": "Pause",
+      "start": "Begin",
+      "reset": "Reset",
+      "groundingChecklistTitle": "5-4-3-2-1 Sensory Grounding",
+      "groundingChecklistDesc": "Read slowly if thoughts race or surroundings feel distant:",
+      "steps": {
+        "s5": "5 — Notice five ordinary colors or shapes you can see right now.",
+        "s4": "4 — Feel four physical textures (chair fabric, floor under feet, cool air).",
+        "s3": "3 — Listen for three gentle background sounds without judging them.",
+        "s2": "2 — Notice two mild scents or tastes near you.",
+        "s1": "1 — Offer yourself one unhurried sentence of kindness."
+      }
+    },
+    "resources": {
+      "pageTitle": "Mindfulness & Resource Library",
+      "pageSubtitle": "Short, culturally grounded reading guides backed by the platform CMS across English, Hindi, and Marathi.",
+      "categories": {
+        "all": "All Topics",
+        "stress": "Stress",
+        "sleep": "Sleep",
+        "mindfulness": "Mindfulness",
+        "boundaries": "Boundaries",
+        "study": "Study & Focus"
+      },
+      "emptyTitle": "No guides in this category yet",
+      "emptyBody": "Try selecting another topic above.",
+      "readMinutes": "{minutes} min guide",
+      "collapseGuide": "Close guide",
+      "readGuide": "Read guide"
+    },
+    "settings": {
+      "pageTitle": "Privacy, Sessions & Data Controls",
+      "pageSubtitle": "Control opt-in AI memory, inspect active sessions, export your wellness data, or delete your account.",
+      "memoryTitle": "Isolated AI Companion Memory",
+      "memoryDesc": "Opt-in memory stays strictly separated from mood logs and raw chats. Toggle it off or wipe stored memory items anytime.",
+      "memoryToggleLabel": "Allow opt-in, non-clinical preference memory for future AI companion replies",
+      "wipeMemoryButton": "Erase all AI memory items",
+      "memoryOnToast": "Opt-in AI memory enabled.",
+      "memoryOffToast": "Opt-in AI memory disabled.",
+      "memoryWipedToast": "Isolated AI memory cleared.",
+      "sessionsTitle": "Data Export & Active Sessions",
+      "sessionsDesc": "Download a complete JSON copy of your own records or revoke sessions across all signed-in devices.",
+      "exportDataButton": "Export My Wellness Data (JSON)",
+      "logoutEverywhereButton": "Log out everywhere",
+      "loggedOutToast": "All active sessions have been signed out.",
+      "deleteTitle": "Delete Account & Personal Data",
+      "deleteDesc": "Permanently erase your moods, journals, check-ins, reflections, consents, and deactivate your profile.",
+      "deleteWarningTitle": "Permanent action",
+      "deleteWarningBody": "Type \"DELETE\" below to confirm deletion of your personal wellness records and active sessions.",
+      "confirmDeleteLabel": "Confirmation (type \"DELETE\")",
+      "confirmDeletePrompt": "Please type \"DELETE\" in capitals to confirm.",
+      "deleteAccountButton": "Delete my data & account",
+      "deleteError": "Unable to complete deletion right now.",
+      "accountDeletedToast": "Personal wellness data deleted cleanly."
+    },
+    "companion": {
+      "identityBadge": "AI Companion · Not a Clinician",
+      "providerLabel": "Provider: {provider}",
+      "quotaLabel": "Daily quota: {used}/{limit}",
+      "pageTitle": "Calm AI Reflection Companion",
+      "pageSubtitle": "Share everyday stress, organize your thoughts, or ask for grounding prompts. I always stay transparent as an AI and keep chat history separate from opt-in memory.",
+      "deleteAllChatsButton": "Delete all my chats",
+      "chatsDeletedToast": "All AI chat history erased cleanly.",
+      "chatCardTitle": "Reflective Conversation",
+      "chatCardDesc": "Safety checks run before and after every reply across English, Hindi, Marathi, and Hinglish.",
+      "emptyTitle": "Start whenever you feel ready",
+      "emptyBody": "Nothing is scored or tracked for ads. Ask for a gentle reflection prompt, or share how today feels.",
+      "crisisBannerHeading": "Immediate Safety & Free Support",
+      "openCrisisDirectory": "Open free crisis & helpline directory",
+      "providerOutageTitle": "AI Provider Currently Unavailable",
+      "providerOutageBody": "The configured free inference service did not respond or lacks credentials locally. Breathing exercises, journaling, and crisis helplines remain online.",
+      "fallbackBreathe": "Try Breathing Timer",
+      "quotaExceededTitle": "Daily Quota Reached",
+      "quotaExceededBody": "Daily companion limits protect zero-budget shared access. Please try again tomorrow or continue using private journaling and breathing exercises.",
+      "inputLabel": "Message to AI companion",
+      "inputPlaceholder": "Share what feels heavy or ask for a calm grounding prompt...",
+      "send": "Send",
+      "sending": "Thinking...",
+      "memoryCardTitle": "Separate Opt-In AI Memory",
+      "memoryCardDesc": "Off by default. Excludes clinical diagnoses or crisis details automatically and stays completely separate from chat history.",
+      "memoryOptInLabel": "Allow storing simple non-clinical communication preferences (e.g. preferred language or tea-break habits)",
+      "memoryEmpty": "No opt-in memory items saved.",
+      "deleteOneMemory": "Remove this memory item",
+      "wipeMemoryButton": "Erase all AI memory",
+      "memoryWipedToast": "All AI memory items deleted."
+    },
+    "appointments": {
+      "badge": "Honest Verified Supply · Double-Booking Protected",
+      "title": "Psychologist Appointments",
+      "subtitle": "Browse approved professionals, review session confidentiality consent, and manage bookings transparently.",
+      "confidentialityTitle": "Session Confidentiality & Data Isolation",
+      "confidentialityBody": "Your private /app journals, moods, assessments, and AI companion chats are never shared with psychologists unless you speak about them yourself.",
+      "loading": "Checking verified professional availability...",
+      "unavailableTitle": "Professional services are not available yet",
+      "noApprovedProfessionalsDesc": "Zero approved professionals are currently listed on AAROH. No placeholder or simulated clinicians are ever shown.",
+      "flagOffDesc": "The appointments feature flag is currently turned OFF pending operational activation.",
+      "unavailableBody": "In the meantime, private journaling, mood tracking, breathing exercises, AI reflection companion, and always-free crisis support remain fully available.",
+      "consentCardTitle": "Session Confidentiality Consent (Required)",
+      "consentCardDesc": "Explicit consent is logged before booking any session.",
+      "consentCheckboxLabel": "I understand this session is strictly confidential, non-emergency care, and my private /app wellness logs stay isolated on my account.",
+      "optionalNoteLabel": "Optional brief context for this session",
+      "optionalNotePlaceholder": "Optional topic or preferred language for your session...",
+      "directoryHeading": "Approved Professionals",
+      "noSlots": "No open slots published yet.",
+      "myAppointmentsTitle": "My Appointments",
+      "myAppointmentsDesc": "Reschedule or cancel within the professional's published policy window.",
+      "noAppointmentsTitle": "No appointments booked yet",
+      "noAppointmentsDesc": "When services are active and you book a verified slot, your session details appear here.",
+      "notificationsTitle": "Appointment Notifications",
+      "consentRequiredToast": "Please confirm session confidentiality consent before booking.",
+      "toastBooked": "Appointment booked cleanly.",
+      "toastRescheduled": "Appointment rescheduled cleanly."
+    }
+  },
+  "adminPortal": {
+    "nav": {
+      "portalTitle": "Governance Admin",
+      "modeLive": "Live Operations",
+      "modePreview": "Local Preview",
+      "publicHome": "Public Site",
+      "navAria": "Admin portal navigation",
+      "overview": "Overview",
+      "users": "Users & Roles",
+      "reviews": "Reviews",
+      "cms": "Resource CMS",
+      "moderation": "Moderation",
+      "notifications": "Announcements",
+      "flags": "Feature Flags",
+      "audit": "Audit Logs",
+      "settings": "Settings & Break-Glass"
+    }
+  },
+  "internshipPortal": {
+    "nav": {
+      "portalTitle": "Psychology & Internship",
+      "modeLive": "Live Portal",
+      "modePreview": "Local Preview",
+      "publicHome": "Public Site",
+      "navAria": "Internship portal navigation",
+      "links": {
+        "overview": "Application & Status",
+        "modules": "Learning Modules",
+        "simulations": "Fictional Cases",
+        "community": "Peer Community",
+        "portfolio": "Portfolio & Certificate"
+      }
+    },
+    "overview": {
+      "badge": "Phase 7 · Student & Internship Portal",
+      "title": "Applied Psychology Internship & Ethics Track",
+      "subtitle": "Submit your academic application, upload private verification documents, track cohort status, and complete structured non-clinical learning.",
+      "privacyTitle": "Strict Learner Isolation",
+      "privacyBody": "Students and interns have zero access to real AAROH user journals, mood logs, assessments, or AI chat history. All training cases are 100% fictional.",
+      "appSectionTitle": "Internship Application & Cohort Status",
+      "appSectionDesc": "Minimal academic metadata only; no mock students or fake approvals.",
+      "loading": "Loading application status...",
+      "batchLabel": "Assigned Cohort Batch",
+      "mentorLabel": "Mentor / Coordinator",
+      "notAssignedYet": "Not assigned yet",
+      "reviewerNoteTitle": "Reviewer Note",
+      "docUploadTitle": "Private Verification Document (PDF / PNG / JPEG, max 5 MB)",
+      "docUploadHint": "Stored in a private bucket accessible only to you and authorized reviewers.",
+      "viewUploadedDoc": "View Uploaded Document",
+      "uploading": "Uploading...",
+      "uploadDocButton": "Upload Document",
+      "withdrawButton": "Withdraw Application",
+      "fieldName": "Full Name",
+      "fieldInstitution": "College / University",
+      "fieldDegree": "Degree Program",
+      "fieldYear": "Year of Study",
+      "fieldStatement": "Learning Motivation & Ethical Commitment",
+      "statementPlaceholder": "Briefly share your psychology coursework background and what you hope to learn ethically.",
+      "submitButton": "Submit Application",
+      "submitting": "Submitting...",
+      "notificationsTitle": "Reviewer Notifications",
+      "notificationsDesc": "Updates from admin reviews and cohort assignment.",
+      "noNotificationsTitle": "No notifications yet",
+      "noNotificationsDesc": "Updates appear here once your application is submitted or reviewed.",
+      "markRead": "Mark read",
+      "mentorshipTitle": "1:1 Mentorship",
+      "mentorshipOnBody": "Mentorship is enabled. Your assigned mentor label appears in your application card above.",
+      "mentorshipOffBody": "Mentorship is currently turned off by the mentorship feature flag until verified senior supervisors are onboarded.",
+      "toastApplied": "Internship application submitted to review queue.",
+      "toastDocUploaded": "Verification document uploaded privately.",
+      "toastWithdrawn": "Application withdrawn."
+    },
+    "modules": {
+      "title": "Structured Psychology & Ethics Modules",
+      "subtitle": "Complete each reading, pass the graded ethics check (2/3+), and submit your short reflection.",
+      "loading": "Loading learning modules...",
+      "lockedTitle": "Learning Modules Locked Until Approval",
+      "readingDone": "Reading Completed",
+      "quizPending": "Quiz Pending",
+      "assignmentDone": "Assignment Submitted",
+      "assignmentPending": "Assignment Pending",
+      "markReadingButton": "Mark Reading Complete",
+      "quizHeading": "Graded Knowledge Check",
+      "submitQuizButton": "Submit Quiz",
+      "assignmentHeading": "Reflection Prompt",
+      "assignmentPlaceholder": "Write your concise non-clinical reflection (minimum 20 characters)...",
+      "submitAssignmentButton": "Save Assignment",
+      "toastReadingSaved": "Module reading marked complete.",
+      "toastQuizPassed": "Quiz passed and recorded.",
+      "toastQuizRetry": "Quiz recorded — review explanations and retry for 2/3+.",
+      "toastAssignmentSaved": "Reflection assignment saved."
+    },
+    "simulations": {
+      "badge": "100% Fictional Educational Cases",
+      "title": "Ethical Decision Case Simulations",
+      "subtitle": "Practice Indian non-clinical boundaries, informed consent, and crisis escalation using composite fictional vignettes.",
+      "loading": "Loading fictional simulations...",
+      "lockedTitle": "Simulations Locked Until Approval",
+      "fictionalBannerTitle": "100% Fictional Training Material",
+      "fictionalBannerBody": "Every vignette below is purely fictional and contains zero real user data.",
+      "statusBestPractice": "Best Practice Selected",
+      "statusReviewed": "Attempt Logged",
+      "statusNotAttempted": "Not Attempted",
+      "reflectionLabel": "Optional Ethical Rationale Note",
+      "reflectionPlaceholder": "Note why you chose this response...",
+      "submitButton": "Submit Ethical Choice",
+      "selectOptionFirst": "Please choose an ethical response option first.",
+      "toastBestPractice": "Ethical best-practice response recorded.",
+      "toastFeedbackLogged": "Simulation attempt recorded — review ethical feedback."
+    },
+    "community": {
+      "badge": "Moderated Peer Learning Space",
+      "title": "Psychology Student Peer Community",
+      "subtitle": "Discuss research methods, ethics, and study notes with peers. Never post real client details or clinical advice.",
+      "guidelinesTitle": "Community Safety & Moderation",
+      "guidelinesBody": "Posts carrying identifying personal stories, harassment, or unsafe medical advice can be reported directly to /admin/moderation.",
+      "newPostTitle": "Start a Study Thread",
+      "newPostDesc": "Keep discussions educational and respectful.",
+      "topicLabel": "Topic",
+      "postTitleLabel": "Title",
+      "postBodyLabel": "Discussion",
+      "postBodyPlaceholder": "Share study insights, ethics questions, or research reflections...",
+      "publishButton": "Publish Post",
+      "loading": "Loading peer discussions...",
+      "lockedTitle": "Community Restricted",
+      "emptyTitle": "No peer discussions yet",
+      "emptyDesc": "Start the first ethics or study-notes discussion using the form on the left.",
+      "reportButton": "Report",
+      "reportHeading": "Report to Admin Moderation Queue",
+      "submitReportButton": "Submit Moderation Report",
+      "commentPlaceholder": "Add a respectful peer reply...",
+      "replyButton": "Reply",
+      "toastPosted": "Discussion post published.",
+      "toastReported": "Report sent to moderation queue."
+    },
+    "portfolio": {
+      "badge": "Real Progress & Certificate Eligibility",
+      "title": "Learning Portfolio & Completion Record",
+      "subtitle": "Tracks only verified module completions, quiz passes, assignments, and fictional simulations.",
+      "loading": "Loading portfolio...",
+      "metricModules": "Readings Completed",
+      "metricQuizzes": "Quizzes Passed",
+      "metricSimulations": "Fictional Cases",
+      "metricCommunity": "Community Posts",
+      "certCardTitle": "Non-Clinical Completion Certificate",
+      "certCardDesc": "Gated by the certificates feature flag and 100% curriculum completion.",
+      "certFlagOffTitle": "Certificates Currently Disabled by Feature Flag",
+      "certFlagOffBody": "The certificates feature flag is OFF at launch until cohort completion and legal non-accreditation wording checks are enabled by a super admin.",
+      "missingTitle": "Remaining Requirements",
+      "claimButton": "Claim Completion Certificate",
+      "issuing": "Issuing...",
+      "openVerificationLink": "Open public verification page",
+      "toastCertIssued": "Educational completion certificate issued."
+    }
+  },
+  "professionalPortal": {
+    "nav": {
+      "portalTitle": "Professional Practice",
+      "modeLive": "Live Verification",
+      "modePreview": "Local Preview",
+      "publicHome": "Public Site",
+      "navAria": "Professional portal navigation",
+      "links": {
+        "application": "Application & Status",
+        "profile": "Profile & Practice",
+        "availability": "Availability",
+        "appointments": "Appointments",
+        "notifications": "Notifications & Mentorship",
+        "settings": "Settings"
+      }
+    },
+    "application": {
+      "badge": "Phase 8 · Professional Verification Portal",
+      "title": "Psychologist Verification & Credential Onboarding",
+      "subtitle": "Submit your council registration, upload private credential and identity documents, and track admin verification.",
+      "honestyTitle": "Zero Fake Clinicians Policy",
+      "honestyBody": "Pending, under-review, rejected, and suspended accounts never appear publicly and cannot accept appointments until approved by an authorized reviewer.",
+      "loading": "Loading verification status...",
+      "notApprovedBannerTitle": "Public Listing & Services Locked",
+      "notApprovedBannerBody": "Your account cannot appear in the adult directory or accept bookings while in this state.",
+      "reviewNoteTitle": "Admin Review Note",
+      "credentialDocTitle": "Credential Document (RCI / Council License)",
+      "identityDocTitle": "Government Identity Document",
+      "docHint": "Private bucket (PDF/PNG/JPEG, max 5 MB), signed URLs only.",
+      "viewDoc": "View Uploaded Doc",
+      "uploadCredentialButton": "Upload Credential",
+      "uploadIdentityButton": "Upload Identity",
+      "formTitle": "Professional Application",
+      "formDesc": "Provide verifiable registration details for admin review.",
+      "fieldName": "Full Name",
+      "fieldCouncil": "Registration Council",
+      "fieldLicense": "License / CRR Reference",
+      "fieldSpec": "Specialization",
+      "fieldExp": "Years of Experience",
+      "fieldLanguages": "Languages Spoken",
+      "fieldPracticeAreas": "Practice Areas",
+      "fieldBio": "Professional Bio Summary",
+      "bioPlaceholder": "Summarize your clinical/counseling training, non-emergency scope, and approach.",
+      "submitButton": "Submit Application",
+      "submitting": "Submitting...",
+      "toastSubmitted": "Application submitted. Upload both credential and identity documents next.",
+      "toastDocUploaded": "Verification document uploaded privately."
+    },
+    "profile": {
+      "badge": "Practice Profile",
+      "title": "Professional Profile & Practice Areas",
+      "subtitle": "Manage your bio, languages, practice areas, and session formats.",
+      "loading": "Loading profile...",
+      "noProfileTitle": "No professional profile yet",
+      "noProfileDesc": "Submit your professional application first.",
+      "hiddenUntilApprovedTitle": "Directory Visibility Locked Until Approved",
+      "hiddenUntilApprovedBody": "You may prepare your profile now, but public listing stays disabled until admin approval.",
+      "fieldHeadline": "Professional Headline",
+      "fieldSpec": "Specialization",
+      "fieldTimezone": "Timezone",
+      "fieldBio": "Public Bio",
+      "fieldPracticeAreas": "Practice Areas",
+      "fieldLanguages": "Languages",
+      "fieldFormats": "Session Formats",
+      "publicDirectoryToggle": "List my approved profile publicly in /app/appointments",
+      "saveButton": "Save Profile",
+      "saving": "Saving...",
+      "toastSaved": "Professional profile updated."
+    },
+    "availability": {
+      "badge": "Availability Calendar",
+      "title": "Manage Session Availability",
+      "subtitle": "Publish overlap-free consultation slots in Asia/Kolkata or your configured timezone.",
+      "lockedTitle": "Availability Publishing Locked",
+      "lockedBody": "Only approved, active professionals can publish bookable availability slots.",
+      "addTitle": "Add Time Slot",
+      "addDesc": "Overlapping active slots are blocked automatically.",
+      "startLabel": "Start Date & Time",
+      "durationLabel": "Duration (minutes)",
+      "formatLabel": "Session Format",
+      "addButton": "Publish Slot",
+      "listTitle": "Configured Slots",
+      "listDesc": "Pause or reactivate slots anytime.",
+      "loading": "Loading availability...",
+      "emptyTitle": "No slots published yet",
+      "emptyDesc": "Add your first availability slot once your credentials are approved.",
+      "pauseButton": "Pause",
+      "activateButton": "Activate",
+      "toastAdded": "Availability slot published.",
+      "toastUpdated": "Slot status updated."
+    },
+    "appointments": {
+      "badge": "Confidentiality-First Sessions",
+      "title": "Booked & Completed Sessions",
+      "subtitle": "Confirm, complete, or cancel appointments while preserving client wellness isolation.",
+      "confidentialityTitle": "Strict Client Record Isolation",
+      "confidentialityBody": "Professionals only view session booking metadata and explicit consent status—never private /app journals, mood history, assessments, or AI chats.",
+      "listTitle": "Session Queue",
+      "listDesc": "Every status change notifies the adult client.",
+      "loading": "Loading sessions...",
+      "unapprovedTitle": "Sessions unavailable",
+      "unapprovedDesc": "Your account must be approved and active to manage sessions.",
+      "emptyTitle": "No sessions booked yet",
+      "emptyDesc": "Booked appointments will appear here once appointments are enabled and scheduled."
+    },
+    "notifications": {
+      "badge": "Notifications & Mentorship",
+      "title": "Inbox & Mentorship Opportunities",
+      "subtitle": "Review credential status alerts, appointment updates, and flag-gated mentorship opt-in.",
+      "inboxTitle": "Notifications",
+      "inboxDesc": "Application and session updates.",
+      "loading": "Loading notifications...",
+      "emptyTitle": "No notifications yet",
+      "emptyDesc": "Verification and booking updates appear here.",
+      "markRead": "Mark read",
+      "mentorshipTitle": "Mentorship Opportunities",
+      "mentorshipDesc": "Optional student supervision when enabled.",
+      "mentorshipOffTitle": "Mentorship Feature Flag OFF",
+      "mentorshipOffBody": "Mentorship opportunities remain disabled until super_admin enables the mentorship flag after legal and cohort review.",
+      "mentorshipOnBody": "Mentorship is active. Choose whether to appear as available to mentor psychology learners.",
+      "mentorshipOptIn": "Opt In as Mentor",
+      "mentorshipOptOut": "Opt Out of Mentorship",
+      "toastMentorshipUpdated": "Mentorship preference saved."
+    },
+    "settings": {
+      "badge": "Policies & Confidentiality",
+      "title": "Appointment Policy & Confidentiality Settings",
+      "subtitle": "Configure cancellation and reschedule notice windows and confidentiality commitments.",
+      "loading": "Loading settings...",
+      "noProfileTitle": "No profile found",
+      "noProfileDesc": "Submit your application first.",
+      "boundaryTitle": "Non-Emergency & Confidentiality Commitment",
+      "boundaryBody": "Payments remain disabled at launch (payments = false). Always route acute self-harm risk to verified emergency/crisis helplines.",
+      "policyCardTitle": "Reschedule & Cancellation Windows",
+      "policyCardDesc": "Applied automatically when adults reschedule or cancel sessions.",
+      "cancelHoursLabel": "Cancellation Notice Window (hours)",
+      "rescheduleHoursLabel": "Reschedule Notice Window (hours)",
+      "confidentialityCheckbox": "I reaffirm strict session confidentiality and zero unauthorized storage of client data.",
+      "saveButton": "Save Settings",
+      "saving": "Saving...",
+      "toastSaved": "Policy settings saved."
+    }
   }
 }

@@ -13,6 +13,15 @@ Phase 1 migration: [202612070001_init_rbac_profiles_consents.sql](../supabase/mi
 - `public.feature_flags` — Server-controlled feature flags (`appointments`, `mentorship`, `certificates`, `payments` initialized to `false`).
 - `public.audit_logs` — Append-only sanitized operational audit trail.
 
+## Subsequent Phase Migrations
+
+- [202612080001_contact_messages.sql](../supabase/migrations/202612080001_contact_messages.sql) — Public contact form submissions (`contact_messages`).
+- [202612080002_wellness_portal_rls.sql](../supabase/migrations/202612080002_wellness_portal_rls.sql) — Owner-only private wellness tables (`daily_check_ins`, `mood_entries`, `journal_entries`, `assessment_submissions`, `ai_memory_items`) and public/CMS-managed `wellness_resources`.
+- [202612080003_ai_companion_rls.sql](../supabase/migrations/202612080003_ai_companion_rls.sql) — Owner-only isolated AI companion tables (`ai_chat_sessions`, `ai_chat_messages`, `ai_daily_quotas`).
+- [202612080004_admin_portal_rls.sql](../supabase/migrations/202612080004_admin_portal_rls.sql) — Admin governance tables (`internship_applications`, `professional_applications`, `moderation_queue`, `platform_announcements`, `platform_settings`, and append-only `break_glass_events`), privilege-escalation triggers on `user_roles`, and strict permission-scoped RLS.
+- [202612080005_internship_portal_rls.sql](../supabase/migrations/202612080005_internship_portal_rls.sql) — Private `internship-documents` bucket, student learning progress/assignments/fictional simulation attempts, moderated community tables, `internship_notifications`, and public-verifiable `internship_certificates` with RLS enabled everywhere.
+- [202612080006_professional_and_appointments_rls.sql](../supabase/migrations/202612080006_professional_and_appointments_rls.sql) — Private `professional-documents` bucket, 6-state `professional_applications`, `professional_profiles`, `professional_availability_slots`, `appointments` with `btree_gist` `EXCLUDE USING gist` double-booking constraint, and notification tables with RLS enabled everywhere.
+
 ## Entity-Relationship Diagram
 
 ```mermaid
