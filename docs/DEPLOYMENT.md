@@ -54,7 +54,7 @@ Secrets live only in local `.env.local` (gitignored) and encrypted Cloudflare Wo
 
 ### Paste into **Supabase Dashboard** (`Authentication -> Sign In / Providers -> Google` & `URL Configuration`)
 - **Google Provider**: Paste Google `Client ID` and `Client Secret` and enable the provider.
-- **Site URL** *(preview)*: `https://aaroh-preview.aaroh.workers.dev` *(change to `https://aaroh.aaroh.workers.dev` or custom domain at `"go live"`)*
+- **Site URL** *(production)*: `https://aaroh.aaroh.workers.dev` *(with preview `https://aaroh-preview.aaroh.workers.dev/**` and `http://localhost:3000/**` also allowed in Redirect URLs)*
 - **Redirect URLs**:
   - `http://localhost:3000/api/auth/callback`
   - `http://localhost:3000/**`
@@ -83,6 +83,19 @@ Secrets live only in local `.env.local` (gitignored) and encrypted Cloudflare Wo
   wrangler.cmd deploy --env preview
   node scripts/sync-cloudflare-secrets.mjs --env preview --app-url https://aaroh-preview.aaroh.workers.dev
   ```
-- **Production deploy (only after explicit `"go live"`)**:
-  1. Update `NEXT_PUBLIC_APP_URL` and `supabase/config.toml` `site_url` to production URL (`https://aaroh.aaroh.workers.dev` or custom domain) and push `supabase config push --yes`.
-  2. Rebuild (`npm.cmd run cf:build`), run `wrangler.cmd deploy`, sync production secrets (`node scripts/sync-cloudflare-secrets.mjs --app-url https://aaroh.aaroh.workers.dev`), and verify `/api/health?deep=1` + smoke E2E.
+- **Production deploy (deployed at `"go live"`)**:
+  1. Update `NEXT_PUBLIC_APP_URL` and `supabase/config.toml` `site_url` to `https://aaroh.aaroh.workers.dev` and push `supabase config push --yes`.
+  2. Rebuild & deploy (`npm.cmd run cf:deploy`), sync production secrets (`node scripts/sync-cloudflare-secrets.mjs --app-url https://aaroh.aaroh.workers.dev`), and verify `/api/health?deep=1` + smoke E2E.
+
+---
+
+## 7. Live Production Deployment Record
+
+- **Production URL**: `https://aaroh.aaroh.workers.dev` (Worker `aaroh`, Version ID `093ef2db-5c1b-4bee-83fc-ac4fbfbd24d3`, Startup Time `37 ms`, Upload `10915.38 KiB / gzip 1981.71 KiB`)
+- **Preview URL**: `https://aaroh-preview.aaroh.workers.dev` (`env.preview`)
+- **Supabase Project**: `ccbjgwbdxlwdsmibjnzx` (`ap-south-1` Mumbai, 8 migrations applied, 37 RLS tables verified, founder `super_admin` bootstrapped passwordlessly)
+- **Production Smoke Evidence**:
+  - `GET /api/health?deep=1`: `HTTP 200`, `supabaseConfigured: true`, `dbStatus: "ok"`, all 4 flags (`appointments`, `mentorship`, `certificates`, `payments`) `false`.
+  - Public routes (`/`, `/hi`, `/mr`, `/crisis`, `/trust`, `/auth/login`, `/legal/privacy`, `/legal/terms`): `HTTP 200`; protected portals (`/app`, `/internship`, `/professional`, `/admin`) redirect `HTTP 307` unauthenticated.
+  - `/crisis` renders all 16 verified Indian Government helplines (`14416`, `112`, `181`, `1091`, `7827-170-170`, `1098`, `14567`, etc.) with zero `VERIFY_BEFORE_LAUNCH` markers.
+  - Private GitHub repository: `uditsharma7878-sys/AAROHA` (`dev` and `main`).

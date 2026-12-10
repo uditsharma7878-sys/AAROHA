@@ -12,7 +12,7 @@ major_version = 17
 
 [auth]
 enabled = true
-site_url = "https://aaroh-preview.aaroh.workers.dev"
+site_url = "https://aaroh.aaroh.workers.dev"
 additional_redirect_urls = [
   "http://localhost:3000/api/auth/callback",
   "http://localhost:3000/**",
